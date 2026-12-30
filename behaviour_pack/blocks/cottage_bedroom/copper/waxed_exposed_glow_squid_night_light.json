@@ -58,18 +58,20 @@
 					8
 				]
 			},
-			"minecraft:collision_box": {
-				"origin": [
-					-4,
-					0,
-					-4
-				],
-				"size": [
-					8,
-					16,
-					8
-				]
-			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						4,
+						0,
+						4
+					],
+					"max": [
+						12,
+						16,
+						12
+					]
+				}
+			],
 			"minecraft:destructible_by_mining": {
 				"base_time_to_destroy": 0.4
 			},

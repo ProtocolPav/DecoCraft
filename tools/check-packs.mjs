@@ -69,6 +69,10 @@ for (const file of files(`${BP}/blocks`)) {
     for (const [name, value] of Object.entries(ORNAMENT))
         need(isDeepStrictEqual(components[name], value), `${id}: ${name} has to be ${JSON.stringify(value)}, see docs/rules.md`);
     for (const name of NOT_FOR_ORNAMENTS) need(!components[name], `${id}: an ornament can't have ${name}, see docs/rules.md`);
+    // The game doesn't list `origin` and `size` for this one, only for the selection box
+    const solid = components["minecraft:collision_box"];
+    need(solid === undefined || typeof solid === "boolean" || (Array.isArray(solid) && solid.length && solid.every(({ min, max }) => min && max && min.every((v, i) => v >= 0 && v < max[i] && max[i] <= [16, 24, 16][i]))),
+        `${id}: collision_box has to be true, false or a list of boxes with min and max, from 0 to 16`);
     const goes = components["decocraft:ornament"]?.goes;
     need(goes in GOES, `${id}: decocraft:ornament has to say where it goes: ${Object.keys(GOES).join(", ")}`);
     const filter = components["minecraft:placement_filter"]?.conditions;
