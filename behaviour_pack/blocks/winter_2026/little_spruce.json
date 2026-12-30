@@ -98,6 +98,18 @@
 						]
 					}
 				]
+			},
+			"minecraft:flower_pottable": {},
+			"minecraft:embedded_visual": {
+				"geometry": "geometry.decocraft.potted_little_spruce",
+				"material_instances": {
+					"*": {
+						"texture": "decocraft:potted_little_spruce",
+						"render_method": "alpha_test",
+						"ambient_occlusion": 0.0,
+						"face_dimming": false
+					}
+				}
 			}
 		},
 		"permutations": [

@@ -3,7 +3,6 @@ import { getState } from "../utils/states";
 import { isCreative } from "../utils/inventory";
 import { PROPS } from "./props";
 import { hangingHerbs } from "./herbs";
-import { FLOWER_POT } from "../winter_2026/potting";
 
 /** What a block holds on top of the block itself, which the game drops on its own. */
 export function contentsOf(permutation: BlockPermutation): string[] {
@@ -24,11 +23,7 @@ export function contentsOf(permutation: BlockPermutation): string[] {
             return item ? prop.slots.filter((s) => getState<boolean>(permutation, s.state) === true).map(() => item) : [];
         }
         case "decorate":
-            return [
-                ...prop.parts.filter((p) => getState<boolean>(permutation, p.state) === true).map((p) => p.item),
-                // There's no item for a plant in its pot, so it comes apart
-                ...(prop.potted ? [prop.potted, FLOWER_POT] : []),
-            ];
+            return prop.parts.filter((p) => getState<boolean>(permutation, p.state) === true).map((p) => p.item);
         case "build":
             return prop.steps.slice(0, getState<number>(permutation, prop.state) ?? 0);
         case "herbs":

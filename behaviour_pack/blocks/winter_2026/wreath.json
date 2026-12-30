@@ -37,10 +37,6 @@
 				"*": {
 					"texture": "decocraft:wreath",
 					"render_method": "alpha_test"
-				},
-				"wool_colored_red": {
-					"texture": "wool_colored_red",
-					"render_method": "alpha_test"
 				}
 			},
 			"minecraft:selection_box": {

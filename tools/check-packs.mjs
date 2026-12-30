@@ -23,7 +23,7 @@ for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_tex
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
 // The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
-const VANILLA = new Set(["brick", "flattened_dirt", "flower_pot", "gold_block", "packed_mud", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
+const VANILLA = new Set(["flattened_dirt", "flower_pot", "gold_block", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
     "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
 
 let permutations = 0;
@@ -65,10 +65,16 @@ for (const file of files(`${BP}/blocks`)) {
             if (value !== undefined) need(states[state]?.includes(value), `${id}: ${state} is never ${value}`);
         }
     // The game wants a number from 0 to 10 here, and doesn't load the block at all if it's true or false
-    for (const set of [components, ...variants.map((v) => v.components)])
+    for (const set of [components, { "minecraft:material_instances": components["minecraft:embedded_visual"]?.material_instances }, ...variants.map((v) => v.components)])
         for (const [name, { ambient_occlusion: shade }] of Object.entries(set["minecraft:material_instances"] ?? {}))
             need(shade === undefined || (typeof shade === "number" && shade >= 0 && shade <= 10), `${id}: ambient_occlusion of "${name}" has to be a number from 0 to 10`);
     for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
+    // How it looks in a flower pot
+    const potted = components["minecraft:embedded_visual"];
+    if (potted) {
+        need(geometry.has(potted.geometry), `${id}: no geometry called ${potted.geometry}`);
+        for (const { texture } of Object.values(potted.material_instances)) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
+    }
     need(sounds[id], `${id}: no sound in blocks.json`);
     need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);
     if (components["decocraft:prop"] && description.menu_category.category !== "none")

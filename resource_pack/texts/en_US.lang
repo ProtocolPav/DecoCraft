@@ -70,7 +70,6 @@ tile.decocraft:little_spruce.name=Little Spruce Tree
 tile.decocraft:little_spruce.tooltip=Decorate with berries & gold
 tile.decocraft:presents.name=Present
 tile.decocraft:presents.tooltip=Stack up to 4
-tile.decocraft:potted_little_spruce.name=Potted Little Spruce Tree
 tile.decocraft:stocking.name=Stocking
 tile.decocraft:stocking.tooltip=Fill with a cookie or coal, or dye it
 tile.decocraft:wreath.name=Wreath

@@ -8,20 +8,18 @@ Unless it says otherwise, a block stands on anything, faces you when you place i
 
 ### Snow Globe
 `decocraft:snow_globe_2026`. This year's collectible: every winter gets a new globe with one scene of its own.
-- **Empty hand:** shakes it. Snow falls around the cabin for 5 seconds, then settles.
+- **Empty hand:** shakes it. Snow falls around the snow golem for 5 seconds, then settles.
 - **States:** `shaken`, true or false
 
 ### Little Spruce Tree
-`decocraft:little_spruce`, and `decocraft:potted_little_spruce` when it's in a flower pot
+`decocraft:little_spruce`
 - **Goes** on grass, dirt, coarse or rooted dirt, podzol, mycelium, moss, pale moss, mud, muddy mangrove roots and
   farmland, like a flower. You can walk through it, and it comes off when the block below is gone.
-- **Potting:** click a flower pot with the tree, or the tree with a flower pot. The second way keeps its decorations. A plant
-  that was in the pot drops on the ground.
+- **Flower pots:** it goes in Minecraft's own flower pot like any flower, and always has every decoration on it there. The
+  game runs the pot, so it can't be changed in there, gives no light, and comes out as a plain tree.
 - **Click with** sweet berries for red baubles, a gold nugget for gold ones, glow berries for lights, and a gold ingot for the
   star. In any order, once each.
 - **Empty hand:** switches the lights if it has them, otherwise takes the last decoration off. **Sneak:** always takes one off.
-- **Taking it out of the pot:** once it's bare, an empty hand takes the tree and leaves the flower pot.
-- **Drops** its decorations, and also the tree and the flower pot when it's potted.
 - **Light:** 7 with the lights on
 - **States:** `red_baubles`, `gold_baubles`, `lights`, `lit` and `star`, true or false
 

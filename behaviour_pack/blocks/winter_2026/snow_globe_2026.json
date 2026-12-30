@@ -42,16 +42,8 @@
 					"texture": "spruce_planks",
 					"render_method": "alpha_test"
 				},
-				"spruce_log_side": {
-					"texture": "spruce_log_side",
-					"render_method": "alpha_test"
-				},
 				"snow": {
 					"texture": "snow",
-					"render_method": "alpha_test"
-				},
-				"brick": {
-					"texture": "brick",
 					"render_method": "alpha_test"
 				},
 				"gold_block": {

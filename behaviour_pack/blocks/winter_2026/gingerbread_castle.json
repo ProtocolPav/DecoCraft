@@ -48,10 +48,6 @@
 					"texture": "quartz_slab_top",
 					"render_method": "alpha_test"
 				},
-				"packed_mud": {
-					"texture": "packed_mud",
-					"render_method": "alpha_test"
-				},
 				"snow": {
 					"texture": "snow",
 					"render_method": "alpha_test"

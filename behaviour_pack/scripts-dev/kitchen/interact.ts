@@ -3,7 +3,6 @@ import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
 import { interactHerbs } from "./herbs";
-import { FLOWER_POT, moveToPot, takeFromPot } from "../winter_2026/potting";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -130,13 +129,9 @@ function slots(prop: Slots, block: Block, player: Player, held?: string, at?: Ve
     }
 }
 
-function decorate({ parts, lights, pot, potted }: Decorate, block: Block, player: Player, held?: string) {
+function decorate({ parts, lights }: Decorate, block: Block, player: Player, held?: string) {
     const has = (state: string) => getState<boolean>(block.permutation, state) === true;
 
-    if (held === FLOWER_POT && pot) {
-        useHeld(player);
-        return moveToPot(block, pot);
-    }
     if (held) {
         const part = parts.find((p) => p.item === held && !has(p.state));
         if (!part) return;
@@ -151,10 +146,7 @@ function decorate({ parts, lights, pot, potted }: Decorate, block: Block, player
         return play(block, "random.click", has(lights.lit) ? 1.4 : 1.1);
     }
     const last = [...parts].reverse().find((p) => has(p.state));
-    if (!last) {
-        if (potted) takeFromPot(block, player, potted);
-        return;
-    }
+    if (!last) return;
     set(block, last.state, false);
     if (last.state === lights?.on) set(block, lights.lit, false);
     giveBack(player, last.item);

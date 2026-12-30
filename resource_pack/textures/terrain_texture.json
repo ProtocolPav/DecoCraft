@@ -102,6 +102,9 @@
 		},
 		"decocraft:twinkle_b": {
 			"textures": "textures/blocks/winter_2026/twinkle_b"
+		},
+		"decocraft:presents": {
+			"textures": "textures/blocks/winter_2026/presents"
 		}
 	}
 }
