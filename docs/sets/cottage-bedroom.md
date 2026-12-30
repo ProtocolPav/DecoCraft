@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 16 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock and Quilt have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -28,7 +28,8 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **States:** `count` 1 to 4
 
 ### Picture Book
-`decocraft:picture_book`
+`decocraft:picture_book`. A bedtime story.
+- **Look:** a night-blue cover with gold corners, gold bands on the spine, a moon and a star on the front, and a red ribbon between the pages. Open, both halves tilt up a bit, so that you can see the pictures from the front. The paper is uneven and gets darker towards the fold. The creeper is the face from Minecraft's own creeper, pixel for pixel, next to a story with a big red first letter and a poppy. The dragon, villager and bed are drawn in Minecraft's colours, and the paper and gold are those of the enchanting table's book.
 - **Empty hand:** turns the page: closed, a creeper, a dragon, and a villager asleep at the end.
 - **States:** `page`, which is closed, creeper, dragon or end
 
