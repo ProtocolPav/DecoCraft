@@ -5,7 +5,7 @@ Every block DecoCraft has, set by set: where it goes, what clicking it does, wha
 | Set | Blocks | Added in | Status |
 |---|---|---|---|
 | [Kitchen](sets/kitchen.md) | 23 | v1.0.0 | Permanent |
-| [Winter 2026](sets/winter-2026.md) | 7 | Not released yet | Seasonal, planned to be on sale until the end of February 2027 |
+| [Winter 2026](sets/winter-2026.md) | 7 | v1.3.0 | Seasonal, on sale until the end of February 2027 |
 
 Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/DecoCraft/labels/theme).
 

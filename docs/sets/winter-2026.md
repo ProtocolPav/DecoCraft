@@ -1,8 +1,8 @@
 # Winter 2026
-**Cosy at home:** everything you'd put around a warm room while it snows outside. A seasonal set of 7 blocks, planned to be
-on sale until the end of February 2027. After that it's retired, but blocks that people own keep working.
+**Cosy at home:** everything you'd put around a warm room while it snows outside. A seasonal set of 7 blocks, on
+sale until the end of February 2027. After that it's retired, but blocks that people own keep working.
 
-Not released yet. It's on the `drop/winter-2026` branch. Until 28 February 2027, two out of three of the Peddler's visits are
+Until 28 February 2027, two out of three of the Peddler's visits are
 with this set, in his winter clothes. The prices are in `behaviour_pack/trading-dev/winter_2026.json`.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -70,4 +70,4 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **States:** `mode`, which is warm, coloured, twinkle or off
 
 ## History
-- **Not released yet:** all 7 blocks are made, and can be tried in the test build.
+- **v1.3.0:** added all 7 blocks, and the Peddler sells them in his winter clothes.

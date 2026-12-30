@@ -7,12 +7,12 @@ Needs Minecraft **26.70** or newer. No experiments, and only the stable Script A
 ## Playing with it
 Download the `.mcaddon` from the [latest release](https://github.com/ProtocolPav/DecoCraft/releases/latest) and open it,
 then add DecoCraft to your world under **Behaviour Packs**. The blocks are in the Creative menu under **Construction**, in
-the group *DecoCraft: Kitchen*, or you can buy them from the Peddler. There are no crafting recipes yet.
+a *DecoCraft* group for each set, or you can buy them from the Peddler. There are no crafting recipes yet.
 
 **Click with an item to add it. Click with an empty hand to take it back, or to open, close and switch things.**
 
 What each block does is in the **[block log](docs/README.md)**: [Kitchen](docs/sets/kitchen.md) and
-[Winter 2026](docs/sets/winter-2026.md), which isn't released yet.
+[Winter 2026](docs/sets/winter-2026.md), which is on sale until the end of February 2027.
 
 ### The Peddler
 A travelling merchant who turns up on his own, a little more often than the wandering trader. Each visit he brings five

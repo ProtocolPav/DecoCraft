@@ -130,6 +130,8 @@ Each holds one thing at a time. Clicking with another food swaps them, and gives
 `decocraft:utensil_crock`
 
 ## History
+- **v1.3.0:** nothing can be placed on the blocks anymore, snow doesn't pile up on them, and they can be waterlogged. Standing
+  ones need something under them when they're placed. Hanging ones pop off when what they hang on is gone.
 - **v1.2.1 and v1.2.2:** changed what the Peddler wants for his bargains.
 - **v1.2.0:** the Peddler sells the set.
 - **v1.1.1:** fixed the Tea Towel, which was missing from the game.
