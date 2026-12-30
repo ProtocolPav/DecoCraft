@@ -703,6 +703,10 @@
 								{
 									"item": "minecraft:cake",
 									"quantity": 1
+								},
+								{
+									"item": "minecraft:slime_ball",
+									"quantity": 64
 								}
 							],
 							"gives": [
@@ -720,6 +724,10 @@
 								{
 									"item": "minecraft:cake",
 									"quantity": 1
+								},
+								{
+									"item": "minecraft:slime_ball",
+									"quantity": 64
 								}
 							],
 							"gives": [
@@ -736,7 +744,11 @@
 							"wants": [
 								{
 									"item": "minecraft:honey_bottle",
-									"quantity": 1
+									"quantity": 16
+								},
+								{
+									"item": "minecraft:dragon_breath",
+									"quantity": 16
 								}
 							],
 							"gives": [
@@ -753,7 +765,11 @@
 							"wants": [
 								{
 									"item": "minecraft:honey_bottle",
-									"quantity": 1
+									"quantity": 16
+								},
+								{
+									"item": "minecraft:dragon_breath",
+									"quantity": 16
 								}
 							],
 							"gives": [
@@ -769,8 +785,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_berries",
-									"quantity": 8
+									"item": "minecraft:chorus_fruit",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:pufferfish",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -786,8 +806,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_berries",
-									"quantity": 8
+									"item": "minecraft:chorus_fruit",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:pufferfish",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -803,8 +827,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:cookie",
-									"quantity": 6
+									"item": "minecraft:blaze_powder",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:magma_cream",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -820,8 +848,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:cookie",
-									"quantity": 6
+									"item": "minecraft:blaze_powder",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:magma_cream",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -838,7 +870,11 @@
 							"wants": [
 								{
 									"item": "minecraft:pumpkin_pie",
-									"quantity": 1
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:poisonous_potato",
+									"quantity": 8
 								}
 							],
 							"gives": [
@@ -855,7 +891,11 @@
 							"wants": [
 								{
 									"item": "minecraft:pumpkin_pie",
-									"quantity": 1
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:poisonous_potato",
+									"quantity": 8
 								}
 							],
 							"gives": [
@@ -871,8 +911,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:baked_potato",
-									"quantity": 4
+									"item": "minecraft:rotten_flesh",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:ghast_tear",
+									"quantity": 16
 								}
 							],
 							"gives": [
@@ -888,8 +932,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:baked_potato",
-									"quantity": 4
+									"item": "minecraft:rotten_flesh",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:ghast_tear",
+									"quantity": 16
 								}
 							],
 							"gives": [
@@ -905,8 +953,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:rabbit_stew",
-									"quantity": 1
+									"item": "minecraft:golden_apple",
+									"quantity": 8
+								},
+								{
+									"item": "minecraft:glistering_melon_slice",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -922,8 +974,12 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:rabbit_stew",
-									"quantity": 1
+									"item": "minecraft:golden_apple",
+									"quantity": 8
+								},
+								{
+									"item": "minecraft:glistering_melon_slice",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -940,13 +996,17 @@
 							"wants": [
 								{
 									"item": "minecraft:golden_carrot",
+									"quantity": 64
+								},
+								{
+									"item": "minecraft:nether_star",
 									"quantity": 1
 								}
 							],
 							"gives": [
 								{
 									"item": "decocraft:oil_lamp",
-									"quantity": 2
+									"quantity": 8
 								}
 							],
 							"max_uses": 1,
