@@ -11,9 +11,11 @@ const NONE = "none";
 /** On top of a block, a wreath lies down. That's a block of its own, since every mix of candles is another state. */
 export function layWreath(event: BlockComponentPlayerPlaceBeforeEvent) {
     const { permutationToPlace } = event;
-    if (permutationToPlace.type.id === WREATH && getState<string>(permutationToPlace, "minecraft:block_face") === "up")
-        event.permutationToPlace = BlockPermutation.resolve(CANDLE_WREATH);
+    if (isLying(permutationToPlace)) event.permutationToPlace = BlockPermutation.resolve(CANDLE_WREATH);
 }
+
+const isLying = (permutation: BlockPermutation) =>
+    permutation.type.id === WREATH && getState<string>(permutation, "minecraft:block_face") === "up";
 
 const itemFor = ({ candles }: Candles, value?: string) => Object.keys(candles).find((item) => candles[item] === value);
 
@@ -51,6 +53,10 @@ export function interactCandles(prop: Candles, block: Block, player: Player, hel
 /** Without this, the game would put the candle or the fire next to the wreath. */
 export function registerCandles(props: Record<string, Prop>, interact: (prop: Prop, block: Block, player: Player) => void) {
     const prop = props[CANDLE_WREATH] as Candles;
+    // A safety net: never leave a wreath hanging in the air
+    world.afterEvents.playerPlaceBlock.subscribe(({ block }) => {
+        if (isLying(block.permutation)) block.setPermutation(BlockPermutation.resolve(CANDLE_WREATH));
+    });
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack } = event;
         if (event.cancel || block.typeId !== CANDLE_WREATH || !itemStack || player.isSneaking) return;

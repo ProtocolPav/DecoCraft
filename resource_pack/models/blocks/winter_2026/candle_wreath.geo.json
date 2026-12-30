@@ -754,6 +754,366 @@
 					]
 				},
 				{
+					"name": "candle_1_plain_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_red_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_white_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_green_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								}
+							}
+						}
+					]
+				},
+				{
 					"name": "wick_1",
 					"pivot": [
 						0,
@@ -1264,6 +1624,366 @@
 										-16
 									],
 									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_plain_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_red_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_white_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_green_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
 								}
 							}
 						}
@@ -1786,6 +2506,366 @@
 					]
 				},
 				{
+					"name": "candle_3_plain_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_red_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_white_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_green_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								}
+							}
+						}
+					]
+				},
+				{
 					"name": "wick_3",
 					"pivot": [
 						0,
@@ -2296,6 +3376,366 @@
 										-16
 									],
 									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_plain_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_red_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_white_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white_lit"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_green_lit",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green_lit"
 								}
 							}
 						}

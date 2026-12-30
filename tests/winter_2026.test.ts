@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { BlockPermutation, component, setup, timers } from "./minecraft";
+import { BlockPermutation, component, handlers, setup, timers } from "./minecraft";
 
 const PARTS = [["red_baubles", "sweet_berries"], ["gold_baubles", "gold_nugget"], ["lights", "glow_berries"], ["star", "gold_ingot"]];
 
@@ -112,6 +112,11 @@ describe("the wreath", () => {
             component.beforeOnPlayerPlace(event);
             expect(event.permutationToPlace.type.id).toBe(id);
         }
+    });
+    test("is laid down after all if the game placed the hanging one", () => {
+        const s = setup("decocraft:wreath", { "minecraft:block_face": "up" });
+        handlers.placed({ block: s.block, player: s.player });
+        expect(s.block.typeId).toBe("decocraft:candle_wreath");
     });
     test("takes up to 4 candles in any mix, and gives the same ones back", () => {
         const s = setup("decocraft:candle_wreath");

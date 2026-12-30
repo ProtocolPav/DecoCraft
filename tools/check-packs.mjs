@@ -53,6 +53,9 @@ for (const file of files(`${BP}/blocks`)) {
         if (face.material_instance) need(components["minecraft:material_instances"][face.material_instance], `${id}: no material called ${face.material_instance}`);
     const bones = new Set(model?.bones.map((b) => b.name));
     const conditions = variants.map((v) => v.condition);
+    // The game doesn't load a block that has just one of the two, and that goes for each of its permutations as well
+    for (const { condition, components: c } of variants)
+        need(!c["minecraft:geometry"] === !c["minecraft:material_instances"], `${id}: "${condition}" needs both a geometry and material instances, or neither`);
     for (const [bone, shown] of Object.entries(geo.bone_visibility ?? {})) {
         need(bones.has(bone), `${id}: no bone called ${bone}`);
         if (typeof shown === "string") conditions.push(shown);
