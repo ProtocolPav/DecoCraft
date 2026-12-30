@@ -64,6 +64,14 @@ describe("visits", () => {
     });
 });
 
+test("the snow globe is rare: one showpiece in five, and only one of it", () => {
+    const { groups } = JSON.parse(readFileSync("behaviour_pack/trading/decocraft/winter_2026.json", "utf8")).tiers[0];
+    const all = groups.flatMap((g: any) => g.trades.map((t: any) => ({ ...t, of: g.trades.length })));
+    const globes = all.filter((t: any) => t.gives[0].item === "decocraft:snow_globe_2026");
+    expect(globes).toHaveLength(1);
+    expect([globes[0].of, globes[0].max_uses]).toEqual([5, 1]);
+});
+
 describe("seasons", () => {
     const at = (date: string) => Date.parse(date);
     test("two visits out of three are the winter one, up to the end of February", () => {
@@ -90,9 +98,10 @@ describe("seasons", () => {
     });
 });
 
-test.each([["kitchen", [1, 1, 1, 1, 1], 28], ["winter_2026", [1, 1, 2, 1, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
+test.each([["kitchen", [1, 1, 1, 1, 1], 28], ["winter_2026", [1, 2, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
     const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
     expect(groups.map((g: any) => g.num_to_select)).toEqual([...picks]);
+    expect(picks.reduce((a, b) => a + b, 0)).toBe(5);
     // The game has room for two kinds of item
     for (const g of groups) for (const t of g.trades) expect(t.wants.length).toBeLessThanOrEqual(2);
     // Between them, the slots sell everything in the set

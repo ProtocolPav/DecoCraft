@@ -20,8 +20,8 @@ things from one set: a herb, a small thing, a useful prop, a showpiece and a bar
 plus some emeralds or diamonds, and what he asks for changes from visit to visit. Once he's sold out, or has stayed 40 to
 60 minutes, he leaves when nobody is within 24 blocks.
 
-In a season he often brings the seasonal set instead, in different clothes, and more of it on each visit. Seasons go by the
-date on the computer that runs the world, and end by themselves.
+In a season he often brings the seasonal set instead, in different clothes. Seasons go by the date on the computer
+that runs the world, and end by themselves.
 
 To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
 would. Put `kitchen` or `winter_2026` behind it to choose what he brings. He doesn't visit while the `doMobSpawning` game rule is off.

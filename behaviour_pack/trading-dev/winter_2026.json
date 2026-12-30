@@ -1,16 +1,13 @@
 {
 	"slots": [
 		{
-			"name": "Presents",
+			"name": "Small thing",
 			"stock": 4,
 			"price": "3-5 emerald",
-			"trades": [{ "sells": "4 presents", "for": "4 paper" }]
-		},
-		{
-			"name": "Fairy lights",
-			"stock": 4,
-			"price": "3-5 emerald",
-			"trades": [{ "sells": "4 fairy_lights", "for": "4 glowstone_dust" }]
+			"trades": [
+				{ "sells": "4 presents", "for": "4 paper" },
+				{ "sells": "4 fairy_lights", "for": "4 glowstone_dust" }
+			]
 		},
 		{
 			"name": "Decoration",
@@ -25,15 +22,10 @@
 		},
 		{
 			"name": "Showpiece",
-			"stock": 2,
-			"price": "3-5 diamond",
-			"trades": [{ "sells": "1 gingerbread_castle", "for": "8 cookie" }]
-		},
-		{
-			"name": "Collectible",
-			"stock": 1,
-			"price": "6-8 diamond",
-			"trades": [{ "sells": "1 snow_globe_2026", "for": "4 snow" }]
+			"trades": [
+				{ "sells": "1 gingerbread_castle", "for": "8 cookie", "price": "3-5 diamond", "stock": 2, "odds": 4 },
+				{ "sells": "1 snow_globe_2026", "for": "4 snow", "price": "6-8 diamond", "stock": 1, "odds": 1 }
+			]
 		},
 		{
 			"name": "Bargain",

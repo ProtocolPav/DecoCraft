@@ -8,7 +8,8 @@ with this set, in his winter clothes. The prices are in `behaviour_pack/trading-
 Unless it says otherwise, a block stands on anything, faces you when you place it, and gives no light.
 
 ### Snow Globe
-`decocraft:snow_globe_2026`. This year's collectible: every winter gets a new globe with one scene of its own.
+`decocraft:snow_globe_2026`. This year's collectible: every winter gets a new globe with one scene of its own. The Peddler has it on
+  only one in five of his winter visits, and never more than one.
 - **Empty hand:** shakes it. Snow falls around the snow golem for 5 seconds, then settles.
 - **States:** `shaken`, true or false
 
