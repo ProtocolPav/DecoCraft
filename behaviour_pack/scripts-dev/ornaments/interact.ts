@@ -4,6 +4,7 @@ import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune } from "./kinds";
 import { candlestick } from "./candles";
 import { waxOrScrape } from "./copper";
+import { changeAll, joining } from "./joins";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -34,7 +35,7 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
     switch (prop.kind) {
         case "counter": return counter(prop, block, player, held);
         case "holder": return holder(prop, block, player, held);
-        case "cycle": return cycle(prop, block, held);
+        case "cycle": return cycle(prop, block, player, held);
         case "slots": return slots(prop, block, player, held, at);
         case "decorate": return decorate(prop, block, player, held);
         case "build": return build(prop, block, player, held);
@@ -98,11 +99,13 @@ function holder(prop: Holder, block: Block, player: Player, held?: string) {
     play(block, added.value === "water" ? "bucket.empty_water" : prop.sound ?? ADD);
 }
 
-function cycle(prop: Cycle, block: Block, held?: string) {
+function cycle(prop: Cycle, block: Block, player: Player, held?: string) {
     if (held) return;
     const now = prop.values.indexOf(getState(block.permutation, prop.state)!);
     const next = prop.values[(now + 1) % prop.values.length];
-    set(block, prop.state, next);
+    const big = joining(block.typeId);
+    if (big) changeAll(big, block, next, player.isSneaking);
+    else set(block, prop.state, next);
     if (prop.state === "decocraft:lit") play(block, next ? "fire.ignite" : "random.fizz", 1.2);
     else play(block, prop.sound ?? "random.pop");
 }

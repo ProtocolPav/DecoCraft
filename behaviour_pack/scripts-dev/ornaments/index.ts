@@ -2,9 +2,11 @@ import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPla
 import { PROPS } from "../props";
 import { getState } from "../utils/states";
 import { burn } from "./candles";
+import { showsTime } from "./clock";
 import { oxidize } from "./copper";
 import { dropContents } from "./drops";
 import { interact } from "./interact";
+import { joins } from "./joins";
 
 // Everything DecoCraft adds is an ornament: something to look at, that the rest of the world doesn't build on. Most of that
 // is in the block files (see docs/rules.md). This is the part that Minecraft has no setting for.
@@ -85,6 +87,10 @@ export default function registerOrnaments() {
         blockComponentRegistry.registerCustomComponent("decocraft:candle_flame", { onTick: burn });
         // And copper has this one, until it's fully oxidized or waxed
         blockComponentRegistry.registerCustomComponent("decocraft:oxidizes", { onRandomTick: oxidize });
+        // And clocks, which follow the time in the world
+        blockComponentRegistry.registerCustomComponent("decocraft:shows_time", showsTime);
+        // And the ones that join into one big one, like quilts
+        blockComponentRegistry.registerCustomComponent("decocraft:joins", joins);
     });
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

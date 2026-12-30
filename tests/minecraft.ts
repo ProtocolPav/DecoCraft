@@ -78,6 +78,13 @@ export class Block {
     constructor(readonly dimension: Dimension, public permutation: BlockPermutation) {}
     get typeId() { return this.permutation.type.id; }
     center() { return { x: 0.5, y: 0.5, z: 0.5 }; }
+    private next(x: number, y: number, z: number): any { return this.dimension.getBlock({ x: this.x + x, y: this.y + y, z: this.z + z }); }
+    north() { return this.next(0, 0, -1); }
+    south() { return this.next(0, 0, 1); }
+    east() { return this.next(1, 0, 0); }
+    west() { return this.next(-1, 0, 0); }
+    above() { return this.next(0, 1, 0); }
+    below() { return this.next(0, -1, 0); }
     setPermutation(p: BlockPermutation) {
         // Another block pushes the water out
         if (p.type.id !== this.typeId) this.isWaterlogged = false;
@@ -113,7 +120,9 @@ export const system = {
     currentTick: 0, run: (fn: () => void) => fn(), runInterval: () => 0, runTimeout: (fn: () => void) => { timers.push(fn); return 0; },
     beforeEvents: { startup: event("startup") }, afterEvents: { scriptEventReceive: event("command") },
 };
-export const world = { gameRules: { doTileDrops: true, doMobSpawning: true },
+/** The time of day in the world. */
+export const clock = { time: 0 };
+export const world = { getTimeOfDay: () => clock.time, gameRules: { doTileDrops: true, doMobSpawning: true },
     getDynamicProperty: (k: string) => properties.get(k), setDynamicProperty: (k: string, v: unknown) => { v === undefined ? properties.delete(k) : properties.set(k, v); },
     getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
 

@@ -2,8 +2,9 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick, the Glow Squid Night Light and the Allay Music Box work so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
-> log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
+> **Not released yet.** All 18 blocks work, but only the Chamberstick, the Glow Squid Night Light and the Allay Music Box have been tried in
+> the game. The part up to **Before building** becomes the set's page in the block log, and the rest goes when the set is released.
+> IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 
@@ -13,7 +14,8 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **Goes** on walls. You can walk through it.
 - **Look:** it hangs from an oak rod by three loops. Patchwork is blue, pink and yellow, stripes are blue and white, stars are a big yellow star on a night sky, and flowers are pink and white squares. The cloth is in the tones of Minecraft's cushions, with a white back.
 - **Joining:** to the left, right, top and bottom, on the same wall and with the same pattern. The border only goes around the outside, the pattern runs on, and only the top row has a rod and loops.
-- **Placing** one next to a quilt gives it the same pattern, so that it joins. **Empty hand:** goes through patchwork, stripes, stars and flowers, for the whole big quilt at once.
+- **Placing** one next to a quilt gives it the same pattern, so that it joins. **Empty hand:** goes through patchwork, stripes, stars and flowers, for the whole big quilt at once, up to 64
+  blocks. **Sneak** to change only the one you click, so that two different quilts can hang side by side.
 - **States:** `pattern`, which is patchwork, stripes, stars or flowers; `joined` 0 to 15, which adds up 1 for the left, 2 for the right, 4 for the top and 8 for the bottom, as you look at it
 
 ### Pillow
@@ -129,7 +131,7 @@ its candle works like one on its own.
 `decocraft:bedside_clock`. Minecraft's clock as a real one, to see whether it's time for bed.
 - **Goes** on top of a block, where it stands on a flat base, or on a wall, where it hangs without it. You can walk through it on a wall.
 - **Look:** the clock item in its own colours, 12 pixels wide and 3 deep. The sun and moon turn behind its window, and the back has a keyhole to wind it up.
-- **Shows** the time in the world by itself. Clicking it does nothing.
+- **Shows** the time in the world by itself, in steps of 75 seconds. Clicking it does nothing.
 - **States:** `time` 0 to 15, where 0 is noon and 8 is midnight
 
 ## Before building
@@ -147,15 +149,15 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 ## Code it needs
 | Blocks | Kind | New code |
 |---|---|---|
-| Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Picture Book | `cycle` | |
+| Pillow, Counting Sheep, Midnight Snack | `counter` | Done |
+| Picture Book | `cycle` | Done |
 | Glow Squid Night Light | `cycle` | Done |
-| The seven Cuddly Toys | none, they aren't clicked | |
-| Quilt | `cycle` | Joining: placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns. A click goes through a whole quilt, up to 64 blocks |
-| Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
+| The seven Cuddly Toys | none, they aren't clicked | Done |
+| Quilt | `cycle` with `joins` | Done: `joins.ts`. Placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns |
+| Bedside Clock | none, it isn't clicked | Done: `clock.ts`. Once a second it looks at the time in the world, and turns the dial if it's time |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
-| Slippers | `holder` | |
-| Dream Charm | `decorate` | |
+| Slippers | `holder` | Done |
+| Dream Charm | `decorate` | Done |
 | Allay Music Box | `tune` | Done: a new kind, which plays written music and moves `turn` on by one with each beat. `score.ts` turns the notes into sounds, and the lullaby is in `lullaby.ts` |
 
 - **The allay's texture** belongs to a mob, so our `terrain_texture.json` has a name for it, `decocraft:allay`. Test in the game that a
@@ -165,7 +167,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 1,470 in total, or 1,530 with `on_bed`. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
+- **Block permutations:** 1,580 for all of DecoCraft, before any `on_bed`. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:

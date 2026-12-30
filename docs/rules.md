@@ -55,6 +55,7 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
   `all` don't work.
 - Popping off needs `neighbor_change` as well, watching the sides that can hold it up. Without a list of blocks to look for,
   the filter doesn't notice that a wall is gone. `scripts-dev/ornaments/index.ts` does the rest.
+- Blocks that join into one big one, like quilts, have `decocraft:joins`, and their `neighbor_change` watches above and below too.
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
 - It faces the player who places it, or away from its wall.
 

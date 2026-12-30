@@ -42,6 +42,9 @@ export interface Cycle {
     state: string;
     values: (string | number | boolean)[];
     sound?: Sound;
+    /** For ones that join into one big one with those next to them: the state that says on which sides. A click changes all of
+     *  them, and only this one when you sneak. See joins.ts. */
+    joins?: string;
 }
 
 /** Separate places that are each full or empty. The one closest to where the player clicks is used. */

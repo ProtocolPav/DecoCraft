@@ -144,6 +144,51 @@
 		},
 		"decocraft:pink_candle_lit": {
 			"textures": "textures/blocks/candles/pink_candle_lit"
+		},
+		"decocraft:quilt": {
+			"textures": "textures/blocks/cottage_bedroom/quilt"
+		},
+		"decocraft:pillow": {
+			"textures": "textures/blocks/cottage_bedroom/pillow"
+		},
+		"decocraft:counting_sheep": {
+			"textures": "textures/blocks/cottage_bedroom/counting_sheep"
+		},
+		"decocraft:picture_book": {
+			"textures": "textures/blocks/cottage_bedroom/picture_book"
+		},
+		"decocraft:cuddly_panda": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_panda"
+		},
+		"decocraft:cuddly_fox": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_fox"
+		},
+		"decocraft:cuddly_axolotl": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_axolotl"
+		},
+		"decocraft:cuddly_creeper": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_creeper"
+		},
+		"decocraft:cuddly_bee": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_bee"
+		},
+		"decocraft:cuddly_warden": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_warden"
+		},
+		"decocraft:cuddly_cheeky_bugger": {
+			"textures": "textures/blocks/cottage_bedroom/cuddly_cheeky_bugger"
+		},
+		"decocraft:midnight_snack": {
+			"textures": "textures/blocks/cottage_bedroom/midnight_snack"
+		},
+		"decocraft:slippers": {
+			"textures": "textures/blocks/cottage_bedroom/slippers"
+		},
+		"decocraft:dream_charm": {
+			"textures": "textures/blocks/cottage_bedroom/dream_charm"
+		},
+		"decocraft:bedside_clock": {
+			"textures": "textures/blocks/cottage_bedroom/bedside_clock"
 		}
 	}
 }
