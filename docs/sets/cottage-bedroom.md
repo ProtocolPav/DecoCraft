@@ -1,5 +1,5 @@
 # Cottage Bedroom
-**Goodnight:** the last ten minutes before you sleep. A set of 16 blocks for small bedrooms, from
+**Goodnight:** the last ten minutes before you sleep. A set of 13 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
 > **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book have a model. The part up to **Before building** becomes the set's page in the block
@@ -33,6 +33,11 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **Empty hand:** turns the page: closed, a creeper, a dragon, and a villager asleep at the end.
 - **States:** `page`, which is closed, creeper, dragon or end
 
+### Cuddly Toy
+`decocraft:cuddly_toy`. A floppy plush sitting up, with stitches and button eyes.
+- **Empty hand:** changes the animal: a panda, a fox, an axolotl or a baby creeper.
+- **States:** `animal`, which is panda, fox, axolotl or creeper
+
 ## Bedside
 ### Chamberstick
 `decocraft:chamberstick`. A little copper dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
@@ -64,19 +69,7 @@ its candle works like one on its own.
 - **Empty hand:** winds it up. The allay turns around twice to a short tune, one step for each note, and stops facing forwards.
 - **States:** `turn` 0 to 7
 
-## Washing and dressing
-### Wash Basin
-`decocraft:wash_basin`
-- **Click with** a water bucket to fill it. You keep the empty bucket.
-- **Scoop it out** with an empty bucket. **Empty hand:** pours the water away.
-- **Drops** itself. The water is lost.
-- **States:** `contents`, which is empty or water
-
-### Vanity Tray
-`decocraft:vanity_tray`. It comes with everything on it.
-- **Empty hand:** shows or hides the thing closest to where you click.
-- **States:** `brush`, `mirror` and `perfume`, true or false
-
+## Getting ready for bed
 ### Slippers
 `decocraft:slippers`
 - **Look:** a pair side by side, both facing the front. A round toe and heel, with a soft white rim around an opening you can see into, in the Pillow's light blue and white. As animals they're furry all over, in the exact tones of Minecraft's brown rabbit, with ears that lean back and a cotton tail, or of its cow, with a snout, horns and white patches.
@@ -90,25 +83,12 @@ its candle works like one on its own.
 - **States:** `nightcap`, `gown` and `satchel`, true or false
 
 ## Around the room
-### Little Trunk
-`decocraft:little_trunk`. Much smaller than a chest. It shows one keepsake, and isn't storage.
-- **Click with** white wool, a book or a poppy, while it's open. Clicking with another one swaps them.
-- **Empty hand:** opens and closes it. **Sneak:** takes the keepsake, while it's open.
-- **States:** `keepsake`, which is empty, wool, book or poppy; `lid`, true or false
-
 ### Dream Charm
 `decocraft:dream_charm`. A hoop of woven string.
 - **Goes** under a block. You can walk through it.
 - **Click with** a feather, a phantom membrane and an amethyst shard. In any order, once each.
 - **Empty hand:** takes the last one off.
 - **States:** `feathers`, `membrane` and `amethyst`, true or false
-
-### Bed Warmer
-`decocraft:bed_warmer`. A copper pan with a long handle and holes in its lid.
-- **Goes** on walls. You can walk through it.
-- **Click with** coal: it glows through the holes. **Empty hand:** takes the coal out.
-- **Light:** 3 with coal in it
-- **States:** `contents`, which is empty or coal
 
 ### Bedside Clock
 `decocraft:bedside_clock`. Minecraft's clock as a real one, to see whether it's time for bed.
@@ -119,13 +99,13 @@ its candle works like one on its own.
 
 ## Before building
 **Test things on beds in the game first.** A bed is 9 pixels tall and nothing lowers our blocks, so one placed on a bed would
-hover 7 pixels above it. The Pillow, Counting Sheep and Picture Book all belong there. Use a stand-in block to find out:
+hover 7 pixels above it. The Pillow, Counting Sheep, Picture Book and Cuddly Toy all belong there. Use a stand-in block to find out:
 
 1. Can one of our blocks be placed on a bed at all, by sneaking?
 2. Can you still sleep in the bed, and click it, with something on it?
 3. Does moving the block down 7 pixels with `minecraft:transformation` move its outline too?
 
-If all three work, those three get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
+If all three work, those four get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
 away has to be decided too: `standing` blocks stay, which would leave them sunk into whatever comes next. That's a change to
 [the rules](../rules.md), so agree on it first. If the test fails, they only go on full blocks.
 
@@ -133,13 +113,12 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Picture Book, Glow Squid Night Light | `cycle` | |
+| Picture Book, Cuddly Toy, Glow Squid Night Light | `cycle` | |
 | Quilt | `cycle` | Joining: placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns. A click goes through a whole quilt, up to 64 blocks |
 | Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
-| Slippers, Wash Basin, Little Trunk, Bed Warmer | `holder` | |
+| Slippers | `holder` | |
 | Dream Charm | `decorate` | |
-| Vanity Tray | `slots` | |
 | Peg Rail | `slots` | Done: `nearestSlots` also works on walls, where `block_face` says which way a block is turned |
 | Allay Music Box | `tune` | Done: a new kind, which plays a note and moves `turn` on by one, 16 times. It still needs its melody |
 
@@ -149,7 +128,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 1,440 in total, or 1,480 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
+- **Block permutations:** about 1,380 in total, or 1,440 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -165,7 +144,7 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
   top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
-The quilt patterns, book pages and the allay need textures of their own. Everything stays under one block tall.
+The quilt patterns, book pages, cuddly toys, squid and the allay need textures of their own. Everything stays under one block tall.
 
 ## Tooltips
 | Block | Tooltip |
@@ -174,17 +153,14 @@ The quilt patterns, book pages and the allay need textures of their own. Everyth
 | Pillow | Stack up to 4 |
 | Counting Sheep | Count up to 4 |
 | Picture Book | Click to turn the page |
+| Cuddly Toy | Click to change the animal |
 | Chamberstick | Add any candle & light it |
 | Glow Squid Night Light | Click to change the light |
 | Midnight Snack | Add up to 2 cookies |
 | Allay Music Box | Wind it up |
-| Wash Basin | Fill with a water bucket |
-| Vanity Tray | Click things to show or hide them |
 | Slippers | Add rabbit hide or leather |
 | Peg Rail | Click things to show or hide them |
-| Little Trunk | Open it & add wool, a book or a poppy |
 | Dream Charm | Add a feather, membrane & amethyst |
-| Bed Warmer | Fill with coal |
 
 ## The Peddler
 **Outfit:** a nightshirt and nightcap, with a chamberstick in his hand.
@@ -193,16 +169,16 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
-| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book |
-| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Bedside Clock for 4 gold ingots · Wash Basin for 6 clay balls · Vanity Tray for 4 glass · Bed Warmer for 4 copper ingots |
-| Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Little Trunk for 8 spruce planks · Glow Squid Night Light for 6 glow ink sacs |
+| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book · Cuddly Toy for 3 white wool |
+| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Bedside Clock for 4 gold ingots |
+| Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
 
 ## Building order
 1. The bed test, and what it changes above.
 2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Bedside Clock.
-3. The ones with more parts: Quilt, Picture Book, Wash Basin, Bed Warmer, Glow Squid Night Light, Dream Charm.
-4. The most work: Vanity Tray, Peg Rail, Little Trunk, Allay Music Box.
+3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, Cuddly Toy.
+4. The most work: Peg Rail, Allay Music Box.
 5. The Peddler's outfit and prices.
 
 ## Still to decide
