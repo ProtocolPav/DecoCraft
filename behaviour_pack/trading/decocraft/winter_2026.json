@@ -353,7 +353,7 @@
 								{
 									"choice": [
 										{
-											"item": "minecraft:coal_block",
+											"item": "minecraft:coal",
 											"quantity": 16
 										},
 										{
