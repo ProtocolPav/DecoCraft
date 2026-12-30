@@ -10,6 +10,20 @@ really needs an exception, agree on it first and write it down here.
 - Clicking it only changes how it looks. It doesn't craft, store, power or give anything that wasn't put in.
 - It looks like it belongs in Minecraft: Minecraft's own textures where they fit, and simple shapes.
 
+### It looks like Minecraft made it
+You have to be able to tell what it is without its name.
+
+- **The outline comes first.** Pick the shape, pose or pattern that gives it away, like a propped-up pillow with a head dent and
+  mattress stripes. A plain box looks like nothing, however well it's painted.
+- **As few boxes as that takes, on whole pixels.** No half-pixel trims, and nothing small that could be painted.
+- **Paint the softness.** Uneven puffs and dents of a few pixels each, lit from the top left and darker towards the bottom. No random
+  noise, and no hard outlines.
+- **One or two colours for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are
+  our own.
+- **Minecraft's own textures** for plain materials like planks, copper, quartz and wool. For metal, put the texture's bright edge along the
+  top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
+- **Straight, or tilted by 22.5 degrees** when something leans.
+
 ## It works with Vibrant Visuals
 Every texture of our own comes with a map that says what each pixel is made of. Without one, a gold bell looks like yellow cloth.
 Minecraft's own textures already have theirs.
@@ -56,12 +70,48 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
 - **Beds are lower than a block.** A standing block that belongs on one has `"on_beds": true` next to `goes`, and an `on_bed` state. It's
   7 pixels lower while there's a bed under it, and `neighbor_change` watches `down` for that. When the bed goes, it stays like any other
   standing block, and moves back up.
+- **Lecterns are slanted.** A standing block that belongs on one has `"on_lecterns": true` and an `on_lectern` state, and `neighbor_change`
+  watches `down`. It takes over the lectern's direction, so it faces the reader. The game only turns blocks by quarters, so the tilt is
+  in the model: a second set of its parts, called `lectern_…`, turned by 22.5 degrees. Tilt each part, not the group.
 - Popping off needs `neighbor_change` as well, watching the sides that can hold it up. Without a list of blocks to look for,
   the filter doesn't notice that a wall is gone. `scripts-dev/ornaments/index.ts` does the rest.
 - Blocks that join into one big one, like quilts, have `decocraft:joins`, and their `neighbor_change` watches above and below too.
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
 - It faces the player who places it, or away from its wall. The trait only remembers the direction, so the block also needs a
   `minecraft:transformation` for each of the four.
+
+## In the inventory and in the hand
+Players see a block here before they ever place it, so this is as much a part of it as the model. `bun run check` looks at all of it.
+
+- **It shows its front, everywhere:** in the inventory, in your hand and in an item frame, like Minecraft's own blocks. In the
+  inventory, the front is on the right-hand side. The angles below do that.
+- **The inventory shows the state a block starts with.** That one is turned by 180 degrees, so that the angles are the same for every
+  block. A standing block has that already. One that goes on walls needs a `minecraft:transformation` of 180 degrees for the block
+  itself, next to the ones for each wall.
+- **It's big enough to see in the hand.** Without settings of its own, a small block sits below the edge of the screen. Set them in
+  Blockbench's **Display** mode, and `bun run models` puts them in the geometry. Don't trust Blockbench's own starting values: with
+  those, the game shows the back.
+
+| Where | Size, going by its longest side | How it's turned |
+|---|---|---|
+| Inventory | fills the slot by itself (`fit_to_frame`) | 30, 225, 0, or 15, 205, 0 if it's flat, so that you see more of its face |
+| First person | 7 pixels, at most 0.65 of its real size, in the middle of the hand and not the bottom | 15, 155, 0, so that it faces you |
+| Third person | 7 pixels, at most 0.6 | 70, 0, 0, so that it faces forwards |
+| On the ground | 5 pixels | it spins, so it doesn't matter |
+| Item frame | 11 pixels | 0, 0, 0, so that it faces out |
+
+- **Most blocks show their model.** Give one a **flat icon** only if Minecraft does that for the same kind of thing, like its cushions,
+  beds, books and paintings. It doesn't have to look exactly like the block. Don't overdo it: in Cottage Bedroom it's 3 out of 18.
+- **To make a flat icon,** draw it 16 by 16 with a dark outline, light from the top left, in the tones of the block. In the block's
+  Blockbench model it's called `<block>_icon.png`, with its maps in `<block>_icon_mer.png` and `<block>_icon_subsurface.png`. Then add
+  an item with the same ID as the block in `behaviour_pack/items`, with `replace_block_item`, and its name as `item.<ID>` in `en_US.lang`.
+
+### Tooltips
+- **Only for what you wouldn't find out by yourself,** like which items a Dream Charm takes. If you'd try it anyway, like turning on a lamp,
+  lighting a candle or adding another pillow, it has none. Those are in `MAKES_SENSE` in `tools/check-packs.mjs`.
+- **A name can do the job.** The Candlestick was called Chamberstick first, and needed a tooltip to say that a candle goes on it.
+- **Keep them short:** what to add or do, not how many fit or that you have to click.
+- A yearly collectible, like the Snow Globe, has its season on a second, coloured line.
 
 ## Copper oxidizes
 An ornament with a copper texture as its main metal works like Minecraft's own copper. Small details, like the crank of the Allay Music
@@ -81,6 +131,11 @@ Box, don't count.
   Quilt and its 69. Give some of its states a model of their own instead, like the Quilt has one for each pattern.
 - **At least one pixel of the model stays in its block,** also when it's lowered onto a bed. One that's less than 8 pixels tall needs a
   see-through pixel higher up for that, called `anchor` like in the Picture Book, which only shows while it's on a bed.
+- **A flat part only has one side.** The game shows it from behind as well, so two sides in the same place flicker, like the wings of the
+  first Cuddly Bee. `bun run models` leaves the second one out.
+- **A picture on top of another surface needs a hole behind it.** With both there, they flicker from a few blocks away, however small or
+  big the gap looks up close. The Bedside Clock's case is see-through right behind its dial. If you can't cut a hole, because it's
+  Minecraft's own texture, leave at least 0.15 pixels between them.
 - **A block that ticks** has `minecraft:tick` for the whole block, not only for some of its states.
 
 ## The rest

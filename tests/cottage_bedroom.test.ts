@@ -4,11 +4,11 @@ import { CANDLES } from "../behaviour_pack/scripts-dev/ornaments/kinds";
 import { components, setup, timers } from "./minecraft";
 import { LULLABY } from "../behaviour_pack/scripts-dev/cottage_bedroom/lullaby";
 
-const ID = "decocraft:chamberstick";
+const ID = "decocraft:candlestick";
 const lit = { "decocraft:holds": "candle", "decocraft:lit": true };
 const FLINT = "minecraft:flint_and_steel";
 
-describe("chamberstick", () => {
+describe("candlestick", () => {
     test("holds every candle there is, and gives the same one back", () => {
         expect(CANDLES).toHaveLength(17);
         for (const candle of CANDLES) {
@@ -72,7 +72,7 @@ describe("chamberstick", () => {
         expect([s.state("lit"), flint.wear.damage]).toEqual([true, 0]);
     });
     test("burns just above the wick, and water puts it out", () => {
-        const { height } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/chamberstick.json", "utf8"))["minecraft:block"].components["decocraft:candle_flame"];
+        const { height } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/candlestick.json", "utf8"))["minecraft:block"].components["decocraft:candle_flame"];
         const tick = (s: ReturnType<typeof setup>) => components["decocraft:candle_flame"].onTick({ block: s.block, dimension: s.dimension }, { params: { height } });
         const s = setup(ID, lit);
         tick(s);

@@ -9,7 +9,8 @@ const need = (ok, message) => ok || problems.push(message);
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const files = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".json")).map((f) => join(dir, f));
 
-const lang = new Set(readFileSync(`${RP}/texts/en_US.lang`, "utf8").split("\n").map((l) => l.split("=")[0]));
+const texts = new Map(readFileSync(`${RP}/texts/en_US.lang`, "utf8").split("\n").map((l) => l.split("=")));
+const lang = new Set(texts.keys());
 const terrain = json(`${RP}/textures/terrain_texture.json`).texture_data;
 const icons = json(`${RP}/textures/item_texture.json`).texture_data;
 const sounds = json(`${RP}/blocks.json`);
@@ -48,6 +49,15 @@ const GOES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "up"]
 /** Where the block that holds it up can be, for the ones that pop off through the script. */
 const WATCHES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "down"].sort(), ceiling: ["up"] };
 
+/** Blocks that can be clicked, but don't need a tooltip: you'd try it without one. */
+const MAKES_SENSE = /^decocraft:(presents|fairy_lights|pillow|counting_sheep|picture_book|candlestick|allay_music_box|(waxed_)?((exposed|weathered|oxidized)_)?glow_squid_night_light)$/;
+
+/** Blocks with a flat icon in the inventory, which is an item with the same ID. */
+const flat = new Set(files(`${BP}/items`).map((f) => json(f)["minecraft:item"])
+    .filter((i) => i.components["minecraft:block_placer"]?.replace_block_item).map((i) => i.description.identifier));
+/** How big the other ones are in the hand and so on. Blockbench's Display mode sets it. */
+const SHOWN = ["gui", "firstperson_righthand", "firstperson_lefthand", "thirdperson_righthand", "thirdperson_lefthand", "ground", "fixed"];
+
 let permutations = 0;
 const ids = new Set();
 for (const file of files(`${BP}/blocks`)) {
@@ -80,9 +90,10 @@ for (const file of files(`${BP}/blocks`)) {
     // The filter alone doesn't notice when a wall or ceiling is gone
     // The ones that join with those next to them watch above and below as well
     // And the ones that can lie on a bed watch whether it's still there
-    const bed = components["decocraft:ornament"]?.on_beds;
-    const watches = components["decocraft:joins"] ? [...WATCHES[goes], "down", "up"].sort() : bed ? ["down"] : WATCHES[goes];
+    const { on_beds: bed, on_lecterns: lectern } = components["decocraft:ornament"] ?? {};
+    const watches = components["decocraft:joins"] ? [...WATCHES[goes], "down", "up"].sort() : bed || lectern ? ["down"] : WATCHES[goes];
     need(!bed || (goes === "standing" && states["decocraft:on_bed"]), `${id}: only a standing block with an on_bed state can lie on a bed`);
+    need(!lectern || (goes === "standing" && states["decocraft:on_lectern"]), `${id}: only a standing block with an on_lectern state can lie on a lectern`);
     need(isDeepStrictEqual(components["minecraft:neighbor_change"]?.neighbor_directions?.toSorted(), watches), `${id}: neighbor_change has to watch ${watches ?? "nothing"}`);
     need(!!filter?.[0].block_filter === (goes === "planted"), `${id}: only planted blocks are picky about the block they're on`);
     need(!goes?.startsWith("wall") || description.traits?.["minecraft:placement_position"], `${id}: needs the placement_position trait to face away from its wall`);
@@ -94,6 +105,10 @@ for (const file of files(`${BP}/blocks`)) {
         const turned = WALLS.map((way) => variants.find((v) => v.condition.includes(`q.block_state('${facing}') == '${way}'`) && v.components["minecraft:transformation"])?.components["minecraft:transformation"].rotation?.[1]);
         need(!turned.includes(undefined) && new Set(turned).size === 4, `${id}: doesn't turn to face all four ways, it needs a transformation for each ${facing}`);
     }
+
+    // The inventory shows the state it starts with. On a wall, that's one it never has in the world, so it isn't one of the four
+    if (facing === "minecraft:block_face" || states["minecraft:block_face"])
+        need(components["minecraft:transformation"]?.rotation?.[1] === 180, `${id}: shows its back in the inventory, the block itself needs a transformation of 180 degrees`);
 
     // It can have another model for some of its states, like the quilt has one for each pattern
     const looks = [components, ...variants.map((v) => v.components)].filter((c) => c["minecraft:geometry"]);
@@ -139,8 +154,21 @@ for (const file of files(`${BP}/blocks`)) {
     need(sounds[id], `${id}: no sound in blocks.json`);
     need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);
     if (components["decocraft:prop"] && description.menu_category.category !== "none")
-        need(lang.has(`tile.${id}.tooltip`), `${id}: can be clicked, but has no tooltip saying so in en_US.lang`);
+        need(lang.has(`tile.${id}.tooltip`) !== MAKES_SENSE.test(id), `${id}: can be clicked, so it needs a tooltip in en_US.lang, or a place in MAKES_SENSE if you'd try that anyway`);
     if (description.menu_category.category !== "none") need(catalog.includes(id), `${id}: missing from the item catalog`);
+
+    for (const { item_display_transforms: shown = {}, description: { identifier } } of flat.has(id) ? [] : models) {
+        const missing = SHOWN.filter((s) => !shown[s]);
+        need(!missing.length, `${id}: ${identifier} has no display settings for ${missing.join(", ")}`);
+        // With settings of its own, the game shows a model from the other side than Blockbench does: at 0 degrees, you'd see its back
+        const turn = shown.gui?.rotation[1];
+        need(turn === undefined || (turn > 90 && turn < 270), `${id}: ${identifier} shows its back in the inventory, turn it by half a circle in its display settings`);
+    }
+    // The game shows each side of a part from behind as well, so with two in one place they flicker, like the wings of the first bee
+    for (const { bones, description: { identifier } } of models)
+        for (const { size, uv, origin } of bones.flatMap((b) => b.cubes))
+            for (const [axis, a, b] of [[0, "east", "west"], [1, "up", "down"], [2, "north", "south"]])
+                need(size[axis] || !uv[a] || !uv[b], `${id}: a flat part at ${origin} in ${identifier} has two sides in the same place`);
 
     // Past the edge of its texture, the game shows a bit of whichever one is next to it
     for (const { bones, description: { texture_width: width, texture_height: height } } of models)
@@ -169,6 +197,13 @@ for (const file of files(`${BP}/items`)) {
     need(lang.has(`item.${description.identifier}`), `${description.identifier}: no name in en_US.lang`);
     const { block } = components["minecraft:block_placer"] ?? {};
     if (block) need(ids.has(block), `${description.identifier}: places ${block}, which doesn't exist`);
+    // The item has names of its own, which have to say the same as the block's
+    if (flat.has(description.identifier)) {
+        const id = description.identifier;
+        need(block === id, `${id}: has to place the block with the same ID`);
+        need(texts.get(`item.${id}`) === texts.get(`tile.${id}.name`) && texts.get(`item.${id}.tooltip`) === texts.get(`tile.${id}.tooltip`), `${id}: its name or tooltip in en_US.lang isn't the same for the block and the item`);
+        need(existsSync(`${RP}/${icons[id]?.textures}.texture_set.json`), `${id}: its icon has no maps for Vibrant Visuals`);
+    }
 }
 for (const key of lang) {
     const id = key.match(/^(?:tile|item)\.(decocraft:[a-z0-9_]+)\.(?:name|tooltip)$/)?.[1];

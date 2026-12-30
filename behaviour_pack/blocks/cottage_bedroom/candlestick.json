@@ -2,7 +2,7 @@
 	"format_version": "1.26.70",
 	"minecraft:block": {
 		"description": {
-			"identifier": "decocraft:chamberstick",
+			"identifier": "decocraft:candlestick",
 			"menu_category": {
 				"category": "construction",
 				"group": "decocraft:itemGroup.name.cottage_bedroom"
@@ -47,7 +47,7 @@
 		},
 		"components": {
 			"minecraft:geometry": {
-				"identifier": "geometry.decocraft.chamberstick",
+				"identifier": "geometry.decocraft.candlestick",
 				"bone_visibility": {
 					"candle": "q.block_state('decocraft:holds') != 'empty'"
 				}
@@ -192,7 +192,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'white' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -217,7 +217,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_gray' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -242,7 +242,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'gray' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -267,7 +267,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'black' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -292,7 +292,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'brown' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -317,7 +317,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'red' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -342,7 +342,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'orange' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -367,7 +367,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'yellow' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -392,7 +392,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'lime' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -417,7 +417,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'green' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -442,7 +442,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'cyan' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -467,7 +467,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_blue' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -492,7 +492,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'blue' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -517,7 +517,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'purple' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -542,7 +542,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'magenta' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -567,7 +567,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'pink' && !q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -592,7 +592,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'candle' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -617,7 +617,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'white' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -642,7 +642,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_gray' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -667,7 +667,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'gray' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -692,7 +692,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'black' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -717,7 +717,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'brown' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -742,7 +742,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'red' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -767,7 +767,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'orange' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -792,7 +792,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'yellow' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -817,7 +817,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'lime' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -842,7 +842,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'green' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -867,7 +867,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'cyan' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -892,7 +892,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_blue' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -917,7 +917,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'blue' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -942,7 +942,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'purple' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -967,7 +967,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'magenta' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}
@@ -992,7 +992,7 @@
 				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'pink' && q.block_state('decocraft:lit')",
 				"components": {
 					"minecraft:geometry": {
-						"identifier": "geometry.decocraft.chamberstick",
+						"identifier": "geometry.decocraft.candlestick",
 						"bone_visibility": {
 							"candle": "q.block_state('decocraft:holds') != 'empty'"
 						}

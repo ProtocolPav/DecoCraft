@@ -105,11 +105,54 @@ describe("things on a bed", () => {
     test("are the ones that belong there, 7 pixels lower whichever way they face", () => {
         for (const id of ON_BEDS) {
             const { components: c, permutations } = JSON.parse(readFileSync(`behaviour_pack/blocks/cottage_bedroom/${id}.json`, "utf8"))["minecraft:block"];
-            expect([id, c["decocraft:ornament"]]).toEqual([id, params.params]);
+            expect([id, c["decocraft:ornament"]]).toEqual([id, { ...params.params, ...(id === "picture_book" && { on_lecterns: true }) }]);
             const turned = (on: boolean) => permutations.filter((p: any) => p.components["minecraft:transformation"] && p.condition.includes("on_bed") === on).map((p: any) => p.components["minecraft:transformation"]);
             expect(turned(true)).toEqual(turned(false).map((t: any) => ({ ...t, translation: [0, -7 / 16, 0] })));
             expect(turned(true)).toHaveLength(4);
         }
+    });
+});
+
+describe("the picture book on a lectern", () => {
+    const ornament = components["decocraft:ornament"], params = { params: { goes: "standing", on_beds: true, on_lecterns: true } };
+    const on = (typeId: string, facing = "north", states = {}) => {
+        const s = setup("decocraft:picture_book", states);
+        const put = (id: string, way = facing) => s.dimension.blocks.set("0 -1 0", { typeId: id, permutation: { getState: (n: string) => id === "minecraft:lectern" && n === "minecraft:cardinal_direction" ? way : undefined } } as never);
+        put(typeId);
+        return { ...s, put, look: () => ["decocraft:on_lectern", "decocraft:on_bed", "minecraft:cardinal_direction", "decocraft:page"].map((n) => s.block.permutation.getState(n)) };
+    };
+    test("faces whoever reads at the lectern, not whoever placed it", () => {
+        for (const facing of ["north", "east", "south", "west"]) {
+            const { block } = on("minecraft:lectern", facing, { "minecraft:cardinal_direction": "south" }), event = { block, permutationToPlace: block.permutation, cancel: false };
+            ornament.beforeOnPlayerPlace(event, params);
+            expect([event.cancel, event.permutationToPlace.getState("decocraft:on_lectern"), event.permutationToPlace.getState("minecraft:cardinal_direction")]).toEqual([false, true, facing]);
+        }
+    });
+    test("lies flat again when the lectern is gone, on the same page and facing the same way", () => {
+        const s = on("minecraft:lectern", "west", { "minecraft:cardinal_direction": "west", "decocraft:on_lectern": true, "decocraft:page": "dragon" });
+        const changed = () => ornament.onNeighborChanged({ block: s.block, dimension: s.dimension }, params);
+        // Turning a page of the lectern's own book sets this off as well
+        const before = s.block.permutation;
+        changed();
+        expect(s.block.permutation).toBe(before);
+        s.put("minecraft:air"); changed();
+        expect(s.look()).toEqual([false, false, "west", "dragon"]);
+        s.put("minecraft:lectern", "east"); changed();
+        expect(s.look()).toEqual([true, false, "east", "dragon"]);
+        s.put("minecraft:bed"); changed();
+        expect(s.look()).toEqual([false, true, "east", "dragon"]);
+    });
+    test("shows the same parts as anywhere else, but tilted like the lectern's top", () => {
+        const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/picture_book.json", "utf8"))["minecraft:block"];
+        const { bones } = JSON.parse(readFileSync("resource_pack/models/blocks/cottage_bedroom/picture_book.geo.json", "utf8"))["minecraft:geometry"][0];
+        const cubes = (name: string) => bones.find((b: any) => b.name === name).cubes;
+        for (const name of ["closed", "open", "creeper", "dragon", "end"]) {
+            expect(c["minecraft:geometry"].bone_visibility[name].replace("&& !", "&& ")).toBe(c["minecraft:geometry"].bone_visibility[`lectern_${name}`]);
+            const flat = cubes(name), tilted = cubes(`lectern_${name}`);
+            expect(tilted.map((t: any) => [t.uv, t.size.map(Math.round)])).toEqual(flat.map((f: any) => [f.uv, f.size.map(Math.round)]));
+            expect(tilted.every((t: any) => t.rotation)).toBe(true);
+        }
+        expect(cubes("lectern_closed").every((t: any) => t.rotation[0] === 22.5)).toBe(true);
     });
 });
 

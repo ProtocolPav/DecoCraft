@@ -17,6 +17,10 @@
 				"decocraft:on_bed": [
 					false,
 					true
+				],
+				"decocraft:on_lectern": [
+					false,
+					true
 				]
 			},
 			"traits": {
@@ -32,11 +36,16 @@
 			"minecraft:geometry": {
 				"identifier": "geometry.decocraft.picture_book",
 				"bone_visibility": {
-					"closed": "q.block_state('decocraft:page') == 'closed'",
-					"open": "q.block_state('decocraft:page') != 'closed'",
-					"creeper": "q.block_state('decocraft:page') == 'creeper'",
-					"dragon": "q.block_state('decocraft:page') == 'dragon'",
-					"end": "q.block_state('decocraft:page') == 'end'",
+					"closed": "q.block_state('decocraft:page') == 'closed' && !q.block_state('decocraft:on_lectern')",
+					"open": "q.block_state('decocraft:page') != 'closed' && !q.block_state('decocraft:on_lectern')",
+					"creeper": "q.block_state('decocraft:page') == 'creeper' && !q.block_state('decocraft:on_lectern')",
+					"dragon": "q.block_state('decocraft:page') == 'dragon' && !q.block_state('decocraft:on_lectern')",
+					"end": "q.block_state('decocraft:page') == 'end' && !q.block_state('decocraft:on_lectern')",
+					"lectern_closed": "q.block_state('decocraft:page') == 'closed' && q.block_state('decocraft:on_lectern')",
+					"lectern_open": "q.block_state('decocraft:page') != 'closed' && q.block_state('decocraft:on_lectern')",
+					"lectern_creeper": "q.block_state('decocraft:page') == 'creeper' && q.block_state('decocraft:on_lectern')",
+					"lectern_dragon": "q.block_state('decocraft:page') == 'dragon' && q.block_state('decocraft:on_lectern')",
+					"lectern_end": "q.block_state('decocraft:page') == 'end' && q.block_state('decocraft:on_lectern')",
 					"anchor": "q.block_state('decocraft:on_bed')"
 				}
 			},
@@ -107,7 +116,8 @@
 			},
 			"decocraft:ornament": {
 				"goes": "standing",
-				"on_beds": true
+				"on_beds": true,
+				"on_lecterns": true
 			},
 			"minecraft:neighbor_change": {
 				"neighbor_directions": [
@@ -258,6 +268,68 @@
 								12,
 								3,
 								14
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:on_lectern')",
+				"components": {
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							6,
+							12
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								3,
+								12
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:on_lectern') && q.block_state('decocraft:page') == 'closed'",
+				"components": {
+					"minecraft:selection_box": {
+						"origin": [
+							-4,
+							0,
+							-8
+						],
+						"size": [
+							8,
+							6,
+							12
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								0
+							],
+							"max": [
+								12,
+								4,
+								12
 							]
 						}
 					]

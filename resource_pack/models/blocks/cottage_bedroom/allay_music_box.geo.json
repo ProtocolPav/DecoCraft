@@ -1766,17 +1766,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -1809,17 +1798,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -2319,17 +2297,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -2362,17 +2329,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -2872,17 +2828,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -2915,17 +2860,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -3425,17 +3359,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -3468,17 +3391,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -3978,17 +3890,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -4021,17 +3922,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -4531,17 +4421,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -4574,17 +4453,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -5084,17 +4952,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -5127,17 +4984,6 @@
 									],
 									"uv_size": [
 										8,
-										5
-									],
-									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
 										5
 									],
 									"material_instance": "allay"
@@ -5637,17 +5483,6 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						},
@@ -5683,23 +5518,134 @@
 										5
 									],
 									"material_instance": "allay"
-								},
-								"west": {
-									"uv": [
-										24,
-										22
-									],
-									"uv_size": [
-										-8,
-										5
-									],
-									"material_instance": "allay"
 								}
 							}
 						}
 					]
 				}
-			]
+			],
+			"item_display_transforms": {
+				"gui": {
+					"rotation": [
+						30,
+						225,
+						0
+					],
+					"translation": [
+						0,
+						0,
+						0
+					],
+					"scale": [
+						0.625,
+						0.625,
+						0.625
+					],
+					"fit_to_frame": true
+				},
+				"firstperson_righthand": {
+					"rotation": [
+						15,
+						155,
+						0
+					],
+					"translation": [
+						-1.25,
+						5,
+						0
+					],
+					"scale": [
+						0.438,
+						0.438,
+						0.438
+					]
+				},
+				"firstperson_lefthand": {
+					"rotation": [
+						15,
+						155,
+						0
+					],
+					"translation": [
+						-1.25,
+						5,
+						0
+					],
+					"scale": [
+						0.438,
+						0.438,
+						0.438
+					]
+				},
+				"thirdperson_righthand": {
+					"rotation": [
+						70,
+						0,
+						0
+					],
+					"translation": [
+						-0.25,
+						3,
+						1
+					],
+					"scale": [
+						0.438,
+						0.438,
+						0.438
+					]
+				},
+				"thirdperson_lefthand": {
+					"rotation": [
+						70,
+						0,
+						0
+					],
+					"translation": [
+						-0.25,
+						3,
+						1
+					],
+					"scale": [
+						0.438,
+						0.438,
+						0.438
+					]
+				},
+				"ground": {
+					"rotation": [
+						0,
+						180,
+						0
+					],
+					"translation": [
+						0.25,
+						2,
+						0
+					],
+					"scale": [
+						0.312,
+						0.312,
+						0.312
+					]
+				},
+				"fixed": {
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"translation": [
+						-0.5,
+						0,
+						0
+					],
+					"scale": [
+						0.688,
+						0.688,
+						0.688
+					]
+				}
+			}
 		}
 	]
 }

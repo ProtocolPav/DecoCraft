@@ -2,9 +2,8 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **Not released yet.** All 18 blocks are built. The Quilt didn't load in the game at first, so that one, the clock's new dial and lying
-> on beds still have to be tried there. The part up to **Before release** becomes the set's page in the block log, and the rest goes when the set is released.
-> IDs and states can still change until then, but not afterwards.
+The Peddler sells this set all year, with a candle on his hat and a patchwork quilt on his pack. The prices are in
+`behaviour_pack/trading-dev/cottage_bedroom.json`.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 
@@ -37,8 +36,9 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **Look:** a night-blue cover with gold corners, gold bands on the spine, a moon and a star on the front, and a red ribbon between the pages. Open, both halves tilt up a bit, so that you can see the pictures from the front. The paper is uneven and gets darker towards the fold. The creeper is the face from Minecraft's own creeper, pixel for pixel, next to a story with a big red first letter and a poppy. The dragon, villager and bed are drawn in Minecraft's colours, and the paper and gold are those of the enchanting table's book.
 - **Empty hand:** turns the page: closed, a creeper, a dragon, and a villager asleep at the end.
 - **On a bed:** it lies on the mattress, 7 pixels lower. When the bed is taken away, it stays and moves back up.
+- **On a lectern:** it lies on the slanted top and faces the reader, whichever side you place it from. When the lectern is taken away, it stays and lies flat again.
 - **Anchor:** a see-through pixel above the book, only while it's on a bed. Without it, the game finds nothing of the model in its block and doesn't load it.
-- **States:** `page`, which is closed, creeper, dragon or end, and `on_bed`, true or false
+- **States:** `page`, which is closed, creeper, dragon or end, and `on_bed` and `on_lectern`, true or false
 
 ## Cuddly Toys
 Seven blocks, one for each toy, so that you can collect them and put them next to each other. They belong on the bed too.
@@ -80,8 +80,8 @@ Seven blocks, one for each toy, so that you can collect them and put them next t
 - **States:** `on_bed`, true or false
 
 ## Bedside
-### Chamberstick
-`decocraft:chamberstick`. A little gold dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
+### Candlestick
+`decocraft:candlestick`. A little gold dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
 its candle works like one on its own.
 - **Click with** any of Minecraft's 17 candles: puts it in, or swaps it with the one that's there. That's a plain candle, or a white
   candle, light gray candle, gray candle, black candle, brown candle, red candle, orange candle, yellow candle, lime candle,
@@ -148,94 +148,5 @@ its candle works like one on its own.
 - **Shows** the time in the world by itself, in 16 steps. They follow the sun like Minecraft's clock does, so they take longer around noon than around midnight. Clicking it does nothing.
 - **States:** `time` 0 to 15, where 0 is noon and 8 is midnight
 
-## Before release
-**Try these in the game.** They can't be tested without it:
-
-1. **Quilt:** does it load now, and does a 2 by 2 join?
-2. **On a bed:** a Pillow can be placed on one by sneaking, but floated. Now `minecraft:transformation` moves it down by 7 pixels. Does its
-   outline move along, can you still click it, and can you still sleep in the bed?
-3. **Bedside Clock:** hold a clock next to it. Ours has 16 steps instead of 64, so it can be a little behind or ahead.
-4. **Vibrant Visuals:** the gold of the clock and the book, the glass of milk, and the light of the squid.
-5. **The Peddler:** `/scriptevent decocraft:peddler cottage_bedroom`. Does the candle stay on his hat when he looks around, and does he
-   still look right in his winter clothes?
-
-## Code it needs
-| Blocks | Kind | New code |
-|---|---|---|
-| Pillow, Counting Sheep, Midnight Snack | `counter` | Done |
-| Picture Book | `cycle` | Done |
-| Glow Squid Night Light | `cycle` | Done |
-| The seven Cuddly Toys | none, they aren't clicked | Done |
-| Everything that goes on a bed | `on_beds` | Done, in `index.ts` |
-| Quilt | `cycle` with `joins` | Done: `joins.ts`. Placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns |
-| Bedside Clock | none, it isn't clicked | Done: `clock.ts`. Once a second it looks at the time in the world, and turns the dial if it's time, with Minecraft's own formula for where the sun is |
-| Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
-| Slippers | `holder` | Done |
-| Dream Charm | `decorate` | Done |
-| Allay Music Box | `tune` | Done: a new kind, which plays written music and moves `turn` on by one with each beat. `score.ts` turns the notes into sounds, and the lullaby is in `lullaby.ts` |
-
-- **The allay's texture** belongs to a mob, so our `terrain_texture.json` has a name for it, `decocraft:allay`. Test in the game that a
-  block can use it. If it can't, the box needs a copy of our own, with maps.
-- **The allay** has eight poses that take turns, because a block's model can't be animated.
-- **Clicks during the tune** do nothing. The script keeps track of that and not a state, so that a music box in a chunk that
-  unloads halfway can be wound up again.
-- **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
-  own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** 1,656 for all of DecoCraft. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
-
-## Look
-It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
-
-- **The outline comes first.** Pick the shape, pose or pattern that gives it away, like a propped-up pillow with a head dent and
-  mattress stripes. A plain box looks like nothing, however well it's painted.
-- **As few boxes as that takes, on whole pixels.** No half-pixel trims, and nothing small that could be painted.
-- **Paint the softness.** Uneven puffs and dents of a few pixels each, lit from the top left and darker towards the bottom. No random
-  noise, and no hard outlines.
-- **One or two colours for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are
-  our own.
-- **Minecraft's own textures** for plain materials like planks, copper, quartz and wool. For metal, put the texture's bright edge along the
-  top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
-- **Straight, or tilted by 22.5 degrees** when something leans.
-
-**Vibrant Visuals:** every texture gets its maps for metal, glow, roughness and light shining through, as in
-[the rules](../rules.md#it-works-with-vibrant-visuals). All of them have theirs: cloth is dull and lets light through, the clock's case is gold
-behind a smooth window, and so are the book's corners. Only the Glow Squid Night Light glows.
-
-The quilt patterns, book pages, cuddly toys and the squid need textures of their own. Everything stays under one block tall.
-
-## Tooltips
-| Block | Tooltip |
-|---|---|
-| Quilt | Click to change the pattern |
-| Pillow | Stack up to 4 |
-| Counting Sheep | Count up to 4 |
-| Picture Book | Click to turn the page |
-| Chamberstick | Add any candle & light it |
-| Glow Squid Night Light | Click to change the light |
-| Midnight Snack | Add up to 2 cookies |
-| Allay Music Box | Wind it up |
-| Slippers | Add rabbit hide or leather |
-| Dream Charm | Add a feather, membrane & amethyst |
-
-## The Peddler
-**Outfit:** his normal hat, coat and pack, so that you can tell it's the same Peddler. Only two things are different: a lit candle stands on the
-brim of his hat, and the roll on his pack is a patchwork quilt. The other outfits have nothing painted where the candle is, so it doesn't
-show there.
-
-The prices are in `behaviour_pack/trading-dev/cottage_bedroom.json`. He brings one small thing, two decorations, a showpiece and a bargain, like in Winter 2026.
-
-The six other small things are twice as likely as each toy, because there are seven of those.
-
-| Slot | Price on top | What he sells, and what for |
-|---|---|---|
-| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 gold ingots · Midnight Snack for a milk bucket · Picture Book for a book · each Cuddly Toy for 3 white wool |
-| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Bedside Clock for 4 gold ingots |
-| Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
-| Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
-
-## Still to decide
-- **Is it permanent or seasonal?** It's set up as permanent, as suggested: `PERMANENT` in `seasons.ts`. It's the only permanent set, so the
-  Peddler comes all year. Until 28 February 2027 he brings Winter 2026 on two visits out of three.
-- **Overlap with other themes.** Hearthside lists candles, and Library a reading candle. Suggestion: keep the ring and dish for
-  this set's candle. Hearthside can keep its folded blankets, because the Quilt only hangs on walls. Desert Caravan lists cushions in
-  several colours, which Minecraft has itself since 26.50, so those can go.
+## History
+- **v2.1.0:** added all 18 blocks, and the Peddler sells them all year.

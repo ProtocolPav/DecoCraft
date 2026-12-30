@@ -1,5 +1,15 @@
 {
 	"resource_pack_name": "decocraft",
 	"texture_name": "atlas.items",
-	"texture_data": {}
+	"texture_data": {
+		"decocraft:quilt": {
+			"textures": "textures/items/cottage_bedroom/quilt"
+		},
+		"decocraft:pillow": {
+			"textures": "textures/items/cottage_bedroom/pillow"
+		},
+		"decocraft:picture_book": {
+			"textures": "textures/items/cottage_bedroom/picture_book"
+		}
+	}
 }

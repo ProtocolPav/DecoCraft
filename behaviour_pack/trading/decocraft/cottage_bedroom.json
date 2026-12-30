@@ -166,7 +166,7 @@
 							],
 							"gives": [
 								{
-									"item": "decocraft:chamberstick",
+									"item": "decocraft:candlestick",
 									"quantity": 1
 								}
 							],
@@ -190,7 +190,7 @@
 							],
 							"gives": [
 								{
-									"item": "decocraft:chamberstick",
+									"item": "decocraft:candlestick",
 									"quantity": 1
 								}
 							],

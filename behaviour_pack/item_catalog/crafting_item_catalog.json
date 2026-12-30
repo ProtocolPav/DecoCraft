@@ -22,7 +22,7 @@
 					},
 					{
 						"group_identifier": {
-							"icon": "decocraft:chamberstick",
+							"icon": "decocraft:candlestick",
 							"name": "decocraft:itemGroup.name.cottage_bedroom"
 						},
 						"items": [
@@ -37,7 +37,7 @@
 							"decocraft:cuddly_bee",
 							"decocraft:cuddly_warden",
 							"decocraft:cuddly_cheeky_bugger",
-							"decocraft:chamberstick",
+							"decocraft:candlestick",
 							"decocraft:glow_squid_night_light",
 							"decocraft:exposed_glow_squid_night_light",
 							"decocraft:weathered_glow_squid_night_light",

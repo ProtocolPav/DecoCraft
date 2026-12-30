@@ -5,7 +5,7 @@ Every block DecoCraft has, set by set: where it goes, what clicking it does, wha
 | Set | Blocks | Added in | Status |
 |---|---|---|---|
 | [Winter 2026](sets/winter-2026.md) | 7 | v1.3.0 | Seasonal, on sale until the end of February 2027 |
-| [Cottage Bedroom](sets/cottage-bedroom.md) | 18 | Not yet | On `drop/cottage-bedroom`, all built but not released |
+| [Cottage Bedroom](sets/cottage-bedroom.md) | 18 | v2.1.0 | Always on sale |
 
 The Kitchen set was in v1.0.0 to v1.3.0. Since v2.0.0 it's on its own branch, `drop/kitchen`, until it's ready to come back.
 
@@ -18,7 +18,7 @@ These are about clicking. How blocks behave in the world, and where they can go,
   does that instead, and you **sneak** to take things out.
 - **Breaking a block** drops everything that was in or on it.
 - **Items a block doesn't use** do nothing to it.
-- **Tooltips** say what clicking a block does. A yearly collectible, like the Snow Globe, has its season on a second, coloured line.
+- **Tooltips** are only for what you wouldn't find out by yourself. [More about them](rules.md#tooltips).
 - **Light** goes from 0 to 15. A torch is 14.
 
 ## Adding a set

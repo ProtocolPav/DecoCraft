@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.decocraft.chamberstick",
+				"identifier": "geometry.decocraft.candlestick",
 				"texture_width": 16,
 				"texture_height": 16,
 				"visible_bounds_width": 2,
@@ -945,17 +945,6 @@
 										1
 									],
 									"material_instance": "candle"
-								},
-								"south": {
-									"uv": [
-										0,
-										5
-									],
-									"uv_size": [
-										1,
-										1
-									],
-									"material_instance": "candle"
 								}
 							}
 						},
@@ -991,23 +980,134 @@
 										1
 									],
 									"material_instance": "candle"
-								},
-								"south": {
-									"uv": [
-										0,
-										5
-									],
-									"uv_size": [
-										1,
-										1
-									],
-									"material_instance": "candle"
 								}
 							}
 						}
 					]
 				}
-			]
+			],
+			"item_display_transforms": {
+				"gui": {
+					"rotation": [
+						30,
+						225,
+						0
+					],
+					"translation": [
+						0,
+						0,
+						0
+					],
+					"scale": [
+						0.625,
+						0.625,
+						0.625
+					],
+					"fit_to_frame": true
+				},
+				"firstperson_righthand": {
+					"rotation": [
+						15,
+						155,
+						0
+					],
+					"translation": [
+						-0.5,
+						8,
+						1.25
+					],
+					"scale": [
+						0.583,
+						0.583,
+						0.583
+					]
+				},
+				"firstperson_lefthand": {
+					"rotation": [
+						15,
+						155,
+						0
+					],
+					"translation": [
+						-0.5,
+						8,
+						1.25
+					],
+					"scale": [
+						0.583,
+						0.583,
+						0.583
+					]
+				},
+				"thirdperson_righthand": {
+					"rotation": [
+						70,
+						0,
+						0
+					],
+					"translation": [
+						-1.25,
+						4,
+						4
+					],
+					"scale": [
+						0.583,
+						0.583,
+						0.583
+					]
+				},
+				"thirdperson_lefthand": {
+					"rotation": [
+						70,
+						0,
+						0
+					],
+					"translation": [
+						-1.25,
+						4,
+						4
+					],
+					"scale": [
+						0.583,
+						0.583,
+						0.583
+					]
+				},
+				"ground": {
+					"rotation": [
+						0,
+						180,
+						0
+					],
+					"translation": [
+						0.75,
+						4.25,
+						0
+					],
+					"scale": [
+						0.417,
+						0.417,
+						0.417
+					]
+				},
+				"fixed": {
+					"rotation": [
+						0,
+						0,
+						0
+					],
+					"translation": [
+						-1.75,
+						5,
+						0
+					],
+					"scale": [
+						0.917,
+						0.917,
+						0.917
+					]
+				}
+			}
 		}
 	]
 }
