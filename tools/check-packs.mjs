@@ -19,6 +19,9 @@ const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
     need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
 
+for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_textures.json`))
+    need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
+
 let permutations = 0;
 const ids = new Set();
 for (const file of files(`${BP}/blocks`)) {
@@ -40,6 +43,8 @@ for (const file of files(`${BP}/blocks`)) {
     const geo = components["minecraft:geometry"];
     const model = geometry.get(geo.identifier);
     need(model, `${id}: no geometry called ${geo.identifier}`);
+    for (const face of model?.bones.flatMap((b) => b.cubes).flatMap((c) => Object.values(c.uv)) ?? [])
+        if (face.material_instance) need(components["minecraft:material_instances"][face.material_instance], `${id}: no material called ${face.material_instance}`);
     const bones = new Set(model?.bones.map((b) => b.name));
     const conditions = variants.map((v) => v.condition);
     for (const [bone, shown] of Object.entries(geo.bone_visibility ?? {})) {
@@ -72,7 +77,7 @@ for (const file of files(`${BP}/items`)) {
     if (block) need(ids.has(block), `${description.identifier}: places ${block}, which doesn't exist`);
 }
 for (const key of lang) {
-    const id = key.match(/^(?:tile|item)\.(decocraft:[a-z_]+)\.(?:name|tooltip)$/)?.[1];
+    const id = key.match(/^(?:tile|item)\.(decocraft:[a-z0-9_]+)\.(?:name|tooltip)$/)?.[1];
     if (id) need(ids.has(id), `en_US.lang: ${key} is for something that doesn't exist`);
 }
 for (const file of files(`${BP}/trading`))

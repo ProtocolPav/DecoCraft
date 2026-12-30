@@ -1,7 +1,7 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Counter, Cycle, EMPTY, Holder, Prop, Slots } from "./props";
+import { Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
 import { interactHerbs } from "./herbs";
 import { nearestSlots } from "./slots";
 
@@ -34,6 +34,8 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "holder": return holder(prop, block, player, held);
         case "cycle": return cycle(prop, block, held);
         case "slots": return slots(prop, block, player, held, at);
+        case "decorate": return decorate(prop, block, player, held);
+        case "shake": return shake(prop, block, held);
         case "herbs": return interactHerbs(block, player, held);
     }
 }
@@ -117,4 +119,40 @@ function slots(prop: Slots, block: Block, player: Player, held?: string, at?: Ve
         giveBack(player, prop.item);
         play(block, "pickup.chiseled_bookshelf");
     }
+}
+
+function decorate({ parts, lights }: Decorate, block: Block, player: Player, held?: string) {
+    const has = (state: string) => getState<boolean>(block.permutation, state) === true;
+
+    if (held) {
+        const part = parts.find((p) => p.item === held && !has(p.state));
+        if (!part) return;
+        useHeld(player);
+        set(block, part.state, true);
+        // New lights are on straight away
+        if (part.state === lights?.on) set(block, lights.lit, true);
+        return play(block, ADD);
+    }
+    if (lights && has(lights.on) && !player.isSneaking) {
+        set(block, lights.lit, !has(lights.lit));
+        return play(block, "random.click", has(lights.lit) ? 1.4 : 1.1);
+    }
+    const last = [...parts].reverse().find((p) => has(p.state));
+    if (!last) return;
+    set(block, last.state, false);
+    if (last.state === lights?.on) set(block, lights.lit, false);
+    giveBack(player, last.item);
+    play(block, TAKE);
+}
+
+function shake({ state, ticks }: Shake, block: Block, held?: string) {
+    if (held) return;
+    const { typeId } = block;
+    // If its chunk was unloaded mid-shake it's still snowing, and another shake lets it settle
+    set(block, state, true);
+    play(block, "chime.amethyst_block", 1.3);
+    system.runTimeout(() => {
+        // The block may be broken or out of reach by now
+        if (block.isValid && block.typeId === typeId) set(block, state, false);
+    }, ticks);
 }

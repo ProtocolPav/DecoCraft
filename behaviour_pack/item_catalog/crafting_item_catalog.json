@@ -40,6 +40,17 @@
 							"decocraft:lavender",
 							"decocraft:onions"
 						]
+					},
+					{
+						"group_identifier": {
+							"icon": "decocraft:snow_globe_2026",
+							"name": "decocraft:itemGroup.name.winter_2026"
+						},
+						"items": [
+							"decocraft:snow_globe_2026",
+							"decocraft:little_spruce",
+							"decocraft:presents"
+						]
 					}
 				]
 			}

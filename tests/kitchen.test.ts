@@ -12,6 +12,7 @@ describe("every prop", () => {
                 expect([...states[prop.state]].sort()).toEqual(["empty", ...prop.contents.map((c) => c.value)].sort());
                 if (prop.lid) expect(states[prop.lid]).toEqual([false, true]);
             }
+            if (prop.kind === "decorate") for (const s of [...prop.parts.map((p) => p.state), prop.lights!.lit]) expect(states[s]).toEqual([false, true]);
             if (prop.kind === "cycle") expect([...states[prop.state]].sort()).toEqual([...prop.values].sort());
             if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
         }
@@ -28,7 +29,7 @@ describe("every prop", () => {
     });
 });
 
-for (const id of ["mugs", "plate_stack", "spice_jars", "milk_bottles"].map((n) => `decocraft:${n}`))
+for (const id of ["mugs", "plate_stack", "spice_jars", "milk_bottles", "presents"].map((n) => `decocraft:${n}`))
     test(`${id} stacks to 4 and comes apart again`, () => {
         const s = setup(id);
         s.player.hold(id, 10);

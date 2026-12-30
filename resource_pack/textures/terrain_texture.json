@@ -72,6 +72,18 @@
 		},
 		"decocraft:tea_towel": {
 			"textures": "textures/blocks/kitchen/tea_towel"
+		},
+		"decocraft:snow_globe_2026": {
+			"textures": "textures/blocks/winter_2026/snow_globe_2026"
+		},
+		"decocraft:snow_swirl": {
+			"textures": "textures/blocks/winter_2026/snow_swirl"
+		},
+		"decocraft:little_spruce": {
+			"textures": "textures/blocks/winter_2026/little_spruce"
+		},
+		"decocraft:presents": {
+			"textures": "textures/blocks/winter_2026/presents"
 		}
 	}
 }

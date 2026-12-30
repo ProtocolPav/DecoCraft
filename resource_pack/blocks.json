@@ -68,5 +68,14 @@
 	},
 	"decocraft:tea_towel": {
 		"sound": "cloth"
+	},
+	"decocraft:snow_globe_2026": {
+		"sound": "glass"
+	},
+	"decocraft:little_spruce": {
+		"sound": "grass"
+	},
+	"decocraft:presents": {
+		"sound": "cloth"
 	}
 }

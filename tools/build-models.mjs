@@ -11,6 +11,10 @@ const check = process.argv.includes("--check");
 // Cubes matching these patterns each get a bone of their own, so that scripts can show them one at a time
 const SPLIT = { egg_basket: /^egg_\d+$/, cookie_jar: /^cookie_\d+$/ };
 
+// Cubes that use another material of their block, such as see-through glass. With `tile`, the material has a texture of its
+// own that is that many pixels wide (an animated one, for example), and every cube shows a different part of it.
+const MATERIALS = { snow_globe_2026: [{ name: "glass", cubes: /^glass/ }, { name: "snow_swirl", cubes: /^swirl/, tile: 16 }] };
+
 const round = (n) => Math.round(n * 10000) / 10000 + 0; // + 0 turns -0 into 0
 const vec = (...v) => v.map(round);
 
@@ -39,6 +43,24 @@ function convertCube(cube) {
     return out;
 }
 
+function useMaterial(name, model, cube, index) {
+    const out = convertCube(cube);
+    const material = MATERIALS[name]?.find((m) => m.cubes.test(cube.name));
+    if (!material) return out;
+    // Flat cubes are seen from both sides anyway, and flicker when both have a texture
+    if (material.tile && out.size[2] === 0) delete out.uv.south;
+    if (material.tile && out.size[0] === 0) delete out.uv.west;
+    for (const face of Object.values(out.uv)) {
+        face.material_instance = material.name;
+        if (!material.tile) continue;
+        const scale = model.resolution.width / material.tile;
+        const width = Math.round(Math.max(out.size[0], out.size[2]));
+        face.uv = vec(((index * 5) % (material.tile - width + 1)) * scale, 0);
+        face.uv_size = vec(width * scale, Math.round(out.size[1]) * scale);
+    }
+    return out;
+}
+
 function convert(name, model) {
     const elements = new Map(model.elements.map((e) => [e.uuid, e]));
     const groups = new Map(model.groups.map((g) => [g.uuid, g]));
@@ -52,7 +74,7 @@ function convert(name, model) {
         });
         const alone = cubes.filter((c) => SPLIT[name]?.test(c.name));
         const together = cubes.filter((c) => !alone.includes(c));
-        if (together.length) bones.push({ name: group.name, pivot: [0, 0, 0], cubes: together.map(convertCube) });
+        if (together.length) bones.push({ name: group.name, pivot: [0, 0, 0], cubes: together.map((c, i) => useMaterial(name, model, c, i)) });
         for (const c of alone) bones.push({ name: c.name, pivot: [0, 0, 0], cubes: [convertCube(c)] });
     }
     return {

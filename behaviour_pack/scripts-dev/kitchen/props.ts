@@ -1,3 +1,5 @@
+import { WINTER_2026 } from "../winter_2026/props";
+
 /** What each prop does when it's clicked. To give a prop a new food or a bigger stack, this is the file to change. */
 
 type Sound = string;
@@ -53,7 +55,22 @@ export interface Herbs {
     kind: "herbs";
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Herbs;
+/** Decorations that each go on once. An empty hand takes the last one off, or switches the lights if they're on it. */
+export interface Decorate {
+    kind: "decorate";
+    /** In the order they come off, starting with the last one in the list. */
+    parts: { state: string; item: string }[];
+    lights?: { on: string; lit: string };
+}
+
+/** Shake it, and it settles again after a while. */
+export interface Shake {
+    kind: "shake";
+    state: string;
+    ticks: number;
+}
+
+export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake;
 
 export const EMPTY = "empty";
 export const POT = "decocraft:cooking_pot";
@@ -147,4 +164,6 @@ export const PROPS: Record<string, Prop> = {
     "decocraft:place_setting": { kind: "cycle", state: "decocraft:stage", values: [1, 2, 3, 4], sound: "random.pop" },
     "decocraft:cookbook": { kind: "cycle", state: "decocraft:open", values: [false, true], sound: "item.book.page_turn" },
     "decocraft:oil_lamp": { kind: "cycle", state: "decocraft:lit", values: [false, true] },
+
+    ...WINTER_2026,
 };

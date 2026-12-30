@@ -22,6 +22,8 @@ export function contentsOf(permutation: BlockPermutation): string[] {
             const { item } = prop;
             return item ? prop.slots.filter((s) => getState<boolean>(permutation, s.state) === true).map(() => item) : [];
         }
+        case "decorate":
+            return prop.parts.filter((p) => getState<boolean>(permutation, p.state) === true).map((p) => p.item);
         case "herbs":
             return hangingHerbs(permutation).map((herb) => `decocraft:${herb}`);
         default:

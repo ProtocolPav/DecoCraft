@@ -1,0 +1,8 @@
+[
+	{
+		"flipbook_texture": "textures/blocks/winter_2026/snow_swirl",
+		"atlas_tile": "decocraft:snow_swirl",
+		"ticks_per_frame": 2,
+		"blend_frames": false
+	}
+]

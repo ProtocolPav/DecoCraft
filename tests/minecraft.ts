@@ -4,8 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 
 type Value = string | number | boolean;
 const blocks = new Map<string, Record<string, Value[]>>();
-for (const file of readdirSync("behaviour_pack/blocks/kitchen")) {
-    const { description } = JSON.parse(readFileSync(`behaviour_pack/blocks/kitchen/${file}`, "utf8"))["minecraft:block"];
+for (const file of readdirSync("behaviour_pack/blocks", { recursive: true }) as string[]) {
+    if (!file.endsWith(".json")) continue;
+    const { description } = JSON.parse(readFileSync(`behaviour_pack/blocks/${file}`, "utf8"))["minecraft:block"];
     const states: Record<string, Value[]> = { ...description.states };
     for (const trait of Object.values<any>(description.traits ?? {}))
         for (const s of trait.enabled_states) states[s] = s.endsWith("block_face") ? ["up", "north", "south", "east", "west"] : ["north", "south", "east", "west"];
@@ -86,8 +87,10 @@ export const overworld = {
 };
 export const solid = (typeId = "minecraft:grass_block", more = {}) =>
     ({ typeId, y: 64, isAir: false, isLiquid: false, above: () => ({ isAir: true }), ...more });
+/** What waits for a timer; run them to let time pass. */
+export const timers: (() => void)[] = [];
 export const system = {
-    currentTick: 0, run: (fn: () => void) => fn(), runInterval: () => 0,
+    currentTick: 0, run: (fn: () => void) => fn(), runInterval: () => 0, runTimeout: (fn: () => void) => { timers.push(fn); return 0; },
     beforeEvents: { startup: event("startup") }, afterEvents: { scriptEventReceive: event("command") },
 };
 export const world = { gameRules: { doTileDrops: true, doMobSpawning: true },
