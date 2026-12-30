@@ -16,7 +16,7 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 
 ### Pillow
 `decocraft:pillow`
-- **Click with** another pillow: adds it, up to 4 in a slouching pile. **Empty hand:** takes one off.
+- **Click with** another pillow: adds it, up to 4: three in a crooked stack, and one leaning in front. **Empty hand:** takes one off.
 - **States:** `count` 1 to 4
 
 ### Counting Sheep
@@ -133,8 +133,16 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 - **Block permutations:** about 410 in total, or 550 with `on_bed`. The limit in `bun run check` is 32,768.
 
 ## Look
-Cream, faded blue, dusty rose and warm wood, with a little copper. Wool, planks and copper use Minecraft's own textures. The
-quilt patterns, book pages, silhouettes and the allay need their own. Everything stays under one block tall.
+It has to look like Minecraft made it. The example is Minecraft's own cushion, which is a single box, and the Pillow follows it:
+
+- **As few boxes as possible, on whole pixels.** One if that's enough. No half-pixel trims, and nothing small that could be painted.
+- **Paint the softness.** Uneven puffs and dents of a few pixels each, lit from the top left and darker towards the bottom. No random
+  noise, and no hard outlines.
+- **One colour for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are our own.
+- **Minecraft's own textures** for plain materials like planks, copper and wool.
+- **Straight, or tilted by 22.5 degrees** when something leans.
+
+The quilt patterns, book pages, silhouettes and the allay need textures of their own. Everything stays under one block tall.
 
 ## Tooltips
 | Block | Tooltip |
@@ -179,4 +187,5 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 - **Is it permanent or seasonal?** Suggestion: permanent. It would be the only permanent set, so the Peddler would come all year.
   Until 28 February 2027 he'd bring Winter 2026 on two visits out of three.
 - **Overlap with other themes.** Hearthside lists folded blankets and candles, and Library a reading candle. Suggestion: take the
-  blankets out of Hearthside, and keep the ring and dish for this set's candle.
+  blankets out of Hearthside, and keep the ring and dish for this set's candle. Desert Caravan lists cushions in
+  several colours, which Minecraft has itself since 26.50, so those can go.
