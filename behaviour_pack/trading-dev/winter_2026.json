@@ -1,0 +1,49 @@
+{
+	"slots": [
+		{
+			"name": "Presents",
+			"stock": 4,
+			"price": "3-5 emerald",
+			"trades": [{ "sells": "4 presents", "for": "4 paper" }]
+		},
+		{
+			"name": "Fairy lights",
+			"stock": 4,
+			"price": "3-5 emerald",
+			"trades": [{ "sells": "4 fairy_lights", "for": "4 glowstone_dust" }]
+		},
+		{
+			"name": "Decoration",
+			"pick": 2,
+			"stock": 3,
+			"price": "5-10 emerald",
+			"trades": [
+				{ "sells": "1 stocking", "for": "3 red_wool" },
+				{ "sells": "1 wreath", "for": "8 spruce_leaves" },
+				{ "sells": "1 little_spruce", "for": "2 spruce_sapling" }
+			]
+		},
+		{
+			"name": "Showpiece",
+			"stock": 2,
+			"price": "3-5 diamond",
+			"trades": [{ "sells": "1 gingerbread_castle", "for": "8 cookie" }]
+		},
+		{
+			"name": "Collectible",
+			"stock": 1,
+			"price": "6-8 diamond",
+			"trades": [{ "sells": "1 snow_globe_2026", "for": "4 snow" }]
+		},
+		{
+			"name": "Bargain",
+			"stock": 1,
+			"trades": [
+				{ "sells": "16 presents", "for": ["1 cake", "16 slime_ball", "4 ghast_tear"] },
+				{ "sells": "16 fairy_lights", "for": ["16 blaze_powder", "32 glow_berries", "1 nether_star"] },
+				{ "sells": "4 little_spruce", "for": ["32 sweet_berries", "8 pumpkin_pie", "2 golden_apple"] },
+				{ "sells": "4 stocking", "for": ["16 coal_block", "2 poisonous_potato", "8 honey_bottle"] }
+			]
+		}
+	]
+}

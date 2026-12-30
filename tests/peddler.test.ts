@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { handlers, overworld, Player, properties, solid, world } from "./minecraft";
 
 // Loaded after the stand-in for the game's API is in place
+const { pickSet, SEASONS, SETS } = await import("../behaviour_pack/scripts-dev/peddler/seasons");
 const { checkForVisit, CHANCES } = await import("../behaviour_pack/scripts-dev/peddler/visits");
 
 const day = () => { for (let i = 0; i < 20; i++) checkForVisit(); };
@@ -53,22 +54,47 @@ describe("visits", () => {
         expect(overworld.peddlers).toHaveLength(0);
         overworld.ground = () => solid();
         checkForVisit();
-        expect(overworld.peddlers).toEqual([{ id: "decocraft:peddler", at: { x: 12.5, y: 65, z: 0.5 } }]);
+        expect(overworld.peddlers).toMatchObject([{ id: "decocraft:peddler", at: { x: 12.5, y: 65, z: 0.5 } }]);
     });
     test("can be called up with /scriptevent", () => {
-        handlers.command({ id: "decocraft:peddler", sourceEntity: overworld.players[0] });
+        handlers.command({ id: "decocraft:peddler", message: "", sourceEntity: overworld.players[0] });
         expect(overworld.peddlers).toHaveLength(1);
+        for (const set of SETS) handlers.command({ id: "decocraft:peddler", message: set, sourceEntity: overworld.players[0] });
+        expect(overworld.peddlers.slice(1).map((p) => p.event)).toEqual(SETS.map((s) => `decocraft:set_${s}`));
     });
 });
 
-test("he has five slots, and nothing costs more than two kinds of item", () => {
-    const { groups } = JSON.parse(readFileSync("behaviour_pack/trading/decocraft/kitchen.json", "utf8")).tiers[0];
-    expect(groups).toHaveLength(5);
-    for (const g of groups) {
-        expect(g.num_to_select).toBe(1);
-        for (const t of g.trades) expect(t.wants.length).toBeLessThanOrEqual(2);
-    }
+describe("seasons", () => {
+    const at = (date: string) => Date.parse(date);
+    test("two visits out of three are the winter one, up to the end of February", () => {
+        for (const [roll, set] of [[0, "winter_2026"], [0.66, "winter_2026"], [0.67, "kitchen"]] as const) {
+            random.mockReturnValue(roll);
+            expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe(set);
+        }
+        random.mockReturnValue(0);
+        expect(pickSet(at("2027-02-28T23:59:59Z"))).toBe("winter_2026");
+        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("kitchen");
+        expect(pickSet(at("2027-12-24T00:00:00Z"))).toBe("kitchen");
+    });
+    test("every set has an event, prices and an outfit", () => {
+        const { component_groups, events } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
+        const outfits = JSON.parse(readFileSync("resource_pack/render_controllers/peddler.render_controllers.json", "utf8"))
+            .render_controllers["controller.render.decocraft.peddler"].arrays.textures["Array.outfits"];
+        for (const set of SETS) {
+            const group = component_groups[`decocraft:set_${set}`];
+            expect(events[`decocraft:set_${set}`].add.component_groups).toEqual([`decocraft:set_${set}`]);
+            expect(group["minecraft:economy_trade_table"].table).toBe(`trading/decocraft/${set}.json`);
+            expect(outfits[group["minecraft:variant"].value]).toBe(`Texture.${set}`);
+        }
+        for (const { until } of SEASONS) expect(Date.parse(until)).not.toBeNaN();
+    });
+});
+
+test.each([["kitchen", [1, 1, 1, 1, 1], 28], ["winter_2026", [1, 1, 2, 1, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
+    const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
+    expect(groups.map((g: any) => g.num_to_select)).toEqual([...picks]);
+    // The game has room for two kinds of item
+    for (const g of groups) for (const t of g.trades) expect(t.wants.length).toBeLessThanOrEqual(2);
     // Between them, the slots sell everything in the set
-    const sold = new Set(groups.flatMap((g: any) => g.trades.map((t: any) => t.gives[0].item)));
-    expect(sold.size).toBe(28);
+    expect(new Set(groups.flatMap((g: any) => g.trades.map((t: any) => t.gives[0].item))).size).toBe(size);
 });

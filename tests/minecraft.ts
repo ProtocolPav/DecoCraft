@@ -88,7 +88,7 @@ export const overworld = {
     getPlayers: () => overworld.players,
     getEntities: () => overworld.peddlers,
     getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
-    spawnEntity: (id: string, at: any) => { overworld.peddlers.push({ id, at }); },
+    spawnEntity: (id: string, at: any, options?: any) => { overworld.peddlers.push({ id, at, event: options?.spawnEvent }); },
 };
 export const solid = (typeId = "minecraft:grass_block", more = {}) =>
     ({ typeId, y: 64, isAir: false, isLiquid: false, above: () => ({ isAir: true }), ...more });
