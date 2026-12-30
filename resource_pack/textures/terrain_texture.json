@@ -37,6 +37,9 @@
 		"decocraft:presents": {
 			"textures": "textures/blocks/winter_2026/presents"
 		},
+		"decocraft:glow_squid_night_light": {
+			"textures": "textures/blocks/cottage_bedroom/glow_squid_night_light"
+		},
 		"decocraft:allay": {
 			"textures": "textures/entity/allay/allay"
 		},

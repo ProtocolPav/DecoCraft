@@ -24,6 +24,9 @@
 	"decocraft:chamberstick": {
 		"sound": "copper"
 	},
+	"decocraft:glow_squid_night_light": {
+		"sound": "copper"
+	},
 	"decocraft:allay_music_box": {
 		"sound": "wood"
 	}

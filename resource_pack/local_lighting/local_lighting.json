@@ -1,0 +1,9 @@
+{
+	"format_version": "1.21.120",
+	"minecraft:local_light_settings": {
+		"decocraft:glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		}
+	}
+}

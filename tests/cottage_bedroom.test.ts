@@ -107,3 +107,17 @@ describe("allay music box", () => {
         expect(s.dimension.sounds).toHaveLength(LULLABY.reduce((n, m) => n + m.notes.length, 0));
     });
 });
+
+test("glow squid night light: an empty hand goes through dim, bright and off, and only the lit ones give light", () => {
+    const ID = "decocraft:glow_squid_night_light";
+    const { description, permutations } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/glow_squid_night_light.json", "utf8"))["minecraft:block"];
+    const s = setup(ID, { "decocraft:mode": description.states["decocraft:mode"][0] });
+    const seen = [s.state("mode")];
+    s.player.hold("minecraft:apple"); s.click();
+    expect(s.state("mode")).toBe("dim"); // only an empty hand
+    s.player.hold();
+    for (let i = 0; i < 3; i++) { s.click(); seen.push(s.state("mode")); }
+    expect(seen).toEqual(["dim", "bright", "off", "dim"]);
+    const light = (mode: string) => permutations.find((p: any) => p.condition.endsWith(`== '${mode}'`))?.components["minecraft:light_emission"] ?? 0;
+    expect(["dim", "bright", "off"].map(light)).toEqual([4, 9, 0]);
+});

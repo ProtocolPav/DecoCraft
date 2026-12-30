@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick and the Allay Music Box work so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick, the Glow Squid Night Light and the Allay Music Box work so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -85,7 +85,7 @@ its candle works like one on its own.
   eyes shut. When it's dim they're half open, and when it's bright they're wide open and nearly white.
 - **Not a toy:** without the stand it looked like one of the Cuddly Toys, so the lamp has to be what you see first.
 - **Empty hand:** goes through dim, bright and off.
-- **Light:** 4 when it's dim, 9 when it's bright
+- **Light:** 4 when it's dim, 9 when it's bright. It's teal with Vibrant Visuals, set in `local_lighting.json`
 - **States:** `mode`, which is dim, bright or off
 
 ### Midnight Snack
@@ -146,7 +146,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Picture Book, Glow Squid Night Light | `cycle` | |
+| Picture Book | `cycle` | |
+| Glow Squid Night Light | `cycle` | Done |
 | The seven Cuddly Toys | none, they aren't clicked | |
 | Quilt | `cycle` | Joining: placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns. A click goes through a whole quilt, up to 64 blocks |
 | Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
@@ -217,7 +218,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 4. The most work: Allay Music Box.
 5. The Peddler's outfit and prices.
 6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book.
-   The Glow Squid Night Light has its maps, and `local_lighting.json` can give it teal light.
+   The Glow Squid Night Light has its maps and its teal light.
    The candle flame and the Chamberstick's dish need a look too.
 
 ## Still to decide

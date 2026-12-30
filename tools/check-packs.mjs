@@ -172,6 +172,10 @@ for (const file of readdirSync(`${RP}/textures/blocks`, { recursive: true }).fil
     need(existsSync(`${path.slice(0, -name.length)}${map}.tga`), `${name}: no map called ${map}.tga`);
 }
 
+// The colour of the light a block gives in Vibrant Visuals. How far it reaches is up to the block
+for (const id of Object.keys(json(`${RP}/local_lighting/local_lighting.json`)["minecraft:local_light_settings"]))
+    need(ids.has(id), `local_lighting.json: there's no block called ${id}`);
+
 need(json(`${RP}/manifest.json`).capabilities?.includes("pbr"), "the resource pack needs the pbr capability, or the game turns Vibrant Visuals off");
 
 if (problems.length) {
