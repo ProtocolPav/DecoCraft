@@ -2,7 +2,6 @@ import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./kinds";
-import { interactHerbs } from "../kitchen/herbs";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -37,7 +36,6 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "decorate": return decorate(prop, block, player, held);
         case "build": return build(prop, block, player, held);
         case "shake": return shake(prop, block, held);
-        case "herbs": return interactHerbs(block, player, held);
     }
 }
 

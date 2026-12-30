@@ -8,7 +8,7 @@ const { places } = await import("../behaviour_pack/scripts-dev/ornaments");
 describe("nothing can be placed on them", () => {
     test("whatever it is, and sneaking or not", () => {
         for (const id of blocks.keys())
-            for (const item of ["minecraft:dirt", "minecraft:torch", "minecraft:redstone", "minecraft:oak_sign", "minecraft:lava_bucket", "decocraft:mugs"]) {
+            for (const item of ["minecraft:dirt", "minecraft:torch", "minecraft:redstone", "minecraft:oak_sign", "minecraft:lava_bucket", "decocraft:wreath"]) {
                 const s = setup(id);
                 s.player.hold(item, 2);
                 for (const sneaking of [false, true]) {
@@ -41,12 +41,6 @@ describe("nothing can be placed on them", () => {
         s.player.hold("minecraft:torch");
         expect(s.click().cancel).toBe(false);
     });
-    test("sneaking with water fills the block, not the pot", () => {
-        const s = setup("decocraft:cooking_pot");
-        s.player.hold("minecraft:water_bucket");
-        s.player.isSneaking = true;
-        expect(s.click().cancel).toBe(false);
-    });
 });
 
 test("standing blocks need something under them", () => {
@@ -59,7 +53,7 @@ test("standing blocks need something under them", () => {
     expect(place("standing", on("minecraft:oak_planks"))).toBe(true);
     expect(place("standing", on("minecraft:air", { isAir: true }))).toBe(false);
     expect(place("standing", on("minecraft:water", { isLiquid: true }))).toBe(false);
-    expect(place("standing", on("decocraft:mugs"))).toBe(false);
+    expect(place("standing", on("decocraft:presents"))).toBe(false);
     expect(place("wall", on("minecraft:air", { isAir: true }))).toBe(true);
 });
 

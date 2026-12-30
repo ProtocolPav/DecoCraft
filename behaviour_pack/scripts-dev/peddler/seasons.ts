@@ -1,9 +1,9 @@
 /** The sets he can bring. Each has an outfit, a price list and an event called decocraft:set_<name> in peddler.json. */
-export const SETS = ["kitchen", "winter_2026"] as const;
+export const SETS = ["winter_2026"] as const;
 export type SetName = (typeof SETS)[number];
 
 /** The sets that are always on sale. Without any, he only comes in a season. */
-export const PERMANENT: SetName[] = ["kitchen"];
+export const PERMANENT: SetName[] = [];
 
 interface Season {
     set: SetName;
