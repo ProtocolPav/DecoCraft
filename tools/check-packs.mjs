@@ -64,6 +64,10 @@ for (const file of files(`${BP}/blocks`)) {
             const value = text ?? (bare && Number(bare));
             if (value !== undefined) need(states[state]?.includes(value), `${id}: ${state} is never ${value}`);
         }
+    // The game wants a number from 0 to 10 here, and doesn't load the block at all if it's true or false
+    for (const set of [components, ...variants.map((v) => v.components)])
+        for (const [name, { ambient_occlusion: shade }] of Object.entries(set["minecraft:material_instances"] ?? {}))
+            need(shade === undefined || (typeof shade === "number" && shade >= 0 && shade <= 10), `${id}: ambient_occlusion of "${name}" has to be a number from 0 to 10`);
     for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
     need(sounds[id], `${id}: no sound in blocks.json`);
     need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);

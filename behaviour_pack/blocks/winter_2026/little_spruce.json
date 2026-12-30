@@ -45,7 +45,7 @@
 				"*": {
 					"texture": "decocraft:little_spruce",
 					"render_method": "alpha_test",
-					"ambient_occlusion": false,
+					"ambient_occlusion": 0.0,
 					"face_dimming": false
 				}
 			},
