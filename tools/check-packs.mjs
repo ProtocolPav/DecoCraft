@@ -22,6 +22,10 @@ for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entrie
 for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_textures.json`))
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
+// The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
+const VANILLA = new Set(["brick", "flattened_dirt", "flower_pot", "gold_block", "snow", "spruce_log_side", "spruce_planks",
+    "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
+
 let permutations = 0;
 const ids = new Set();
 for (const file of files(`${BP}/blocks`)) {
@@ -57,7 +61,7 @@ for (const file of files(`${BP}/blocks`)) {
             const value = text ?? (bare && Number(bare));
             if (value !== undefined) need(states[state]?.includes(value), `${id}: ${state} is never ${value}`);
         }
-    for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture], `${id}: no texture called ${texture}`);
+    for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
     need(sounds[id], `${id}: no sound in blocks.json`);
     need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);
     if (components["decocraft:prop"] && description.menu_category.category !== "none")

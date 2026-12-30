@@ -11,14 +11,14 @@ const check = process.argv.includes("--check");
 // Cubes matching these patterns each get a bone of their own, so that scripts can show them one at a time
 const SPLIT = { egg_basket: /^egg_\d+$/, cookie_jar: /^cookie_\d+$/ };
 
-// Cubes that use another material of their block, such as see-through glass. With `tile`, the material has a texture of its
-// own that is that many pixels wide (an animated one, for example), and every cube shows a different part of it.
-const MATERIALS = { snow_globe_2026: [{ name: "glass", cubes: /^glass/ }, { name: "snow_swirl", cubes: /^swirl/, tile: 16 }] };
-
 const round = (n) => Math.round(n * 10000) / 10000 + 0; // + 0 turns -0 into 0
 const vec = (...v) => v.map(round);
 
-function convertCube(cube) {
+// A texture called "minecraft:snow" in Blockbench is only there to be looked at: in the game, those faces use the block's
+// material called "snow". That's how blocks use Minecraft's own textures, or an animated one, next to their own.
+const sharedTexture = (texture) => texture?.name.match(/^[a-z]+:([a-z0-9_]+)$/)?.[1];
+
+function convertCube(cube, textures = []) {
     const { from, to, origin = [0, 0, 0], rotation = [0, 0, 0] } = cube;
     // Bedrock geometry counts X the other way round from Blockbench
     const out = { origin: vec(-to[0], from[1], from[2]), size: vec(to[0] - from[0], to[1] - from[1], to[2] - from[2]) };
@@ -39,24 +39,8 @@ function convertCube(cube) {
         out.uv[face] = face === "up" || face === "down"
             ? { uv: vec(u2, v2), uv_size: vec(u1 - u2, v1 - v2) }
             : { uv: vec(u1, v1), uv_size: vec(u2 - u1, v2 - v1) };
-    }
-    return out;
-}
-
-function useMaterial(name, model, cube, index) {
-    const out = convertCube(cube);
-    const material = MATERIALS[name]?.find((m) => m.cubes.test(cube.name));
-    if (!material) return out;
-    // Flat cubes are seen from both sides anyway, and flicker when both have a texture
-    if (material.tile && out.size[2] === 0) delete out.uv.south;
-    if (material.tile && out.size[0] === 0) delete out.uv.west;
-    for (const face of Object.values(out.uv)) {
-        face.material_instance = material.name;
-        if (!material.tile) continue;
-        const scale = model.resolution.width / material.tile;
-        const width = Math.round(Math.max(out.size[0], out.size[2]));
-        face.uv = vec(((index * 5) % (material.tile - width + 1)) * scale, 0);
-        face.uv_size = vec(width * scale, Math.round(out.size[1]) * scale);
+        const shared = sharedTexture(textures[texture]);
+        if (shared) out.uv[face].material_instance = shared;
     }
     return out;
 }
@@ -74,8 +58,8 @@ function convert(name, model) {
         });
         const alone = cubes.filter((c) => SPLIT[name]?.test(c.name));
         const together = cubes.filter((c) => !alone.includes(c));
-        if (together.length) bones.push({ name: group.name, pivot: [0, 0, 0], cubes: together.map((c, i) => useMaterial(name, model, c, i)) });
-        for (const c of alone) bones.push({ name: c.name, pivot: [0, 0, 0], cubes: [convertCube(c)] });
+        if (together.length) bones.push({ name: group.name, pivot: [0, 0, 0], cubes: together.map((c) => convertCube(c, model.textures)) });
+        for (const c of alone) bones.push({ name: c.name, pivot: [0, 0, 0], cubes: [convertCube(c, model.textures)] });
     }
     return {
         format_version: "1.21.0",
@@ -145,9 +129,10 @@ for (const file of readdirSync(SOURCE, { recursive: true }).filter((f) => f.ends
         for (const t of model.textures) output(join(TEXTURES, set, name, t.name), decode(t));
         continue;
     }
-    if (model.textures.length !== 1) throw new Error(`${name}: expected exactly one texture`);
+    const own = model.textures.filter((t) => !sharedTexture(t));
+    if (own.length > 1) throw new Error(`${name}: expected at most one texture of its own`);
     output(join(GEOMETRY, "blocks", set, `${name}.geo.json`), JSON.stringify(convert(name, model), null, "\t") + "\n");
-    output(join(TEXTURES, "blocks", set, `${name}.png`), decode(model.textures[0]));
+    if (own.length) output(join(TEXTURES, "blocks", set, `${name}.png`), decode(own[0]));
 }
 
 if (check && stale) {

@@ -1,0 +1,824 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.decocraft.potted_little_spruce",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [
+					0,
+					0.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "pot",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-3,
+								0,
+								-3
+							],
+							"size": [
+								6,
+								6,
+								6
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										20,
+										40
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "flower_pot"
+								},
+								"east": {
+									"uv": [
+										20,
+										40
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "flower_pot"
+								},
+								"south": {
+									"uv": [
+										20,
+										40
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "flower_pot"
+								},
+								"west": {
+									"uv": [
+										20,
+										40
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "flower_pot"
+								},
+								"up": {
+									"uv": [
+										44,
+										44
+									],
+									"uv_size": [
+										-24,
+										-24
+									],
+									"material_instance": "flower_pot"
+								},
+								"down": {
+									"uv": [
+										44,
+										64
+									],
+									"uv_size": [
+										-24,
+										-24
+									],
+									"material_instance": "flower_pot"
+								}
+							}
+						},
+						{
+							"origin": [
+								-2,
+								4,
+								-2
+							],
+							"size": [
+								4,
+								2,
+								0
+							],
+							"uv": {
+								"south": {
+									"uv": [
+										24,
+										40
+									],
+									"uv_size": [
+										16,
+										8
+									],
+									"material_instance": "flower_pot"
+								}
+							}
+						},
+						{
+							"origin": [
+								-2,
+								4,
+								2
+							],
+							"size": [
+								4,
+								2,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										24,
+										40
+									],
+									"uv_size": [
+										16,
+										8
+									],
+									"material_instance": "flower_pot"
+								}
+							}
+						},
+						{
+							"origin": [
+								2,
+								4,
+								-2
+							],
+							"size": [
+								0,
+								2,
+								4
+							],
+							"uv": {
+								"east": {
+									"uv": [
+										24,
+										40
+									],
+									"uv_size": [
+										16,
+										8
+									],
+									"material_instance": "flower_pot"
+								}
+							}
+						},
+						{
+							"origin": [
+								-2,
+								4,
+								-2
+							],
+							"size": [
+								0,
+								2,
+								4
+							],
+							"uv": {
+								"west": {
+									"uv": [
+										24,
+										40
+									],
+									"uv_size": [
+										16,
+										8
+									],
+									"material_instance": "flower_pot"
+								}
+							}
+						},
+						{
+							"origin": [
+								-2,
+								4,
+								-2
+							],
+							"size": [
+								4,
+								0,
+								4
+							],
+							"uv": {
+								"up": {
+									"uv": [
+										40,
+										40
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "flattened_dirt"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "tree",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.02
+							],
+							"size": [
+								15,
+								15,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.02
+							],
+							"size": [
+								15,
+								15,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "red_baubles",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.14
+							],
+							"size": [
+								15,
+								15,
+								0.28
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										15,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										15,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.14
+							],
+							"size": [
+								15,
+								15,
+								0.28
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										30,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										30,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "gold_baubles",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.14
+							],
+							"size": [
+								15,
+								15,
+								0.28
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										45,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										45,
+										0
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.14
+							],
+							"size": [
+								15,
+								15,
+								0.28
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "lights_off",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.17
+							],
+							"size": [
+								15,
+								15,
+								0.34
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										15,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										15,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.17
+							],
+							"size": [
+								15,
+								15,
+								0.34
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										30,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										30,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "lights_on",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.17
+							],
+							"size": [
+								15,
+								15,
+								0.34
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										45,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										45,
+										15
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.17
+							],
+							"size": [
+								15,
+								15,
+								0.34
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "star",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.26
+							],
+							"size": [
+								15,
+								15,
+								0.52
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										15,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										15,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7.5,
+								4,
+								-0.26
+							],
+							"size": [
+								15,
+								15,
+								0.52
+							],
+							"pivot": [
+								0,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										15,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								},
+								"south": {
+									"uv": [
+										15,
+										30
+									],
+									"uv_size": [
+										15,
+										15
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

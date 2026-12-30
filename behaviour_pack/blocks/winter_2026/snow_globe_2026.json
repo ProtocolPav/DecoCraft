@@ -34,9 +34,29 @@
 					"texture": "decocraft:snow_globe_2026",
 					"render_method": "alpha_test"
 				},
-				"glass": {
-					"texture": "decocraft:snow_globe_2026",
-					"render_method": "blend"
+				"stripped_spruce_log_side": {
+					"texture": "stripped_spruce_log_side",
+					"render_method": "alpha_test"
+				},
+				"spruce_planks": {
+					"texture": "spruce_planks",
+					"render_method": "alpha_test"
+				},
+				"spruce_log_side": {
+					"texture": "spruce_log_side",
+					"render_method": "alpha_test"
+				},
+				"snow": {
+					"texture": "snow",
+					"render_method": "alpha_test"
+				},
+				"brick": {
+					"texture": "brick",
+					"render_method": "alpha_test"
+				},
+				"gold_block": {
+					"texture": "gold_block",
+					"render_method": "alpha_test"
 				},
 				"snow_swirl": {
 					"texture": "decocraft:snow_swirl",
@@ -45,27 +65,27 @@
 			},
 			"minecraft:selection_box": {
 				"origin": [
-					-6,
+					-7,
 					0,
-					-6
+					-7
 				],
 				"size": [
-					12,
-					11,
-					12
+					14,
+					13,
+					14
 				]
 			},
 			"minecraft:collision_box": [
 				{
 					"min": [
-						2,
+						1,
 						0,
-						2
+						1
 					],
 					"max": [
-						14,
-						11,
-						14
+						15,
+						13,
+						15
 					]
 				}
 			],

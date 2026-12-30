@@ -82,8 +82,8 @@
 		"decocraft:little_spruce": {
 			"textures": "textures/blocks/winter_2026/little_spruce"
 		},
-		"decocraft:presents": {
-			"textures": "textures/blocks/winter_2026/presents"
+		"decocraft:potted_little_spruce": {
+			"textures": "textures/blocks/winter_2026/potted_little_spruce"
 		}
 	}
 }

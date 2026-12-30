@@ -31,6 +31,16 @@ the group *DecoCraft: Kitchen*, or you can buy them from the Peddler. There are 
 | Tea Towel | | hangs on walls, folded on top of blocks |
 | Copper Kettle, Cheese Wheel, Utensil Crock | | |
 
+**Winter 2026**
+
+| Block | Click with | Empty hand |
+|---|---|---|
+| Snow Globe | | shakes it |
+| Little Spruce Tree | sweet berries, gold nugget, glow berries, gold ingot | switches the lights, sneak to take the last decoration |
+| Present | another one, up to 4 | takes one off |
+
+The tree grows on grass and dirt like a flower, and goes in a flower pot: click a pot with the tree, or the tree with a pot.
+
 ### The Peddler
 A travelling merchant who turns up on his own, a little more often than the wandering trader. Each visit he brings five
 things from one set: a herb, a small thing, a useful prop, a showpiece and a bargain. He wants what a thing is made of,
@@ -59,6 +69,8 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 
 - **Models and textures** come from `behaviour_pack/blockbench`. Edit them in Blockbench, then run `bun run models`.
   Every cube has to be in a group, and each group becomes a part that a block can show or hide.
+  For plain materials, use Minecraft's own textures, so that blocks fit in with any texture pack: name the texture in
+  Blockbench after Minecraft's name for it, like `minecraft:snow`, and give the block a material called `snow`.
 - **What a block does when it's clicked** is in `behaviour_pack/scripts-dev/kitchen/props.ts`.
 - **What the Peddler sells and for how much** is in `behaviour_pack/trading-dev`, one file per set. Change it, then run
   `bun run trades`. What the fields mean is at the top of `tools/build-trades.mjs`.

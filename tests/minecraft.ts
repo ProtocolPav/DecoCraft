@@ -20,6 +20,7 @@ class BlockPermutation {
         const states = blocks.get(id) ?? {};
         return new BlockPermutation({ id }, { ...Object.fromEntries(Object.entries(states).map(([k, v]) => [k, v[0]])), ...values });
     }
+    getAllStates() { return { ...this.values }; }
     getState(name: string) { return this.values[name]; }
     withState(name: string, value: Value) {
         // Minecraft throws for these too
@@ -59,13 +60,27 @@ export class Dimension {
     dropped: Record<string, number> = {};
     sounds: string[] = [];
     playSound(s: string) { this.sounds.push(s); }
+    /** Items on the ground, for flower pots: `inPot` is the plant that breaking one drops. */
+    items: any[] = [];
+    inPot?: string;
+    block?: Block;
+    getEntities() { return this.items; }
+    runCommand(command: string) {
+        if (command !== "setblock 0 0 0 air destroy") throw new Error(command);
+        for (const typeId of ["minecraft:flower_pot", this.inPot]) if (typeId) this.drop(typeId);
+        this.block!.setType("minecraft:air");
+    }
+    drop(typeId: string) {
+        const item = { id: `${this.items.length}${typeId}`, getComponent: () => ({ itemStack: { typeId } }), remove: () => { this.items = this.items.filter((i) => i !== item); } };
+        this.items.push(item);
+    }
     spawnItem(s: ItemStack) {
         if (s.amount > s.maxAmount) throw new Error(`${s.typeId}: too many in one stack`);
         this.dropped[s.typeId] = (this.dropped[s.typeId] ?? 0) + s.amount;
     }
 }
 export class Block {
-    isValid = true;
+    isValid = true; x = 0; y = 0; z = 0;
     constructor(readonly dimension: Dimension, public permutation: BlockPermutation) {}
     get typeId() { return this.permutation.type.id; }
     center() { return { x: 0.5, y: 0.5, z: 0.5 }; }
@@ -74,7 +89,11 @@ export class Block {
 }
 export const handlers: Record<string, any> = {};
 export let component: any;
-const event = (name: string) => ({ subscribe: (fn: any) => { handlers[name] = fn; } });
+const event = (name: string) => {
+    const all: any[] = [];
+    handlers[name] = (e: any) => all.forEach((fn) => fn(e));
+    return { subscribe: (fn: any) => { all.push(fn); } };
+};
 export const properties = new Map<string, unknown>();
 /** The overworld as the peddler sees it: `ground` decides what's on the surface at each spot. */
 export const overworld = {
@@ -108,6 +127,7 @@ export function setup(id: string, states: Record<string, Value> = {}, mode?: str
     const dimension = new Dimension();
     const player = new Player(dimension, mode);
     const block = new Block(dimension, BlockPermutation.resolve(id, states));
+    dimension.block = block;
     const click = (faceLocation?: { x: number; y: number; z: number }) => {
         system.currentTick += 10;
         const e = { block, player, faceLocation, itemStack: player.items[0], isFirstEvent: true, cancel: false };

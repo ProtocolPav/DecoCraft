@@ -77,5 +77,8 @@
 	},
 	"decocraft:presents": {
 		"sound": "cloth"
+	},
+	"decocraft:potted_little_spruce": {
+		"sound": "stone"
 	}
 }

@@ -61,6 +61,10 @@ export interface Decorate {
     /** In the order they come off, starting with the last one in the list. */
     parts: { state: string; item: string }[];
     lights?: { on: string; lit: string };
+    /** For a plant in a flower pot: the plant. Once it's bare, an empty hand takes it out of the pot. */
+    potted?: string;
+    /** For a plant that can go in a flower pot: the block it is in one. */
+    pot?: string;
 }
 
 /** Shake it, and it settles again after a while. */

@@ -38,7 +38,23 @@
 			},
 			"minecraft:material_instances": {
 				"*": {
-					"texture": "decocraft:presents",
+					"texture": "wool_colored_red",
+					"render_method": "opaque"
+				},
+				"wool_colored_red": {
+					"texture": "wool_colored_red",
+					"render_method": "opaque"
+				},
+				"wool_colored_green": {
+					"texture": "wool_colored_green",
+					"render_method": "opaque"
+				},
+				"wool_colored_white": {
+					"texture": "wool_colored_white",
+					"render_method": "opaque"
+				},
+				"wool_colored_yellow": {
+					"texture": "wool_colored_yellow",
 					"render_method": "opaque"
 				}
 			},
