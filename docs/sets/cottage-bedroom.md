@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 13 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and Glow Squid Night Light have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light and Dream Charm have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -86,6 +86,8 @@ its candle works like one on its own.
 ## Around the room
 ### Dream Charm
 `decocraft:dream_charm`. A hoop of woven string.
+- **Look:** a stick bent into a round, with string wound around it and a web in the middle. A feather hangs from each side, the phantom membrane from the bottom, and the amethyst shard sits in the web. All in the colours of Minecraft's own items. The web is see-through, so the block needs `alpha_test`.
+- **Vibrant Visuals:** the wood, string and feathers are dull. The amethyst is smooth, and light shines through it and the membrane. Nothing glows, because it gives no light.
 - **Goes** under a block. You can walk through it.
 - **Click with** a feather, a phantom membrane and an amethyst shard. In any order, once each.
 - **Empty hand:** takes the last one off.
@@ -145,6 +147,10 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
   top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
+**Vibrant Visuals:** every texture gets its maps for metal, glow, roughness and light shining through, as in
+[the rules](../rules.md#it-works-with-vibrant-visuals). New models have them from the start, beginning with the Dream Charm. The ones
+from before get theirs at the very end.
+
 The quilt patterns, book pages, cuddly toys, squid and the allay need textures of their own. Everything stays under one block tall.
 
 ## Tooltips
@@ -181,6 +187,9 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, Cuddly Toy.
 4. The most work: Peg Rail, Allay Music Box.
 5. The Peddler's outfit and prices.
+6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and
+   Glow Squid Night Light. The night light's eyes, spots and tentacle tips glow, and `local_lighting.json` can give it teal light.
+   The candle flame and the Chamberstick's dish need a look too.
 
 ## Still to decide
 - **Is it permanent or seasonal?** Suggestion: permanent. It would be the only permanent set, so the Peddler would come all year.

@@ -10,6 +10,24 @@ really needs an exception, agree on it first and write it down here.
 - Clicking it only changes how it looks. It doesn't craft, store, power or give anything that wasn't put in.
 - It looks like it belongs in Minecraft: Minecraft's own textures where they fit, and simple shapes.
 
+## It works with Vibrant Visuals
+Every texture of our own comes with a map that says what each pixel is made of. Without one, a gold bell looks like yellow cloth.
+Minecraft's own textures already have theirs.
+
+| Channel | What it says | Going by Minecraft's own |
+|---|---|---|
+| **Metal** | 0, or metal | copper up to 130, gold 190 |
+| **Glow** | 0, or it's lit up in the dark. Only for blocks that give light, and only the parts that shine | sea lantern 38 |
+| **Roughness** | low is shiny, high is dull | amethyst 65-155, planks 180-250, wool 180-230, feathers 250 |
+| **Subsurface** | 0, or light shines through. Metal can't have any | wool and amethyst 255, quartz 67 |
+
+- **In Blockbench,** the model has a picture called `<block>_mer.png`, with metal in red, glow in green and roughness in blue, and
+  one called `<block>_subsurface.png`, in grey, if any light shines through. They're as big as the texture. `bun run models` turns
+  them into the files the game wants.
+- **Paint it like the texture:** cracks and shadows are rougher, bright edges are smoother.
+- **It has to look right without Vibrant Visuals too,** so the shading stays in the texture.
+- **Older textures** don't have maps yet. `NO_MAPS_YET` in `tools/check-packs.mjs` lists them, and nothing new goes in there.
+
 ## The world ignores it
 | | Rule | Set with |
 |---|---|---|

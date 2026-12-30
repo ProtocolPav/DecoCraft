@@ -1,7 +1,7 @@
 // Catches the mistakes Minecraft only reports in its content log, as an invisible block or a missing texture.
 import { isDeepStrictEqual } from "node:util";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 const BP = "behaviour_pack", RP = "resource_pack";
 const problems = [];
@@ -154,6 +154,22 @@ for (const file of files(`${BP}/entities`)) {
 }
 for (const id of catalog) need(ids.has(id), `item catalog: ${id} doesn't exist`);
 need(permutations < 65536 / 2, `${permutations} permutations, over half of what a world should have`);
+
+// Every texture says what it's made of for Vibrant Visuals. These are from before that rule and still need it: take a name out
+// once it has its maps, and don't add any
+const NO_MAPS_YET = new Set(["bedside_clock", "counting_sheep", "glow_squid_night_light", "midnight_snack", "picture_book", "pillow", "quilt", "slippers",
+    "fairy_lights", "gingerbread_castle", "little_spruce", "potted_little_spruce", "presents", "snow_globe_2026", "snow_swirl", "stocking",
+    "twinkle_a", "twinkle_b", "wreath"]);
+for (const file of readdirSync(`${RP}/textures/blocks`, { recursive: true }).filter((f) => f.endsWith(".png"))) {
+    const name = basename(file, ".png"), path = `${RP}/textures/blocks/${file.slice(0, -4)}`;
+    const mapped = existsSync(`${path}.texture_set.json`);
+    need(mapped || NO_MAPS_YET.has(name), `${name}: has no Vibrant Visuals maps, see docs/rules.md`);
+    need(!mapped || !NO_MAPS_YET.has(name), `${name}: has its Vibrant Visuals maps, so take it out of NO_MAPS_YET`);
+    if (!mapped) continue;
+    const { color, metalness_emissive_roughness_subsurface: map } = json(`${path}.texture_set.json`)["minecraft:texture_set"];
+    need(color === name, `${name}: its texture set is for ${color}`);
+    need(existsSync(`${path.slice(0, -name.length)}${map}.tga`), `${name}: no map called ${map}.tga`);
+}
 
 need(json(`${RP}/manifest.json`).capabilities?.includes("pbr"), "the resource pack needs the pbr capability, or the game turns Vibrant Visuals off");
 

@@ -2,6 +2,7 @@
 // Run it after changing a model: `bun run models`. With --check it only reports files that are out of date (used by CI).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { inflateSync } from "node:zlib";
 
 const SOURCE = "behaviour_pack/blockbench";
 const GEOMETRY = "resource_pack/models";
@@ -17,6 +18,50 @@ const vec = (...v) => v.map(round);
 // A texture called "minecraft:snow" in Blockbench is only there to be looked at: in the game, those faces use the block's
 // material called "snow". That's how blocks use Minecraft's own textures, or an animated one, next to their own.
 const sharedTexture = (texture) => texture?.name.match(/^[a-z]+:([a-z0-9_]+)$/)?.[1];
+
+/** The pixels of a PNG like Blockbench saves them, as rows of RGBA: 8 bits for each channel, and not interlaced. */
+function pixels(png) {
+    const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+    if (png[24] !== 8 || png[25] !== 6 || png[28] !== 0) throw new Error("expected a PNG with 8 bits for each of red, green, blue and alpha");
+    const parts = [];
+    for (let i = 8; i < png.length; i += png.readUInt32BE(i) + 12)
+        if (png.toString("latin1", i + 4, i + 8) === "IDAT") parts.push(png.subarray(i + 8, i + 8 + png.readUInt32BE(i)));
+    const raw = inflateSync(Buffer.concat(parts)), row = width * 4, out = Buffer.alloc(row * height);
+    for (let y = 0; y < height; y++) {
+        const filter = raw[y * (row + 1)];
+        for (let x = 0; x < row; x++) {
+            const left = x < 4 ? 0 : out[y * row + x - 4], up = y ? out[(y - 1) * row + x] : 0, corner = x < 4 || !y ? 0 : out[(y - 1) * row + x - 4];
+            const [a, b, c] = [left, up, corner].map((n) => Math.abs(left + up - corner - n));
+            const guess = [0, left, up, (left + up) >> 1, a <= b && a <= c ? left : b <= c ? up : corner][filter];
+            out[y * row + x] = raw[y * (row + 1) + 1 + x] + guess;
+        }
+    }
+    return { width, height, data: out };
+}
+
+/**
+ * The map Vibrant Visuals uses: red is metal, green is glow, blue is roughness and alpha is how much light shines through.
+ * It's a TGA like Minecraft's own, because a PNG editor throws away the colour of pixels with an alpha of 0. That's also why
+ * the model keeps the last one in a picture of its own.
+ */
+function materialMap(name, colour, mer, subsurface) {
+    const [c, m, s] = [colour, mer, subsurface].map((png) => png && pixels(png));
+    for (const p of [m, s]) if (p && (p.width !== c.width || p.height !== c.height)) throw new Error(`${name}: its maps have to be as big as its texture`);
+    const header = Buffer.alloc(18);
+    header[2] = 2;
+    header.writeUInt16LE(m.width, 12);
+    header.writeUInt16LE(m.height, 14);
+    header[16] = 32;
+    header[17] = 0x28; // 8 bits of alpha, starting at the top
+    const data = Buffer.alloc(m.data.length);
+    for (let i = 0; i < data.length; i += 4) {
+        data[i] = m.data[i + 2];
+        data[i + 1] = m.data[i + 1];
+        data[i + 2] = m.data[i];
+        data[i + 3] = s ? s.data[i] : 0;
+    }
+    return Buffer.concat([header, data]);
+}
 
 function convertCube(cube, textures = []) {
     const { from, to, origin = [0, 0, 0], rotation = [0, 0, 0] } = cube;
@@ -129,10 +174,20 @@ for (const file of readdirSync(SOURCE, { recursive: true }).filter((f) => f.ends
         for (const t of model.textures) output(join(TEXTURES, set, name, t.name), decode(t));
         continue;
     }
-    const own = model.textures.filter((t) => !sharedTexture(t));
+    // Pictures called <name>_mer and <name>_subsurface aren't on the model, they say what its texture is made of
+    const map = (kind) => model.textures.find((t) => t.name === `${name}_${kind}.png`);
+    const mer = map("mer"), subsurface = map("subsurface");
+    const own = model.textures.filter((t) => !sharedTexture(t) && t !== mer && t !== subsurface);
     if (own.length > 1) throw new Error(`${name}: expected at most one texture of its own`);
     output(join(GEOMETRY, "blocks", set, `${name}.geo.json`), JSON.stringify(convert(name, model), null, "\t") + "\n");
     if (own.length) output(join(TEXTURES, "blocks", set, `${name}.png`), decode(own[0]));
+    if (own.length && mer) {
+        output(join(TEXTURES, "blocks", set, `${name}_mers.tga`), materialMap(name, decode(own[0]), decode(mer), subsurface && decode(subsurface)));
+        output(join(TEXTURES, "blocks", set, `${name}.texture_set.json`), JSON.stringify({
+            format_version: "1.21.30",
+            "minecraft:texture_set": { color: name, metalness_emissive_roughness_subsurface: `${name}_mers` },
+        }, null, "\t") + "\n");
+    }
 }
 
 if (check && stale) {

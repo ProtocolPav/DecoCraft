@@ -47,6 +47,7 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
   Every cube has to be in a group, and each group becomes a part that a block can show or hide.
   For plain materials, use Minecraft's own textures, so that blocks fit in with any texture pack: name the texture in
   Blockbench after Minecraft's name for it, like `minecraft:snow`, and give the block a material called `snow`.
+  Our own textures need maps for [Vibrant Visuals](docs/rules.md#it-works-with-vibrant-visuals).
 - **What a block does when it's clicked** is in `props.ts` in each set's folder in `behaviour_pack/scripts-dev`. Write it down in
   the [block log](docs/README.md) too, which `bun run check` compares with the code.
 - **What the Peddler sells and for how much** is in `behaviour_pack/trading-dev`, one file per set. Change it, then run
