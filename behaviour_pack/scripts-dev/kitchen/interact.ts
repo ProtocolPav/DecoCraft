@@ -1,8 +1,9 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
+import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
 import { interactHerbs } from "./herbs";
+import { interactCandles } from "../winter_2026/candles";
 import { FLOWER_POT, moveToPot, takeFromPot } from "../winter_2026/potting";
 import { nearestSlots } from "./slots";
 
@@ -36,6 +37,8 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "cycle": return cycle(prop, block, held);
         case "slots": return slots(prop, block, player, held, at);
         case "decorate": return decorate(prop, block, player, held);
+        case "build": return build(prop, block, player, held);
+        case "candles": return interactCandles(prop, block, player, held);
         case "shake": return shake(prop, block, held);
         case "herbs": return interactHerbs(block, player, held);
     }
@@ -57,6 +60,13 @@ function counter(prop: Counter, block: Block, player: Player, held?: string) {
 function holder(prop: Holder, block: Block, player: Player, held?: string) {
     const now = getState<string>(block.permutation, prop.state) ?? EMPTY;
     const inside = prop.contents.find((c) => c.value === now);
+    const colour = held && prop.dyes?.colours[held];
+    if (prop.dyes && colour) {
+        if (getState<string>(block.permutation, prop.dyes.state) === colour) return;
+        useHeld(player);
+        set(block, prop.dyes.state, colour);
+        return play(block, "sign.dye.use");
+    }
     const closed = prop.lid ? getState<boolean>(block.permutation, prop.lid) === true : false;
 
     if (!held) {
@@ -163,4 +173,18 @@ function shake({ state, ticks }: Shake, block: Block, held?: string) {
         // The block may be broken or out of reach by now
         if (block.isValid && block.typeId === typeId) set(block, state, false);
     }, ticks);
+}
+
+function build({ state, steps }: Build, block: Block, player: Player, held?: string) {
+    const stage = getState<number>(block.permutation, state) ?? 0;
+    if (held) {
+        if (held !== steps[stage]) return;
+        useHeld(player);
+        set(block, state, stage + 1);
+        play(block, ADD, 1 + stage * 0.08);
+    } else if (stage > 0) {
+        set(block, state, stage - 1);
+        giveBack(player, steps[stage - 1]);
+        play(block, TAKE);
+    }
 }

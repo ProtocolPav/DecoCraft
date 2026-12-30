@@ -4,6 +4,7 @@ import { isCreative } from "../utils/inventory";
 import { PROPS } from "./props";
 import { hangingHerbs } from "./herbs";
 import { FLOWER_POT } from "../winter_2026/potting";
+import { candlesOn } from "../winter_2026/candles";
 
 /** What a block holds on top of the block itself, which the game drops on its own. */
 export function contentsOf(permutation: BlockPermutation): string[] {
@@ -29,6 +30,10 @@ export function contentsOf(permutation: BlockPermutation): string[] {
                 // There's no item for a plant in its pot, so it comes apart
                 ...(prop.potted ? [prop.potted, FLOWER_POT] : []),
             ];
+        case "build":
+            return prop.steps.slice(0, getState<number>(permutation, prop.state) ?? 0);
+        case "candles":
+            return [prop.base, ...candlesOn(permutation, prop)];
         case "herbs":
             return hangingHerbs(permutation).map((herb) => `decocraft:${herb}`);
         default:

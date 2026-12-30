@@ -16,14 +16,16 @@ const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft
     .flatMap((c) => c.groups).flatMap((g) => g.items);
 const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
 
+// Files of Minecraft's own that we give a name of ours: it has the lit candles only as part of a list
+const VANILLA_FILES = /^textures\/blocks\/candles\/((red|white|green)_)?candle(_lit)?$/;
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
-    need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
+    need(existsSync(`${RP}/${textures}.png`) || VANILLA_FILES.test(textures), `${name}: no texture at ${textures}.png`);
 
 for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_textures.json`))
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
 // The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
-const VANILLA = new Set(["brick", "flattened_dirt", "flower_pot", "gold_block", "snow", "spruce_log_side", "spruce_planks",
+const VANILLA = new Set(["brick", "flattened_dirt", "flower_pot", "gold_block", "packed_mud", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
     "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
 
 let permutations = 0;

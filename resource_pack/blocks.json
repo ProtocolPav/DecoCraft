@@ -80,5 +80,20 @@
 	},
 	"decocraft:potted_little_spruce": {
 		"sound": "stone"
+	},
+	"decocraft:stocking": {
+		"sound": "cloth"
+	},
+	"decocraft:wreath": {
+		"sound": "grass"
+	},
+	"decocraft:candle_wreath": {
+		"sound": "grass"
+	},
+	"decocraft:fairy_lights": {
+		"sound": "glass"
+	},
+	"decocraft:gingerbread_castle": {
+		"sound": "packed_mud"
 	}
 }

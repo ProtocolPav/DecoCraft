@@ -32,6 +32,8 @@ export interface Holder {
     /** Liquids: they're lost when the block breaks, like in a cauldron. */
     spills?: boolean;
     sound?: Sound;
+    /** Dyes that change its colour: item to value. */
+    dyes?: { state: string; colours: Record<string, string> };
 }
 
 /** An empty hand moves on to the next value. */
@@ -74,7 +76,25 @@ export interface Shake {
     ticks: number;
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake;
+/** Built up one step at a time, each with its own item. An empty hand takes the last step apart again. */
+export interface Build {
+    kind: "build";
+    state: string;
+    steps: string[];
+}
+
+/** Candles that are filled in order, lit together, and put out before they come off. */
+export interface Candles {
+    kind: "candles";
+    spots: string[];
+    lit: string;
+    /** Candle item to value. */
+    candles: Record<string, string>;
+    /** What the block itself drops, because it has no item of its own. */
+    base: string;
+}
+
+export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake | Build | Candles;
 
 export const EMPTY = "empty";
 export const POT = "decocraft:cooking_pot";

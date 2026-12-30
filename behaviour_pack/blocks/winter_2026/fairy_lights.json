@@ -1,0 +1,149 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:fairy_lights",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.winter_2026"
+			},
+			"states": {
+				"decocraft:mode": [
+					"warm",
+					"coloured",
+					"twinkle",
+					"off"
+				]
+			},
+			"traits": {
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:block_face"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.fairy_lights",
+				"bone_visibility": {
+					"off": "q.block_state('decocraft:mode') == 'off'",
+					"warm": "q.block_state('decocraft:mode') == 'warm'",
+					"coloured": "q.block_state('decocraft:mode') == 'coloured'",
+					"twinkle_a": "q.block_state('decocraft:mode') == 'twinkle'",
+					"twinkle_b": "q.block_state('decocraft:mode') == 'twinkle'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "decocraft:fairy_lights",
+					"render_method": "alpha_test"
+				},
+				"twinkle_a": {
+					"texture": "decocraft:twinkle_a",
+					"render_method": "alpha_test"
+				},
+				"twinkle_b": {
+					"texture": "decocraft:twinkle_b",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					5,
+					5
+				],
+				"size": [
+					16,
+					10,
+					3
+				]
+			},
+			"minecraft:collision_box": false,
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.1
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "glass",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"north",
+							"south",
+							"east",
+							"west"
+						]
+					}
+				]
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:mode') != 'off'",
+				"components": {
+					"minecraft:light_emission": 7
+				}
+			}
+		]
+	}
+}

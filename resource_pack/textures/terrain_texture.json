@@ -84,6 +84,54 @@
 		},
 		"decocraft:potted_little_spruce": {
 			"textures": "textures/blocks/winter_2026/potted_little_spruce"
+		},
+		"decocraft:stocking": {
+			"textures": "textures/blocks/winter_2026/stocking"
+		},
+		"decocraft:wreath": {
+			"textures": "textures/blocks/winter_2026/wreath"
+		},
+		"decocraft:candle_wreath": {
+			"textures": "textures/blocks/winter_2026/candle_wreath"
+		},
+		"decocraft:fairy_lights": {
+			"textures": "textures/blocks/winter_2026/fairy_lights"
+		},
+		"decocraft:gingerbread_castle": {
+			"textures": "textures/blocks/winter_2026/gingerbread_castle"
+		},
+		"decocraft:candle_flame": {
+			"textures": "textures/blocks/winter_2026/candle_flame"
+		},
+		"decocraft:twinkle_a": {
+			"textures": "textures/blocks/winter_2026/twinkle_a"
+		},
+		"decocraft:twinkle_b": {
+			"textures": "textures/blocks/winter_2026/twinkle_b"
+		},
+		"decocraft:candle_plain": {
+			"textures": "textures/blocks/candles/candle"
+		},
+		"decocraft:candle_plain_lit": {
+			"textures": "textures/blocks/candles/candle_lit"
+		},
+		"decocraft:candle_red": {
+			"textures": "textures/blocks/candles/red_candle"
+		},
+		"decocraft:candle_red_lit": {
+			"textures": "textures/blocks/candles/red_candle_lit"
+		},
+		"decocraft:candle_white": {
+			"textures": "textures/blocks/candles/white_candle"
+		},
+		"decocraft:candle_white_lit": {
+			"textures": "textures/blocks/candles/white_candle_lit"
+		},
+		"decocraft:candle_green": {
+			"textures": "textures/blocks/candles/green_candle"
+		},
+		"decocraft:candle_green_lit": {
+			"textures": "textures/blocks/candles/green_candle_lit"
 		}
 	}
 }

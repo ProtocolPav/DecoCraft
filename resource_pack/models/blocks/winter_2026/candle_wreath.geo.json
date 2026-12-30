@@ -1,0 +1,2463 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.decocraft.candle_wreath",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [
+					0,
+					0.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "ring",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-4,
+								0,
+								3
+							],
+							"size": [
+								8,
+								2,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"east": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"south": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"west": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"up": {
+									"uv": [
+										53,
+										3
+									],
+									"uv_size": [
+										-8,
+										-3
+									]
+								},
+								"down": {
+									"uv": [
+										53,
+										3
+									],
+									"uv_size": [
+										-8,
+										-3
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-4,
+								0,
+								-6
+							],
+							"size": [
+								8,
+								1.97,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"east": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"south": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"west": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"up": {
+									"uv": [
+										53,
+										3
+									],
+									"uv_size": [
+										-8,
+										-3
+									]
+								},
+								"down": {
+									"uv": [
+										53,
+										3
+									],
+									"uv_size": [
+										-8,
+										-3
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								3,
+								0,
+								-4
+							],
+							"size": [
+								3,
+								1.94,
+								8
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"east": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"south": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"west": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"up": {
+									"uv": [
+										45,
+										8
+									],
+									"uv_size": [
+										-3,
+										-8
+									]
+								},
+								"down": {
+									"uv": [
+										45,
+										8
+									],
+									"uv_size": [
+										-3,
+										-8
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								0,
+								-4
+							],
+							"size": [
+								3,
+								1.91,
+								8
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"east": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"south": {
+									"uv": [
+										61,
+										0
+									],
+									"uv_size": [
+										3,
+										2
+									]
+								},
+								"west": {
+									"uv": [
+										53,
+										0
+									],
+									"uv_size": [
+										8,
+										2
+									]
+								},
+								"up": {
+									"uv": [
+										45,
+										8
+									],
+									"uv_size": [
+										-3,
+										-8
+									]
+								},
+								"down": {
+									"uv": [
+										45,
+										8
+									],
+									"uv_size": [
+										-3,
+										-8
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-8,
+								0,
+								-8
+							],
+							"size": [
+								16,
+								0.4,
+								16
+							],
+							"uv": {
+								"up": {
+									"uv": [
+										16,
+										16
+									],
+									"uv_size": [
+										-16,
+										-16
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-7,
+								0,
+								-7
+							],
+							"size": [
+								14,
+								2.1,
+								14
+							],
+							"uv": {
+								"up": {
+									"uv": [
+										30,
+										14
+									],
+									"uv_size": [
+										-14,
+										-14
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								0,
+								-6
+							],
+							"size": [
+								12,
+								2.7,
+								12
+							],
+							"uv": {
+								"up": {
+									"uv": [
+										42,
+										12
+									],
+									"uv_size": [
+										-12,
+										-12
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_plain",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_red",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_white",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_1_green",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								-5.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "wick_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.5,
+								7.5,
+								-4.62
+							],
+							"size": [
+								1,
+								1,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								-4.6
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"south": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flame_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.5,
+								8.2,
+								-4.62
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								-4.6
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						},
+						{
+							"origin": [
+								-1.5,
+								8.2,
+								-4.62
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								-4.6
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_plain",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_red",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_white",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_2_green",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "wick_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-5.1,
+								7.5,
+								-0.02
+							],
+							"size": [
+								1,
+								1,
+								0.04
+							],
+							"pivot": [
+								-4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"south": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flame_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-6.1,
+								8.2,
+								-0.02
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								-4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						},
+						{
+							"origin": [
+								-6.1,
+								8.2,
+								-0.02
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								-4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_plain",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_red",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_white",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_3_green",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1,
+								1.5,
+								3.6
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "wick_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-0.5,
+								7.5,
+								4.58
+							],
+							"size": [
+								1,
+								1,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								4.6
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"south": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flame_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-1.5,
+								8.2,
+								4.58
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								4.6
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						},
+						{
+							"origin": [
+								-1.5,
+								8.2,
+								4.58
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								0,
+								0,
+								4.6
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_plain",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_plain"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_plain"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_red",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_red"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_red"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_white",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_white"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "candle_4_green",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.6,
+								1.5,
+								-1
+							],
+							"size": [
+								2,
+								6,
+								2
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"south": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"west": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										16,
+										48
+									],
+									"material_instance": "candle_green"
+								},
+								"up": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								},
+								"down": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										-16,
+										-16
+									],
+									"material_instance": "candle_green"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "wick_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								4.1,
+								7.5,
+								-0.02
+							],
+							"size": [
+								1,
+								1,
+								0.04
+							],
+							"pivot": [
+								4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"south": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flame_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								3.1,
+								8.2,
+								-0.02
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								-45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						},
+						{
+							"origin": [
+								3.1,
+								8.2,
+								-0.02
+							],
+							"size": [
+								3,
+								3,
+								0.04
+							],
+							"pivot": [
+								4.6,
+								0,
+								0
+							],
+							"rotation": [
+								0,
+								45,
+								0
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										24,
+										24
+									],
+									"material_instance": "candle_flame"
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,222 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:candle_wreath",
+			"menu_category": {
+				"category": "none"
+			},
+			"states": {
+				"decocraft:candle_1": [
+					"none",
+					"plain",
+					"red",
+					"white",
+					"green"
+				],
+				"decocraft:candle_2": [
+					"none",
+					"plain",
+					"red",
+					"white",
+					"green"
+				],
+				"decocraft:candle_3": [
+					"none",
+					"plain",
+					"red",
+					"white",
+					"green"
+				],
+				"decocraft:candle_4": [
+					"none",
+					"plain",
+					"red",
+					"white",
+					"green"
+				],
+				"decocraft:lit": [
+					false,
+					true
+				]
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.candle_wreath",
+				"bone_visibility": {
+					"candle_1_plain": "q.block_state('decocraft:candle_1') == 'plain'",
+					"candle_1_red": "q.block_state('decocraft:candle_1') == 'red'",
+					"candle_1_white": "q.block_state('decocraft:candle_1') == 'white'",
+					"candle_1_green": "q.block_state('decocraft:candle_1') == 'green'",
+					"wick_1": "q.block_state('decocraft:candle_1') != 'none'",
+					"flame_1": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_1') != 'none'",
+					"candle_2_plain": "q.block_state('decocraft:candle_2') == 'plain'",
+					"candle_2_red": "q.block_state('decocraft:candle_2') == 'red'",
+					"candle_2_white": "q.block_state('decocraft:candle_2') == 'white'",
+					"candle_2_green": "q.block_state('decocraft:candle_2') == 'green'",
+					"wick_2": "q.block_state('decocraft:candle_2') != 'none'",
+					"flame_2": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_2') != 'none'",
+					"candle_3_plain": "q.block_state('decocraft:candle_3') == 'plain'",
+					"candle_3_red": "q.block_state('decocraft:candle_3') == 'red'",
+					"candle_3_white": "q.block_state('decocraft:candle_3') == 'white'",
+					"candle_3_green": "q.block_state('decocraft:candle_3') == 'green'",
+					"wick_3": "q.block_state('decocraft:candle_3') != 'none'",
+					"flame_3": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_3') != 'none'",
+					"candle_4_plain": "q.block_state('decocraft:candle_4') == 'plain'",
+					"candle_4_red": "q.block_state('decocraft:candle_4') == 'red'",
+					"candle_4_white": "q.block_state('decocraft:candle_4') == 'white'",
+					"candle_4_green": "q.block_state('decocraft:candle_4') == 'green'",
+					"wick_4": "q.block_state('decocraft:candle_4') != 'none'",
+					"flame_4": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_4') != 'none'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "decocraft:candle_wreath",
+					"render_method": "alpha_test"
+				},
+				"candle_plain": {
+					"texture": "decocraft:candle_plain",
+					"render_method": "alpha_test"
+				},
+				"candle_red": {
+					"texture": "decocraft:candle_red",
+					"render_method": "alpha_test"
+				},
+				"candle_white": {
+					"texture": "decocraft:candle_white",
+					"render_method": "alpha_test"
+				},
+				"candle_green": {
+					"texture": "decocraft:candle_green",
+					"render_method": "alpha_test"
+				},
+				"candle_flame": {
+					"texture": "decocraft:candle_flame",
+					"render_method": "alpha_test",
+					"ambient_occlusion": false,
+					"face_dimming": false
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-7,
+					0,
+					-7
+				],
+				"size": [
+					14,
+					2,
+					14
+				]
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						1,
+						0,
+						1
+					],
+					"max": [
+						15,
+						2,
+						15
+					]
+				}
+			],
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.1
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "spruce_leaves",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {},
+			"minecraft:loot": "loot_tables/empty.json"
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "decocraft:candle_wreath",
+							"render_method": "alpha_test"
+						},
+						"candle_plain": {
+							"texture": "decocraft:candle_plain_lit",
+							"render_method": "alpha_test"
+						},
+						"candle_red": {
+							"texture": "decocraft:candle_red_lit",
+							"render_method": "alpha_test"
+						},
+						"candle_white": {
+							"texture": "decocraft:candle_white_lit",
+							"render_method": "alpha_test"
+						},
+						"candle_green": {
+							"texture": "decocraft:candle_green_lit",
+							"render_method": "alpha_test"
+						},
+						"candle_flame": {
+							"texture": "decocraft:candle_flame",
+							"render_method": "alpha_test",
+							"ambient_occlusion": false,
+							"face_dimming": false
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_1') != 'none'",
+				"components": {
+					"minecraft:light_emission": 3
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_2') != 'none'",
+				"components": {
+					"minecraft:light_emission": 6
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_3') != 'none'",
+				"components": {
+					"minecraft:light_emission": 9
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:lit') && q.block_state('decocraft:candle_4') != 'none'",
+				"components": {
+					"minecraft:light_emission": 12
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:candle_1') != 'none'",
+				"components": {
+					"minecraft:selection_box": {
+						"origin": [
+							-7,
+							0,
+							-7
+						],
+						"size": [
+							14,
+							8,
+							14
+						]
+					}
+				}
+			}
+		]
+	}
+}

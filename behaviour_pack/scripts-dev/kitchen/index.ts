@@ -4,12 +4,14 @@ import { interact } from "./interact";
 import { placeHerb, repairHerb } from "./herbs";
 import { dropContents } from "./drops";
 import { heldItem } from "../utils/inventory";
+import { layWreath } from "../winter_2026/candles";
 
 export default function registerKitchen() {
     system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
         blockComponentRegistry.registerCustomComponent("decocraft:prop", {
             beforeOnPlayerPlace(event) {
                 if (event.permutationToPlace.type.id === HERB_BLOCK) placeHerb(event);
+                layWreath(event);
             },
             onPlayerInteract({ block, player, faceLocation }) {
                 const prop = PROPS[block.typeId];

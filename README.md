@@ -38,6 +38,11 @@ the group *DecoCraft: Kitchen*, or you can buy them from the Peddler. There are 
 | Snow Globe | | shakes it |
 | Little Spruce Tree | sweet berries, gold nugget, glow berries, gold ingot | switches the lights, sneak to take the last decoration |
 | Present | another one, up to 4 | takes one off |
+| Stocking | cookie or coal, red or green dye | takes it out |
+| Wreath, on a wall | sweet berries, red wool | takes the last one off |
+| Wreath, on a table | up to 4 candles in any mix (plain, red, white, green), flint and steel | puts them out, then takes them off |
+| Gingerbread Castle | cookie, cookie, sugar, sweet berries, glowstone dust, stick, in that order | takes the last step apart |
+| Fairy Lights | | warm, coloured, twinkling, off |
 
 The tree grows on grass and dirt like a flower, and goes in a flower pot: click a pot with the tree, or the tree with a pot.
 
