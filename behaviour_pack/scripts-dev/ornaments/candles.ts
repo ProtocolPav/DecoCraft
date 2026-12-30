@@ -54,7 +54,7 @@ function putOut(prop: Candlestick, block: Block) {
     sound(block, "extinguish.candle");
 }
 
-/** Only lit candles tick. `height` is where the flame goes, in pixels from the bottom of the block. */
+/** Ticks whether it's lit or not, because the game wants that set for the whole block. `height` is where the flame goes, in pixels from the bottom of the block. */
 export function burn({ block, dimension }: BlockComponentTickEvent, { params }: { params: unknown }) {
     const prop = PROPS[block.typeId];
     if (prop?.kind !== "candlestick" || getState<boolean>(block.permutation, prop.lit) !== true) return;

@@ -2,8 +2,8 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **Not released yet.** All 18 blocks work, but only the Chamberstick, the Glow Squid Night Light and the Allay Music Box have been tried in
-> the game. The part up to **Before building** becomes the set's page in the block log, and the rest goes when the set is released.
+> **Not released yet.** All 18 blocks are built. The Quilt didn't load in the game at first, so that one, the clock's new dial and lying
+> on beds still have to be tried there. The part up to **Before release** becomes the set's page in the block log, and the rest goes when the set is released.
 > IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -16,28 +16,34 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **Joining:** to the left, right, top and bottom, on the same wall and with the same pattern. The border only goes around the outside, the pattern runs on, and only the top row has a rod and loops.
 - **Placing** one next to a quilt gives it the same pattern, so that it joins. **Empty hand:** goes through patchwork, stripes, stars and flowers, for the whole big quilt at once, up to 64
   blocks. **Sneak** to change only the one you click, so that two different quilts can hang side by side.
+- **Models:** one for each pattern, because the game doesn't load a block with too many parts in one.
 - **States:** `pattern`, which is patchwork, stripes, stars or flowers; `joined` 0 to 15, which adds up 1 for the left, 2 for the right, 4 for the top and 8 for the bottom, as you look at it
 
 ### Pillow
 `decocraft:pillow`
 - **Click with** another pillow: adds it, up to 4. The second leans against the first, and the others go on top. **Empty hand:** takes one off.
-- **States:** `count` 1 to 4
+- **On a bed:** it lies on the mattress, 7 pixels lower. When the bed is taken away, it stays and moves back up.
+- **States:** `count` 1 to 4, and `on_bed`, true or false
 
 ### Counting Sheep
 `decocraft:counting_sheep`. A toy sheep jumping over a little oak fence, with more of the fence behind it.
 - **Click with** another one: adds a sheep, up to 4. The second has landed, the third waits its turn, and the last one is black
   and has fallen asleep. **Empty hand:** takes one off.
-- **States:** `count` 1 to 4
+- **On a bed:** it lies on the mattress, 7 pixels lower. When the bed is taken away, it stays and moves back up.
+- **States:** `count` 1 to 4, and `on_bed`, true or false
 
 ### Picture Book
 `decocraft:picture_book`. A bedtime story.
 - **Look:** a night-blue cover with gold corners, gold bands on the spine, a moon and a star on the front, and a red ribbon between the pages. Open, both halves tilt up a bit, so that you can see the pictures from the front. The paper is uneven and gets darker towards the fold. The creeper is the face from Minecraft's own creeper, pixel for pixel, next to a story with a big red first letter and a poppy. The dragon, villager and bed are drawn in Minecraft's colours, and the paper and gold are those of the enchanting table's book.
 - **Empty hand:** turns the page: closed, a creeper, a dragon, and a villager asleep at the end.
-- **States:** `page`, which is closed, creeper, dragon or end
+- **On a bed:** it lies on the mattress, 7 pixels lower. When the bed is taken away, it stays and moves back up.
+- **Anchor:** a see-through pixel above the book, only while it's on a bed. Without it, the game finds nothing of the model in its block and doesn't load it.
+- **States:** `page`, which is closed, creeper, dragon or end, and `on_bed`, true or false
 
 ## Cuddly Toys
 Seven blocks, one for each toy, so that you can collect them and put them next to each other. They belong on the bed too.
-- **Clicking** does nothing, so they have no states and no tooltip.
+- **Clicking** does nothing, so they have no tooltip.
+- **On a bed:** they sit on the mattress, 7 pixels lower. When the bed is taken away, they stay and move back up.
 - **Look:** they face you with a big head and their feet out, in the exact colours of Minecraft's own. Each one has a tiny label sewn
   in at the side: flat, one pixel wide and two tall, purple over yellow like Minecraft's wool. It's the same on all of
   them, and the colours aren't those of a country's flag.
@@ -46,25 +52,32 @@ Seven blocks, one for each toy, so that you can collect them and put them next t
 
 ### Cuddly Panda
 `decocraft:cuddly_panda`
+- **States:** `on_bed`, true or false
 
 ### Cuddly Fox
 `decocraft:cuddly_fox`
+- **States:** `on_bed`, true or false
 
 ### Cuddly Axolotl
 `decocraft:cuddly_axolotl`. A pink one. Its gills are flat and see-through around the edges, so it needs `alpha_test`.
+- **States:** `on_bed`, true or false
 
 ### Cuddly Creeper
 `decocraft:cuddly_creeper`. A baby one, with the real creeper's face.
+- **States:** `on_bed`, true or false
 
 ### Cuddly Bee
-`decocraft:cuddly_bee`
+`decocraft:cuddly_bee`. Its wings are flat with rounded corners, so it needs `alpha_test`.
+- **States:** `on_bed`, true or false
 
 ### Cuddly Warden
 `decocraft:cuddly_warden`. It has a little heart on its chest. Its horns are flat and see-through around the edges, so it needs
 `alpha_test`.
+- **States:** `on_bed`, true or false
 
 ### Cuddly Cheeky Bugger
 `decocraft:cuddly_cheeky_bugger`. The pink fish from Amethyst's Fishing Bonanza, with its eyebrows, its grin and its little hat.
+- **States:** `on_bed`, true or false
 
 ## Bedside
 ### Chamberstick
@@ -104,7 +117,8 @@ its candle works like one on its own.
   on a gold pin in the slot. A copper crank with a gold knob on the side turns along with it. It's all Minecraft's own textures, which bring
   their own maps for Vibrant Visuals.
 - **Empty hand:** winds it up. It plays Brahms' Lullaby for about 42 seconds, while the allay turns around seven times, one step for each
-  beat. It slows down at the end, like a spring running out, and the allay stops facing forwards. Clicks do nothing until then.
+  beat. It slows down at the end, like a spring running out, and the allay stops facing the front of the box, which is where you stood when you placed it. Clicks do nothing until
+  then.
 - **The tune** is made of Minecraft's note block sounds: a bell for the melody, with a quiet chime over it, a harp for the chords, a guitar
   for the bass and an iron xylophone that sings along. Brahms wrote it in 1868, so it's free to use.
 - **States:** `turn` 0 to 7. Each one shows its own `allay_0` to `allay_7`, and `crank_0` to `crank_3` go around twice as fast. The allay has holes in
@@ -130,21 +144,20 @@ its candle works like one on its own.
 ### Bedside Clock
 `decocraft:bedside_clock`. Minecraft's clock as a real one, to see whether it's time for bed.
 - **Goes** on top of a block, where it stands on a flat base, or on a wall, where it hangs without it. You can walk through it on a wall.
-- **Look:** the clock item in its own colours, 12 pixels wide and 3 deep. The sun and moon turn behind its window, and the back has a keyhole to wind it up.
-- **Shows** the time in the world by itself, in steps of 75 seconds. Clicking it does nothing.
+- **Look:** the clock item in its own colours, 12 pixels wide and 3 deep. The back has a keyhole to wind it up. What's behind the window comes from the pictures of Minecraft's own clock, every fourth of its 64.
+- **Shows** the time in the world by itself, in 16 steps. They follow the sun like Minecraft's clock does, so they take longer around noon than around midnight. Clicking it does nothing.
 - **States:** `time` 0 to 15, where 0 is noon and 8 is midnight
 
-## Before building
-**Test things on beds in the game first.** A bed is 9 pixels tall and nothing lowers our blocks, so one placed on a bed would
-hover 7 pixels above it. The Pillow, Counting Sheep, Picture Book and Cuddly Toys all belong there. Use a stand-in block to find out:
+## Before release
+**Try these in the game.** They can't be tested without it:
 
-1. Can one of our blocks be placed on a bed at all, by sneaking?
-2. Can you still sleep in the bed, and click it, with something on it?
-3. Does moving the block down 7 pixels with `minecraft:transformation` move its outline too?
-
-If all three work, all of those get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
-away has to be decided too: `standing` blocks stay, which would leave them sunk into whatever comes next. That's a change to
-[the rules](../rules.md), so agree on it first. If the test fails, they only go on full blocks.
+1. **Quilt:** does it load now, and does a 2 by 2 join?
+2. **On a bed:** a Pillow can be placed on one by sneaking, but floated. Now `minecraft:transformation` moves it down by 7 pixels. Does its
+   outline move along, can you still click it, and can you still sleep in the bed?
+3. **Bedside Clock:** hold a clock next to it. Ours has 16 steps instead of 64, so it can be a little behind or ahead.
+4. **Vibrant Visuals:** the gold of the clock and the book, the glass of milk, and the light of the squid.
+5. **The Peddler:** `/scriptevent decocraft:peddler cottage_bedroom`. Does the candle stay on his hat when he looks around, and does he
+   still look right in his winter clothes?
 
 ## Code it needs
 | Blocks | Kind | New code |
@@ -153,8 +166,9 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Picture Book | `cycle` | Done |
 | Glow Squid Night Light | `cycle` | Done |
 | The seven Cuddly Toys | none, they aren't clicked | Done |
+| Everything that goes on a bed | `on_beds` | Done, in `index.ts` |
 | Quilt | `cycle` with `joins` | Done: `joins.ts`. Placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns |
-| Bedside Clock | none, it isn't clicked | Done: `clock.ts`. Once a second it looks at the time in the world, and turns the dial if it's time |
+| Bedside Clock | none, it isn't clicked | Done: `clock.ts`. Once a second it looks at the time in the world, and turns the dial if it's time, with Minecraft's own formula for where the sun is |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
 | Slippers | `holder` | Done |
 | Dream Charm | `decorate` | Done |
@@ -167,7 +181,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** 1,580 for all of DecoCraft, before any `on_bed`. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
+- **Block permutations:** 1,656 for all of DecoCraft. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -184,8 +198,8 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
 **Vibrant Visuals:** every texture gets its maps for metal, glow, roughness and light shining through, as in
-[the rules](../rules.md#it-works-with-vibrant-visuals). New models have them from the start, beginning with the Dream Charm. The ones
-from before get theirs at the very end.
+[the rules](../rules.md#it-works-with-vibrant-visuals). All of them have theirs: cloth is dull and lets light through, the clock's case is gold
+behind a smooth window, and so are the book's corners. Only the Glow Squid Night Light glows.
 
 The quilt patterns, book pages, cuddly toys and the squid need textures of their own. Everything stays under one block tall.
 
@@ -204,9 +218,13 @@ The quilt patterns, book pages, cuddly toys and the squid need textures of their
 | Dream Charm | Add a feather, membrane & amethyst |
 
 ## The Peddler
-**Outfit:** a nightshirt and nightcap, with a chamberstick in his hand.
+**Outfit:** his normal hat, coat and pack, so that you can tell it's the same Peddler. Only two things are different: a lit candle stands on the
+brim of his hat, and the roll on his pack is a patchwork quilt. The other outfits have nothing painted where the candle is, so it doesn't
+show there.
 
-A first go at the prices. He brings one small thing, two decorations, a showpiece and a bargain, like in Winter 2026.
+The prices are in `behaviour_pack/trading-dev/cottage_bedroom.json`. He brings one small thing, two decorations, a showpiece and a bargain, like in Winter 2026.
+
+The six other small things are twice as likely as each toy, because there are seven of those.
 
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
@@ -215,19 +233,9 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
 
-## Building order
-1. The bed test, and what it changes above.
-2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Bedside Clock.
-3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, the seven Cuddly Toys.
-4. The most work: Allay Music Box.
-5. The Peddler's outfit and prices.
-6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book.
-   The Glow Squid Night Light has its maps and its teal light.
-   The candle flame and the Chamberstick's dish need a look too.
-
 ## Still to decide
-- **Is it permanent or seasonal?** Suggestion: permanent. It would be the only permanent set, so the Peddler would come all year.
-  Until 28 February 2027 he'd bring Winter 2026 on two visits out of three.
+- **Is it permanent or seasonal?** It's set up as permanent, as suggested: `PERMANENT` in `seasons.ts`. It's the only permanent set, so the
+  Peddler comes all year. Until 28 February 2027 he brings Winter 2026 on two visits out of three.
 - **Overlap with other themes.** Hearthside lists candles, and Library a reading candle. Suggestion: keep the ring and dish for
   this set's candle. Hearthside can keep its folded blankets, because the Quilt only hangs on walls. Desert Caravan lists cushions in
   several colours, which Minecraft has itself since 26.50, so those can go.

@@ -1,6 +1,6 @@
 import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
 import { PROPS } from "../props";
-import { getState } from "../utils/states";
+import { getState, withState } from "../utils/states";
 import { burn } from "./candles";
 import { showsTime } from "./clock";
 import { oxidize } from "./copper";
@@ -12,15 +12,24 @@ import { joins } from "./joins";
 // is in the block files (see docs/rules.md). This is the part that Minecraft has no setting for.
 
 /** Where a block goes. The block's placement filter decides that too, except for "standing", which is checked here. */
-interface Params { goes: "standing" | "wall" | "wall_or_floor" | "ceiling" | "planted" }
+interface Params {
+    goes: "standing" | "wall" | "wall_or_floor" | "ceiling" | "planted";
+    /** It can lie on a bed, which is lower than a whole block. It's 7 pixels lower itself while there's one under it. */
+    on_beds?: boolean;
+}
+
+const ON_BED = "decocraft:on_bed";
+const isBed = (block?: Block) => block?.typeId === "minecraft:bed";
 
 const ours = (typeId: string) => typeId.startsWith("decocraft:");
 
 /** Something has to be under a standing block when it's placed. It stays if that's taken away later. */
 function beforeOnPlayerPlace(event: BlockComponentPlayerPlaceBeforeEvent, { params }: { params: unknown }) {
-    if ((params as Params).goes !== "standing") return;
+    const { goes, on_beds } = params as Params;
+    if (goes !== "standing") return;
     const below = event.block.below();
     if (below && (below.isAir || below.isLiquid || ours(below.typeId))) event.cancel = true;
+    else if (on_beds) event.permutationToPlace = withState(event.permutationToPlace, ON_BED, isBed(below));
 }
 
 /** The block it hangs on or from. It's named after the side of that block it was placed on, so a "north" one has it to the south. */
@@ -37,10 +46,17 @@ function heldUpBy(block: Block, goes: Params["goes"]) {
 
 /**
  * Pops a block off when what it hangs on is gone. The placement filter only does that if it lists blocks to look for, which
- * is why plants don't need this.
+ * is why plants don't need this. Things that lie on beds don't pop off, but move down or back up.
  */
 function onNeighborChanged({ block, dimension }: BlockComponentNeighborChangedAfterEvent, { params }: { params: unknown }) {
-    const support = heldUpBy(block, (params as Params).goes);
+    const { goes, on_beds } = params as Params;
+    if (on_beds) {
+        // It stays when the bed is gone, and moves back up
+        const below = block.below(), onBed = isBed(below);
+        if (below && getState<boolean>(block.permutation, ON_BED) !== onBed) block.setPermutation(withState(block.permutation, ON_BED, onBed));
+        return;
+    }
+    const support = heldUpBy(block, goes);
     if (!support || !(support.isAir || support.isLiquid)) return;
     const { x, y, z, isWaterlogged } = block;
     // Like breaking it by hand: it drops, and so does what was in or on it

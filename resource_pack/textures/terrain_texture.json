@@ -145,9 +145,6 @@
 		"decocraft:pink_candle_lit": {
 			"textures": "textures/blocks/candles/pink_candle_lit"
 		},
-		"decocraft:quilt": {
-			"textures": "textures/blocks/cottage_bedroom/quilt"
-		},
 		"decocraft:pillow": {
 			"textures": "textures/blocks/cottage_bedroom/pillow"
 		},
@@ -189,6 +186,18 @@
 		},
 		"decocraft:bedside_clock": {
 			"textures": "textures/blocks/cottage_bedroom/bedside_clock"
+		},
+		"decocraft:quilt_patchwork": {
+			"textures": "textures/blocks/cottage_bedroom/quilt_patchwork"
+		},
+		"decocraft:quilt_stripes": {
+			"textures": "textures/blocks/cottage_bedroom/quilt_stripes"
+		},
+		"decocraft:quilt_stars": {
+			"textures": "textures/blocks/cottage_bedroom/quilt_stars"
+		},
+		"decocraft:quilt_flowers": {
+			"textures": "textures/blocks/cottage_bedroom/quilt_flowers"
 		}
 	}
 }

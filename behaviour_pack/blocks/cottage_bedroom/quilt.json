@@ -43,82 +43,29 @@
 		},
 		"components": {
 			"minecraft:geometry": {
-				"identifier": "geometry.decocraft.quilt",
+				"identifier": "geometry.decocraft.quilt_patchwork",
 				"bone_visibility": {
-					"rod": "q.block_state('decocraft:joined') == 0 || q.block_state('decocraft:joined') == 1 || q.block_state('decocraft:joined') == 2 || q.block_state('decocraft:joined') == 3 || q.block_state('decocraft:joined') == 8 || q.block_state('decocraft:joined') == 9 || q.block_state('decocraft:joined') == 10 || q.block_state('decocraft:joined') == 11",
-					"patchwork_loops": "q.block_state('decocraft:pattern') == 'patchwork' && (q.block_state('decocraft:joined') == 0 || q.block_state('decocraft:joined') == 1 || q.block_state('decocraft:joined') == 2 || q.block_state('decocraft:joined') == 3 || q.block_state('decocraft:joined') == 8 || q.block_state('decocraft:joined') == 9 || q.block_state('decocraft:joined') == 10 || q.block_state('decocraft:joined') == 11)",
-					"stripes_loops": "q.block_state('decocraft:pattern') == 'stripes' && (q.block_state('decocraft:joined') == 0 || q.block_state('decocraft:joined') == 1 || q.block_state('decocraft:joined') == 2 || q.block_state('decocraft:joined') == 3 || q.block_state('decocraft:joined') == 8 || q.block_state('decocraft:joined') == 9 || q.block_state('decocraft:joined') == 10 || q.block_state('decocraft:joined') == 11)",
-					"stars_loops": "q.block_state('decocraft:pattern') == 'stars' && (q.block_state('decocraft:joined') == 0 || q.block_state('decocraft:joined') == 1 || q.block_state('decocraft:joined') == 2 || q.block_state('decocraft:joined') == 3 || q.block_state('decocraft:joined') == 8 || q.block_state('decocraft:joined') == 9 || q.block_state('decocraft:joined') == 10 || q.block_state('decocraft:joined') == 11)",
-					"flowers_loops": "q.block_state('decocraft:pattern') == 'flowers' && (q.block_state('decocraft:joined') == 0 || q.block_state('decocraft:joined') == 1 || q.block_state('decocraft:joined') == 2 || q.block_state('decocraft:joined') == 3 || q.block_state('decocraft:joined') == 8 || q.block_state('decocraft:joined') == 9 || q.block_state('decocraft:joined') == 10 || q.block_state('decocraft:joined') == 11)",
-					"patchwork_0": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 0",
-					"patchwork_1": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 1",
-					"patchwork_2": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 2",
-					"patchwork_3": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 3",
-					"patchwork_4": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 4",
-					"patchwork_5": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 5",
-					"patchwork_6": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 6",
-					"patchwork_7": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 7",
-					"patchwork_8": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 8",
-					"patchwork_9": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 9",
-					"patchwork_10": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 10",
-					"patchwork_11": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 11",
-					"patchwork_12": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 12",
-					"patchwork_13": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 13",
-					"patchwork_14": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 14",
-					"patchwork_15": "q.block_state('decocraft:pattern') == 'patchwork' && q.block_state('decocraft:joined') == 15",
-					"stripes_0": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 0",
-					"stripes_1": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 1",
-					"stripes_2": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 2",
-					"stripes_3": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 3",
-					"stripes_4": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 4",
-					"stripes_5": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 5",
-					"stripes_6": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 6",
-					"stripes_7": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 7",
-					"stripes_8": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 8",
-					"stripes_9": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 9",
-					"stripes_10": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 10",
-					"stripes_11": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 11",
-					"stripes_12": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 12",
-					"stripes_13": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 13",
-					"stripes_14": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 14",
-					"stripes_15": "q.block_state('decocraft:pattern') == 'stripes' && q.block_state('decocraft:joined') == 15",
-					"stars_0": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 0",
-					"stars_1": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 1",
-					"stars_2": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 2",
-					"stars_3": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 3",
-					"stars_4": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 4",
-					"stars_5": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 5",
-					"stars_6": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 6",
-					"stars_7": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 7",
-					"stars_8": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 8",
-					"stars_9": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 9",
-					"stars_10": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 10",
-					"stars_11": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 11",
-					"stars_12": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 12",
-					"stars_13": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 13",
-					"stars_14": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 14",
-					"stars_15": "q.block_state('decocraft:pattern') == 'stars' && q.block_state('decocraft:joined') == 15",
-					"flowers_0": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 0",
-					"flowers_1": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 1",
-					"flowers_2": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 2",
-					"flowers_3": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 3",
-					"flowers_4": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 4",
-					"flowers_5": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 5",
-					"flowers_6": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 6",
-					"flowers_7": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 7",
-					"flowers_8": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 8",
-					"flowers_9": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 9",
-					"flowers_10": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 10",
-					"flowers_11": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 11",
-					"flowers_12": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 12",
-					"flowers_13": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 13",
-					"flowers_14": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 14",
-					"flowers_15": "q.block_state('decocraft:pattern') == 'flowers' && q.block_state('decocraft:joined') == 15"
+					"joined_0": "q.block_state('decocraft:joined') == 0",
+					"joined_1": "q.block_state('decocraft:joined') == 1",
+					"joined_2": "q.block_state('decocraft:joined') == 2",
+					"joined_3": "q.block_state('decocraft:joined') == 3",
+					"joined_4": "q.block_state('decocraft:joined') == 4",
+					"joined_5": "q.block_state('decocraft:joined') == 5",
+					"joined_6": "q.block_state('decocraft:joined') == 6",
+					"joined_7": "q.block_state('decocraft:joined') == 7",
+					"joined_8": "q.block_state('decocraft:joined') == 8",
+					"joined_9": "q.block_state('decocraft:joined') == 9",
+					"joined_10": "q.block_state('decocraft:joined') == 10",
+					"joined_11": "q.block_state('decocraft:joined') == 11",
+					"joined_12": "q.block_state('decocraft:joined') == 12",
+					"joined_13": "q.block_state('decocraft:joined') == 13",
+					"joined_14": "q.block_state('decocraft:joined') == 14",
+					"joined_15": "q.block_state('decocraft:joined') == 15"
 				}
 			},
 			"minecraft:material_instances": {
 				"*": {
-					"texture": "decocraft:quilt",
+					"texture": "decocraft:quilt_patchwork",
 					"render_method": "alpha_test"
 				},
 				"oak_planks": {
@@ -249,6 +196,126 @@
 							-90,
 							0
 						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:pattern') == 'stripes'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.quilt_stripes",
+						"bone_visibility": {
+							"joined_0": "q.block_state('decocraft:joined') == 0",
+							"joined_1": "q.block_state('decocraft:joined') == 1",
+							"joined_2": "q.block_state('decocraft:joined') == 2",
+							"joined_3": "q.block_state('decocraft:joined') == 3",
+							"joined_4": "q.block_state('decocraft:joined') == 4",
+							"joined_5": "q.block_state('decocraft:joined') == 5",
+							"joined_6": "q.block_state('decocraft:joined') == 6",
+							"joined_7": "q.block_state('decocraft:joined') == 7",
+							"joined_8": "q.block_state('decocraft:joined') == 8",
+							"joined_9": "q.block_state('decocraft:joined') == 9",
+							"joined_10": "q.block_state('decocraft:joined') == 10",
+							"joined_11": "q.block_state('decocraft:joined') == 11",
+							"joined_12": "q.block_state('decocraft:joined') == 12",
+							"joined_13": "q.block_state('decocraft:joined') == 13",
+							"joined_14": "q.block_state('decocraft:joined') == 14",
+							"joined_15": "q.block_state('decocraft:joined') == 15"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "decocraft:quilt_stripes",
+							"render_method": "alpha_test"
+						},
+						"oak_planks": {
+							"texture": "oak_planks",
+							"render_method": "alpha_test"
+						},
+						"wool_colored_white": {
+							"texture": "wool_colored_white",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:pattern') == 'stars'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.quilt_stars",
+						"bone_visibility": {
+							"joined_0": "q.block_state('decocraft:joined') == 0",
+							"joined_1": "q.block_state('decocraft:joined') == 1",
+							"joined_2": "q.block_state('decocraft:joined') == 2",
+							"joined_3": "q.block_state('decocraft:joined') == 3",
+							"joined_4": "q.block_state('decocraft:joined') == 4",
+							"joined_5": "q.block_state('decocraft:joined') == 5",
+							"joined_6": "q.block_state('decocraft:joined') == 6",
+							"joined_7": "q.block_state('decocraft:joined') == 7",
+							"joined_8": "q.block_state('decocraft:joined') == 8",
+							"joined_9": "q.block_state('decocraft:joined') == 9",
+							"joined_10": "q.block_state('decocraft:joined') == 10",
+							"joined_11": "q.block_state('decocraft:joined') == 11",
+							"joined_12": "q.block_state('decocraft:joined') == 12",
+							"joined_13": "q.block_state('decocraft:joined') == 13",
+							"joined_14": "q.block_state('decocraft:joined') == 14",
+							"joined_15": "q.block_state('decocraft:joined') == 15"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "decocraft:quilt_stars",
+							"render_method": "alpha_test"
+						},
+						"oak_planks": {
+							"texture": "oak_planks",
+							"render_method": "alpha_test"
+						},
+						"wool_colored_white": {
+							"texture": "wool_colored_white",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:pattern') == 'flowers'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.quilt_flowers",
+						"bone_visibility": {
+							"joined_0": "q.block_state('decocraft:joined') == 0",
+							"joined_1": "q.block_state('decocraft:joined') == 1",
+							"joined_2": "q.block_state('decocraft:joined') == 2",
+							"joined_3": "q.block_state('decocraft:joined') == 3",
+							"joined_4": "q.block_state('decocraft:joined') == 4",
+							"joined_5": "q.block_state('decocraft:joined') == 5",
+							"joined_6": "q.block_state('decocraft:joined') == 6",
+							"joined_7": "q.block_state('decocraft:joined') == 7",
+							"joined_8": "q.block_state('decocraft:joined') == 8",
+							"joined_9": "q.block_state('decocraft:joined') == 9",
+							"joined_10": "q.block_state('decocraft:joined') == 10",
+							"joined_11": "q.block_state('decocraft:joined') == 11",
+							"joined_12": "q.block_state('decocraft:joined') == 12",
+							"joined_13": "q.block_state('decocraft:joined') == 13",
+							"joined_14": "q.block_state('decocraft:joined') == 14",
+							"joined_15": "q.block_state('decocraft:joined') == 15"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "decocraft:quilt_flowers",
+							"render_method": "alpha_test"
+						},
+						"oak_planks": {
+							"texture": "oak_planks",
+							"render_method": "alpha_test"
+						},
+						"wool_colored_white": {
+							"texture": "wool_colored_white",
+							"render_method": "alpha_test"
+						}
 					}
 				}
 			}

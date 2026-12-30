@@ -107,6 +107,13 @@
 				"movement_type": "popped"
 			},
 			"decocraft:prop": {},
+			"minecraft:tick": {
+				"interval_range": [
+					10,
+					10
+				],
+				"looping": true
+			},
 			"decocraft:candle_flame": {
 				"height": 11
 			},
@@ -1009,14 +1016,7 @@
 			{
 				"condition": "q.block_state('decocraft:lit')",
 				"components": {
-					"minecraft:light_emission": 3,
-					"minecraft:tick": {
-						"interval_range": [
-							10,
-							10
-						],
-						"looping": true
-					}
+					"minecraft:light_emission": 3
 				}
 			}
 		]

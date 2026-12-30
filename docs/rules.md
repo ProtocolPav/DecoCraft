@@ -53,11 +53,15 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
 
 - Except for `standing`, the `placement_filter` decides where it can be placed, and has to match. Name each face: `side` and
   `all` don't work.
+- **Beds are lower than a block.** A standing block that belongs on one has `"on_beds": true` next to `goes`, and an `on_bed` state. It's
+  7 pixels lower while there's a bed under it, and `neighbor_change` watches `down` for that. When the bed goes, it stays like any other
+  standing block, and moves back up.
 - Popping off needs `neighbor_change` as well, watching the sides that can hold it up. Without a list of blocks to look for,
   the filter doesn't notice that a wall is gone. `scripts-dev/ornaments/index.ts` does the rest.
 - Blocks that join into one big one, like quilts, have `decocraft:joins`, and their `neighbor_change` watches above and below too.
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
-- It faces the player who places it, or away from its wall.
+- It faces the player who places it, or away from its wall. The trait only remembers the direction, so the block also needs a
+  `minecraft:transformation` for each of the four.
 
 ## Copper oxidizes
 An ornament with a copper texture as its main metal works like Minecraft's own copper. Small details, like the crank of the Allay Music
@@ -71,6 +75,13 @@ Box, don't count.
 - **Only for blocks with few states.** There are eight of each, so one with hundreds of block permutations needs another material.
 - **To make one,** give the normal block `decocraft:oxidizes`, add it to `COPPER` in `scripts-dev/ornaments/stages.ts` and run
   `bun run copper`, which writes the other seven.
+
+## So that the game loads it
+- **A model has at most 34 parts in `bone_visibility`.** With too many, the game throws out the whole block, like it did with the first
+  Quilt and its 69. Give some of its states a model of their own instead, like the Quilt has one for each pattern.
+- **At least one pixel of the model stays in its block,** also when it's lowered onto a bed. One that's less than 8 pixels tall needs a
+  see-through pixel higher up for that, called `anchor` like in the Picture Book, which only shows while it's on a bed.
+- **A block that ticks** has `minecraft:tick` for the whole block, not only for some of its states.
 
 ## The rest
 - Breaking it gives back everything that was put in or on it.

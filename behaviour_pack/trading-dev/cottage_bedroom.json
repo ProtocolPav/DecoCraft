@@ -1,0 +1,53 @@
+{
+	"slots": [
+		{
+			"name": "Small thing",
+			"stock": 4,
+			"price": "3-5 emerald",
+			"trades": [
+				{ "sells": "2 pillow", "for": "3 white_wool", "odds": 2 },
+				{ "sells": "2 counting_sheep", "for": "3 white_wool", "odds": 2 },
+				{ "sells": "1 slippers", "for": "2 leather", "odds": 2 },
+				{ "sells": "1 chamberstick", "for": "2 gold_ingot", "odds": 2 },
+				{ "sells": "1 midnight_snack", "for": "1 milk_bucket", "odds": 2 },
+				{ "sells": "1 picture_book", "for": "1 book", "odds": 2 },
+				{ "sells": "1 cuddly_panda", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_fox", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_axolotl", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_creeper", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_bee", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_warden", "for": "3 white_wool" },
+				{ "sells": "1 cuddly_cheeky_bugger", "for": "3 white_wool" }
+			]
+		},
+		{
+			"name": "Decoration",
+			"pick": 2,
+			"stock": 3,
+			"price": "5-10 emerald",
+			"trades": [
+				{ "sells": "1 quilt", "for": "4 white_wool" },
+				{ "sells": "1 dream_charm", "for": "4 string" },
+				{ "sells": "1 bedside_clock", "for": "4 gold_ingot" }
+			]
+		},
+		{
+			"name": "Showpiece",
+			"stock": 2,
+			"price": "3-5 diamond",
+			"trades": [
+				{ "sells": "1 allay_music_box", "for": "6 amethyst_shard" },
+				{ "sells": "1 glow_squid_night_light", "for": "6 glow_ink_sac" }
+			]
+		},
+		{
+			"name": "Bargain",
+			"stock": 1,
+			"trades": [
+				{ "sells": "8 pillow", "for": ["32 feather", "4 phantom_membrane", "1 cake"] },
+				{ "sells": "8 counting_sheep", "for": ["32 white_wool", "16 mutton", "2 golden_apple"] },
+				{ "sells": "4 quilt", "for": ["32 white_wool", "4 phantom_membrane", "8 honey_bottle"] }
+			]
+		}
+	]
+}

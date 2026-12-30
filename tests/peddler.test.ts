@@ -74,11 +74,16 @@ test("the snow globe is rare: one showpiece in five, and only one of it", () => 
 
 describe("seasons", () => {
     const at = (date: string) => Date.parse(date);
-    test("it's always the winter one up to the end of February, and nothing afterwards", () => {
-        random.mockReturnValue(0.99);
+    test("it's the winter one on two visits out of three up to the end of February, and always Cottage Bedroom afterwards", () => {
+        random.mockReturnValue(0.6);
         expect(pickSet(at("2027-02-28T23:59:59Z"))).toBe("winter_2026");
         expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("winter_2026");
-        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBeUndefined();
+        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("cottage_bedroom");
+        random.mockReturnValue(0.7);
+        expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("cottage_bedroom");
+        // With no permanent sets, seasons are all there is
+        expect(pickSet(at("2026-12-30T12:00:00Z"), [])).toBe("winter_2026");
+        expect(pickSet(at("2027-03-01T00:00:00Z"), [])).toBeUndefined();
     });
     test("every set has an event, prices and an outfit", () => {
         const { component_groups, events } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
@@ -94,7 +99,7 @@ describe("seasons", () => {
     });
 });
 
-test.each([["winter_2026", [1, 2, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
+test.each([["winter_2026", [1, 2, 1, 1], 7], ["cottage_bedroom", [1, 2, 1, 1], 18]] as const)("the %s prices make sense", (set, picks, size) => {
     const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
     expect(groups.map((g: any) => g.num_to_select)).toEqual([...picks]);
     expect(picks.reduce((a, b) => a + b, 0)).toBe(5);

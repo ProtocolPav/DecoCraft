@@ -57,8 +57,11 @@ describe("bedside clock", () => {
     };
     test("shows the time in the world", () => {
         // Sunrise, noon, sunset, midnight
-        expect([0, 6000, 12000, 18000].map(dial)).toEqual([12, 0, 4, 8]);
-        expect([5249, 5250, 6749, 6750, 23999].map(dial)).toEqual([15, 0, 0, 1, 12]);
+        expect([0, 6000, 12000, 18000].map(dial)).toEqual([13, 0, 3, 8]);
+        // Like Minecraft's own clock, the day takes longer than the night: the sun is up for more than half of the dial's steps
+        expect([5000, 7000, 9000, 13000, 15000, 21000, 23999].map(dial)).toEqual([0, 0, 2, 4, 6, 10, 13]);
+        const all = Array.from({ length: 24000 }, (_, i) => dial((i + 6000) % 24000) as number);
+        expect(all.every((n, i) => i === 0 || n === all[i - 1] || n === (all[i - 1] + 1) % 16)).toBe(true);
     });
     test("is right as soon as it's placed, and nothing happens when it's clicked", () => {
         clock.time = 18000;
@@ -67,6 +70,46 @@ describe("bedside clock", () => {
         expect(event.permutationToPlace.getState("decocraft:time")).toBe(8);
         const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/bedside_clock.json", "utf8"))["minecraft:block"];
         expect([c["decocraft:prop"], c["decocraft:shows_time"]]).toEqual([undefined, params.params]);
+    });
+});
+
+describe("things on a bed", () => {
+    const ornament = components["decocraft:ornament"], params = { params: { goes: "standing", on_beds: true } };
+    const ON_BEDS = ["pillow", "counting_sheep", "picture_book", ...["panda", "fox", "axolotl", "creeper", "bee", "warden", "cheeky_bugger"].map((n) => `cuddly_${n}`)];
+    const over = (typeId: string, id = "decocraft:pillow", states = {}) => {
+        const s = setup(id, states);
+        const put = (below?: string) => below ? s.dimension.blocks.set("0 -1 0", { typeId: below }) : s.dimension.blocks.delete("0 -1 0");
+        put(typeId);
+        return { ...s, put };
+    };
+    test("are lower as soon as they're placed, and only there", () => {
+        for (const [below, lower] of [["minecraft:bed", true], ["minecraft:oak_planks", false]] as const) {
+            const { block } = over(below), event = { block, permutationToPlace: block.permutation, cancel: false };
+            ornament.beforeOnPlayerPlace(event, params);
+            expect([below, event.cancel, event.permutationToPlace.getState("decocraft:on_bed")]).toEqual([below, false, lower]);
+        }
+    });
+    test("stay when the bed is gone, but move back up, with everything else about them the same", () => {
+        const s = over("minecraft:bed", "decocraft:pillow", { "decocraft:count": 3, "decocraft:on_bed": true });
+        s.put("minecraft:air");
+        ornament.onNeighborChanged({ block: s.block, dimension: s.dimension }, params);
+        expect([s.block.typeId, s.state("on_bed"), s.state("count")]).toEqual(["decocraft:pillow", false, 3]);
+        s.put("minecraft:bed");
+        ornament.onNeighborChanged({ block: s.block, dimension: s.dimension }, params);
+        expect(s.state("on_bed")).toBe(true);
+        // A chunk that isn't loaded says nothing
+        s.put();
+        ornament.onNeighborChanged({ block: s.block, dimension: s.dimension }, params);
+        expect(s.state("on_bed")).toBe(true);
+    });
+    test("are the ones that belong there, 7 pixels lower whichever way they face", () => {
+        for (const id of ON_BEDS) {
+            const { components: c, permutations } = JSON.parse(readFileSync(`behaviour_pack/blocks/cottage_bedroom/${id}.json`, "utf8"))["minecraft:block"];
+            expect([id, c["decocraft:ornament"]]).toEqual([id, params.params]);
+            const turned = (on: boolean) => permutations.filter((p: any) => p.components["minecraft:transformation"] && p.condition.includes("on_bed") === on).map((p: any) => p.components["minecraft:transformation"]);
+            expect(turned(true)).toEqual(turned(false).map((t: any) => ({ ...t, translation: [0, -7 / 16, 0] })));
+            expect(turned(true)).toHaveLength(4);
+        }
     });
 });
 

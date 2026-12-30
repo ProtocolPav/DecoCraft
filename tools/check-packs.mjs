@@ -46,7 +46,7 @@ const WALLS = ["east", "north", "south", "west"];
 const GOES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "up"].sort(), ceiling: ["down"], planted: ["up"] };
 
 /** Where the block that holds it up can be, for the ones that pop off through the script. */
-const WATCHES = { wall: WALLS, wall_or_floor: [...WALLS, "down"].sort(), ceiling: ["up"] };
+const WATCHES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "down"].sort(), ceiling: ["up"] };
 
 let permutations = 0;
 const ids = new Set();
@@ -79,25 +79,47 @@ for (const file of files(`${BP}/blocks`)) {
     need((filter?.length ?? 0) <= 1 && isDeepStrictEqual(filter?.[0].allowed_faces?.toSorted(), GOES[goes]), `${id}: its placement filter doesn't match "${goes}"`);
     // The filter alone doesn't notice when a wall or ceiling is gone
     // The ones that join with those next to them watch above and below as well
-    const watches = components["decocraft:joins"] ? [...WATCHES[goes], "down", "up"].sort() : WATCHES[goes];
+    // And the ones that can lie on a bed watch whether it's still there
+    const bed = components["decocraft:ornament"]?.on_beds;
+    const watches = components["decocraft:joins"] ? [...WATCHES[goes], "down", "up"].sort() : bed ? ["down"] : WATCHES[goes];
+    need(!bed || (goes === "standing" && states["decocraft:on_bed"]), `${id}: only a standing block with an on_bed state can lie on a bed`);
     need(isDeepStrictEqual(components["minecraft:neighbor_change"]?.neighbor_directions?.toSorted(), watches), `${id}: neighbor_change has to watch ${watches ?? "nothing"}`);
     need(!!filter?.[0].block_filter === (goes === "planted"), `${id}: only planted blocks are picky about the block they're on`);
     need(!goes?.startsWith("wall") || description.traits?.["minecraft:placement_position"], `${id}: needs the placement_position trait to face away from its wall`);
 
-    const geo = components["minecraft:geometry"];
-    const model = geometry.get(geo.identifier);
-    need(model, `${id}: no geometry called ${geo.identifier}`);
-    for (const face of model?.bones.flatMap((b) => b.cubes).flatMap((c) => Object.values(c.uv)) ?? [])
-        if (face.material_instance) need(components["minecraft:material_instances"][face.material_instance], `${id}: no material called ${face.material_instance}`);
-    const bones = new Set(model?.bones.map((b) => b.name));
+    // A block that remembers which way it was placed also has to turn that way
+    need(goes !== "standing" || states["minecraft:cardinal_direction"], `${id}: a standing block faces the player, so it needs the placement_direction trait`);
+    const facing = ["minecraft:block_face", "minecraft:cardinal_direction"].find((s) => states[s]);
+    if (facing) {
+        const turned = WALLS.map((way) => variants.find((v) => v.condition.includes(`q.block_state('${facing}') == '${way}'`) && v.components["minecraft:transformation"])?.components["minecraft:transformation"].rotation?.[1]);
+        need(!turned.includes(undefined) && new Set(turned).size === 4, `${id}: doesn't turn to face all four ways, it needs a transformation for each ${facing}`);
+    }
+
+    // It can have another model for some of its states, like the quilt has one for each pattern
+    const looks = [components, ...variants.map((v) => v.components)].filter((c) => c["minecraft:geometry"]);
+    const models = new Set();
     const conditions = variants.map((v) => v.condition);
     // The game doesn't load a block that has just one of the two, and that goes for each of its permutations as well
     for (const { condition, components: c } of variants)
         need(!c["minecraft:geometry"] === !c["minecraft:material_instances"], `${id}: "${condition}" needs both a geometry and material instances, or neither`);
-    for (const [bone, shown] of Object.entries(geo.bone_visibility ?? {})) {
-        need(bones.has(bone), `${id}: no bone called ${bone}`);
-        if (typeof shown === "string") conditions.push(shown);
+    for (const { "minecraft:geometry": geo, "minecraft:material_instances": materials = {} } of looks) {
+        const model = geometry.get(geo.identifier), shown = Object.entries(geo.bone_visibility ?? {});
+        need(model, `${id}: no geometry called ${geo.identifier}`);
+        const its = model?.bones.flatMap((b) => b.cubes) ?? [];
+        if (model) models.add(model);
+        // These replace all of the block's materials, so each needs every one its model uses
+        for (const name of new Set(["*", ...its.flatMap((c) => Object.values(c.uv)).map((f) => f.material_instance).filter(Boolean)]))
+            need(materials[name], `${id}: no material called ${name} for ${geo.identifier}`);
+        for (const { texture } of Object.values(materials)) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
+        // "Too many input elements": the game threw out the quilt when it had 69, and 34 is the most we know it takes
+        need(shown.length <= 34, `${id}: bone_visibility of ${geo.identifier} has ${shown.length} parts, and the game doesn't load a block with too many. Give some of its states a model of their own`);
+        for (const [bone, when] of shown) {
+            need(model?.bones.some((b) => b.name === bone), `${id}: no bone called ${bone} in ${geo.identifier}`);
+            if (typeof when === "string") conditions.push(when);
+        }
     }
+    // The game wants this for the whole block, not just for some of its states
+    for (const name of ["decocraft:candle_flame", "decocraft:shows_time"]) need(!components[name] || components["minecraft:tick"], `${id}: ${name} needs minecraft:tick outside of its permutations`);
     for (const c of conditions)
         for (const [, state, , text, bare] of c.matchAll(/q\.block_state\('([^']+)'\)(?: (?:==|!=|>=) ('([^']*)'|(\d+)))?/g)) {
             need(states[state], `${id}: ${state} isn't one of its states`);
@@ -108,13 +130,6 @@ for (const file of files(`${BP}/blocks`)) {
     for (const set of [components, { "minecraft:material_instances": components["minecraft:embedded_visual"]?.material_instances }, ...variants.map((v) => v.components)])
         for (const [name, { ambient_occlusion: shade }] of Object.entries(set["minecraft:material_instances"] ?? {}))
             need(shade === undefined || (typeof shade === "number" && shade >= 0 && shade <= 10), `${id}: ambient_occlusion of "${name}" has to be a number from 0 to 10`);
-    for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
-    // The ones that change with its state replace all of the block's materials, so each needs every one its model uses
-    const used = new Set(["*", ...(model?.bones.flatMap((b) => b.cubes).flatMap((c) => Object.values(c.uv)).map((f) => f.material_instance).filter(Boolean) ?? [])]);
-    for (const { condition, components: { "minecraft:material_instances": materials } } of variants.filter((v) => v.components["minecraft:geometry"]?.identifier === geo.identifier)) {
-        for (const { texture } of Object.values(materials)) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
-        for (const name of used) need(materials[name], `${id}: "${condition}" has no material called ${name}`);
-    }
     // How it looks in a flower pot
     const potted = components["minecraft:embedded_visual"];
     if (potted) {
@@ -128,13 +143,23 @@ for (const file of files(`${BP}/blocks`)) {
     if (description.menu_category.category !== "none") need(catalog.includes(id), `${id}: missing from the item catalog`);
 
     // Past the edge of its texture, the game shows a bit of whichever one is next to it
-    for (const cube of model?.bones.flatMap((b) => b.cubes) ?? [])
-        for (const [side, { uv: [u, v], uv_size: [w, h] }] of Object.entries(cube.uv))
-            need(Math.min(u, u + w, v, v + h) >= 0 && Math.max(u, u + w) <= model.description.texture_width && Math.max(v, v + h) <= model.description.texture_height,
+    for (const { bones, description: { texture_width: width, texture_height: height } } of models)
+        for (const cube of bones.flatMap((b) => b.cubes)) for (const [side, { uv: [u, v], uv_size: [w, h] }] of Object.entries(cube.uv))
+            need(Math.min(u, u + w, v, v + h) >= 0 && Math.max(u, u + w) <= width && Math.max(v, v + h) <= height,
                 `${id}: the ${side} side of a cube at ${cube.origin} is painted from outside its texture`);
 
+    // "Schematic is not included within the unit cube": the game doesn't load a block that has a model moved right out of it. A tilted
+    // cube counts as straight here, which is close enough
+    for (const { condition, components: { "minecraft:transformation": moved } } of variants) {
+        const y = (moved?.translation?.[1] ?? 0) * 16;
+        for (const { bones, description } of y ? models : []) {
+            const all = bones.flatMap((b) => b.cubes), top = Math.max(...all.map((c) => c.origin[1] + c.size[1])) + y, bottom = Math.min(...all.map((c) => c.origin[1])) + y;
+            need(top >= 1 && bottom <= 15, `${id}: "${condition}" moves ${description.identifier} out of its block, at least one pixel has to stay in`);
+        }
+    }
+
     // The 30x30x30 pixel limit for custom models
-    for (const cube of model?.bones.flatMap((b) => b.cubes) ?? [])
+    for (const cube of [...models].flatMap((m) => m.bones).flatMap((b) => b.cubes))
         for (let i = 0; i < 3; i++) need(Math.abs(cube.origin[i]) <= 30 && cube.size[i] <= 30, `${id}: a cube is outside the size limit`);
 }
 for (const file of files(`${BP}/items`)) {
@@ -170,8 +195,7 @@ need(permutations < 65536 / 2, `${permutations} permutations, over half of what 
 
 // Every texture says what it's made of for Vibrant Visuals. These are from before that rule and still need it: take a name out
 // once it has its maps, and don't add any
-const NO_MAPS_YET = new Set(["bedside_clock", "counting_sheep", "midnight_snack", "picture_book", "pillow", "quilt", "slippers",
-    "fairy_lights", "gingerbread_castle", "little_spruce", "potted_little_spruce", "presents", "snow_globe_2026", "snow_swirl", "stocking",
+const NO_MAPS_YET = new Set(["fairy_lights", "gingerbread_castle", "little_spruce", "potted_little_spruce", "presents", "snow_globe_2026", "snow_swirl", "stocking",
     "twinkle_a", "twinkle_b", "wreath"]);
 for (const file of readdirSync(`${RP}/textures/blocks`, { recursive: true }).filter((f) => f.endsWith(".png"))) {
     const name = basename(file, ".png"), path = `${RP}/textures/blocks/${file.slice(0, -4)}`;

@@ -1,0 +1,7 @@
+{
+	"format_version": "1.21.30",
+	"minecraft:texture_set": {
+		"color": "midnight_snack",
+		"metalness_emissive_roughness_subsurface": "midnight_snack_mers"
+	}
+}
