@@ -85,6 +85,7 @@
 				"movement_type": "popped"
 			},
 			"decocraft:prop": {},
+			"decocraft:oxidizes": {},
 			"minecraft:precipitation_interactions": {
 				"precipitation_behavior": "none"
 			},

@@ -27,7 +27,21 @@
 						},
 						"items": [
 							"decocraft:chamberstick",
+							"decocraft:exposed_chamberstick",
+							"decocraft:weathered_chamberstick",
+							"decocraft:oxidized_chamberstick",
+							"decocraft:waxed_chamberstick",
+							"decocraft:waxed_exposed_chamberstick",
+							"decocraft:waxed_weathered_chamberstick",
+							"decocraft:waxed_oxidized_chamberstick",
 							"decocraft:glow_squid_night_light",
+							"decocraft:exposed_glow_squid_night_light",
+							"decocraft:weathered_glow_squid_night_light",
+							"decocraft:oxidized_glow_squid_night_light",
+							"decocraft:waxed_glow_squid_night_light",
+							"decocraft:waxed_exposed_glow_squid_night_light",
+							"decocraft:waxed_weathered_glow_squid_night_light",
+							"decocraft:waxed_oxidized_glow_squid_night_light",
 							"decocraft:allay_music_box"
 						]
 					}

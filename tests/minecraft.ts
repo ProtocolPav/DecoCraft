@@ -33,7 +33,7 @@ class ItemStack {
     constructor(readonly typeId: string, public amount = 1) {}
     get maxAmount() { return STACK[this.typeId] ?? 64; }
     wear = { damage: 0, maxDurability: 64, getDamageChance: () => 100 };
-    getComponent(name: string) { return name === "minecraft:durability" && this.typeId === "minecraft:flint_and_steel" ? this.wear : undefined; }
+    getComponent(name: string) { return name === "minecraft:durability" && /flint_and_steel|_axe$/.test(this.typeId) ? this.wear : undefined; }
 }
 export class Player {
     id = "steve"; isSneaking = false; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
@@ -63,6 +63,9 @@ export class Dimension {
     dropped: Record<string, number> = {};
     sounds: string[] = [];
     particles: { id: string; at: { x: number; y: number; z: number } }[] = [];
+    /** What's around the block that's being tested, by where it is. */
+    blocks = new Map<string, { typeId: string }>();
+    getBlock({ x, y, z }: { x: number; y: number; z: number }) { return this.blocks.get(`${x} ${y} ${z}`); }
     playSound(s: string) { this.sounds.push(s); }
     spawnParticle(id: string, at: { x: number; y: number; z: number }) { this.particles.push({ id, at }); }
     spawnItem(s: ItemStack) {
@@ -75,7 +78,12 @@ export class Block {
     constructor(readonly dimension: Dimension, public permutation: BlockPermutation) {}
     get typeId() { return this.permutation.type.id; }
     center() { return { x: 0.5, y: 0.5, z: 0.5 }; }
-    setPermutation(p: BlockPermutation) { this.permutation = p; }
+    setPermutation(p: BlockPermutation) {
+        // Another block pushes the water out
+        if (p.type.id !== this.typeId) this.isWaterlogged = false;
+        this.permutation = p;
+    }
+    setWaterlogged(wet: boolean) { this.isWaterlogged = wet; }
     setType(id: string) { this.permutation = BlockPermutation.resolve(id); }
 }
 export const handlers: Record<string, any> = {};
@@ -111,6 +119,7 @@ export const world = { gameRules: { doTileDrops: true, doMobSpawning: true },
 
 mock.module("@minecraft/server", () => ({
     BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
+    MolangVariableMap: class { setColorRGB() {} setVector3() {} },
     BlockPermutation, ItemStack, Player, system, world, GameMode: { Creative: "Creative", Survival: "Survival" },
     EntityComponentTypes: { Inventory: "minecraft:inventory" },
     ItemComponentTypes: { Durability: "minecraft:durability", Enchantable: "minecraft:enchantable" },

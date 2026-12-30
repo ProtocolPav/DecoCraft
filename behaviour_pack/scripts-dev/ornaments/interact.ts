@@ -3,6 +3,7 @@ import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune } from "./kinds";
 import { candlestick } from "./candles";
+import { waxOrScrape } from "./copper";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -29,6 +30,7 @@ function tooSoon(player: Player) {
 export function interact(prop: Prop, block: Block, player: Player, at?: Vector3) {
     if (tooSoon(player)) return;
     const held = heldItem(player)?.typeId;
+    if (held && waxOrScrape(block, player, held)) return;
     switch (prop.kind) {
         case "counter": return counter(prop, block, player, held);
         case "holder": return holder(prop, block, player, held);

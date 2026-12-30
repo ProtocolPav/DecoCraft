@@ -2,6 +2,7 @@ import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPla
 import { PROPS } from "../props";
 import { getState } from "../utils/states";
 import { burn } from "./candles";
+import { oxidize } from "./copper";
 import { dropContents } from "./drops";
 import { interact } from "./interact";
 
@@ -82,6 +83,8 @@ export default function registerOrnaments() {
         });
         // And the ones that burn have this one, which says how high up their flame is
         blockComponentRegistry.registerCustomComponent("decocraft:candle_flame", { onTick: burn });
+        // And copper has this one, until it's fully oxidized or waxed
+        blockComponentRegistry.registerCustomComponent("decocraft:oxidizes", { onRandomTick: oxidize });
     });
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

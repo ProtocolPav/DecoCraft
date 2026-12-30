@@ -75,6 +75,8 @@ its candle works like one on its own.
 - **Empty hand:** puts it out. If it isn't lit, takes the candle.
 - **Light:** 3 when it's lit, like one candle
 - **Drops** its candle
+- **Copper:** oxidizes [like Minecraft's](../rules.md#copper-oxidizes), and keeps its candle and its flame. Each stage is a block of its own:
+  `decocraft:exposed_chamberstick` · `decocraft:weathered_chamberstick` · `decocraft:oxidized_chamberstick` · `decocraft:waxed_chamberstick` · `decocraft:waxed_exposed_chamberstick` · `decocraft:waxed_weathered_chamberstick` · `decocraft:waxed_oxidized_chamberstick`
 - **States:** `holds`, which is empty, candle or dyed_candle · `colour`, the 16 dyes · `lit`, true or false. A state can't have
   more than 16 values, so the plain candle isn't one of the colours.
 
@@ -86,6 +88,8 @@ its candle works like one on its own.
 - **Not a toy:** without the stand it looked like one of the Cuddly Toys, so the lamp has to be what you see first.
 - **Empty hand:** goes through dim, bright and off.
 - **Light:** 4 when it's dim, 9 when it's bright. It's teal with Vibrant Visuals, set in `local_lighting.json`
+- **Copper:** oxidizes [like Minecraft's](../rules.md#copper-oxidizes), and the shade and the gold chain stay as they are. Each stage is a block of its own:
+  `decocraft:exposed_glow_squid_night_light` · `decocraft:weathered_glow_squid_night_light` · `decocraft:oxidized_glow_squid_night_light` · `decocraft:waxed_glow_squid_night_light` · `decocraft:waxed_exposed_glow_squid_night_light` · `decocraft:waxed_weathered_glow_squid_night_light` · `decocraft:waxed_oxidized_glow_squid_night_light`
 - **States:** `mode`, which is dim, bright or off
 
 ### Midnight Snack
@@ -163,7 +167,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 1,380 in total, or 1,440 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
+- **Block permutations:** about 4,150 in total, or 4,210 with `on_bed`. The Chamberstick has 384 of them, for its candles, and that's for each of its eight kinds of copper. So do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:

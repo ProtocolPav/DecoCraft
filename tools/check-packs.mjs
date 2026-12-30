@@ -28,8 +28,8 @@ for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_tex
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
 // The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
-const VANILLA = new Set(["copper_block", "flattened_dirt", "flower_pot", "gold_block", "jukebox_side", "jukebox_top", "oak_planks", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
-    "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
+const VANILLA = new Set(["copper_block", "exposed_copper", "flattened_dirt", "flower_pot", "gold_block", "jukebox_side", "jukebox_top", "oak_planks", "oxidized_copper", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
+    "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow", "weathered_copper"]);
 
 // The rules in docs/rules.md: everything is an ornament, which the world around it takes no notice of
 const ORNAMENT = {
@@ -120,6 +120,12 @@ for (const file of files(`${BP}/blocks`)) {
     if (components["decocraft:prop"] && description.menu_category.category !== "none")
         need(lang.has(`tile.${id}.tooltip`), `${id}: can be clicked, but has no tooltip saying so in en_US.lang`);
     if (description.menu_category.category !== "none") need(catalog.includes(id), `${id}: missing from the item catalog`);
+
+    // Past the edge of its texture, the game shows a bit of whichever one is next to it
+    for (const cube of model?.bones.flatMap((b) => b.cubes) ?? [])
+        for (const [side, { uv: [u, v], uv_size: [w, h] }] of Object.entries(cube.uv))
+            need(Math.min(u, u + w, v, v + h) >= 0 && Math.max(u, u + w) <= model.description.texture_width && Math.max(v, v + h) <= model.description.texture_height,
+                `${id}: the ${side} side of a cube at ${cube.origin} is painted from outside its texture`);
 
     // The 30x30x30 pixel limit for custom models
     for (const cube of model?.bones.flatMap((b) => b.cubes) ?? [])

@@ -107,6 +107,7 @@
 				"movement_type": "popped"
 			},
 			"decocraft:prop": {},
+			"decocraft:oxidizes": {},
 			"decocraft:candle_flame": {
 				"height": 11
 			},

@@ -58,6 +58,18 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
 - It faces the player who places it, or away from its wall.
 
+## Copper oxidizes
+An ornament with a copper texture as its main metal works like Minecraft's own copper. Small details, like the crank of the Allay Music
+Box, don't count.
+
+- **Each stage is a block of its own:** normal, exposed, weathered and oxidized, and a waxed one of each. That's how Minecraft does it.
+  They count as one block in the [block log](README.md).
+- **It oxidizes** on random ticks, with the chance Minecraft has for it, and waits for copper nearby that's behind.
+- **Honeycomb** waxes it, which stops that. **An axe** takes the wax off, and then one stage at a time.
+- **Nothing else about it changes:** it keeps what's in it, its light and the way it faces.
+- **To make one,** give the normal block `decocraft:oxidizes`, add it to `COPPER` in `scripts-dev/ornaments/stages.ts` and run
+  `bun run copper`, which writes the other seven.
+
 ## The rest
 - Breaking it gives back everything that was put in or on it.
 - What a click does follows the [rules in the block log](README.md#rules-every-block-follows).

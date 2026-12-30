@@ -3,6 +3,7 @@ import { getState } from "../utils/states";
 import { isCreative } from "../utils/inventory";
 import { PROPS } from "../props";
 import { candleIn } from "./candles";
+import { turnedInto } from "./stages";
 
 /** What a block holds on top of the block itself, which the game drops on its own. */
 export function contentsOf(permutation: BlockPermutation): string[] {
@@ -37,6 +38,8 @@ export function contentsOf(permutation: BlockPermutation): string[] {
 
 export function dropContents({ block, dimension, brokenBlockPermutation, entitySource }: BlockComponentBlockBreakEvent) {
     if (!world.gameRules.doTileDrops) return;
+    // Copper that oxidizes, or is waxed or scraped, still has everything in it
+    if (turnedInto(brokenBlockPermutation.type.id, block.typeId)) return;
     if (entitySource instanceof Player && isCreative(entitySource)) return;
 
     const amounts = new Map<string, number>();

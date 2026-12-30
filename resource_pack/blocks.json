@@ -24,7 +24,49 @@
 	"decocraft:chamberstick": {
 		"sound": "copper"
 	},
+	"decocraft:exposed_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:weathered_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:oxidized_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_exposed_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_weathered_chamberstick": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_oxidized_chamberstick": {
+		"sound": "copper"
+	},
 	"decocraft:glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:exposed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:weathered_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:oxidized_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_exposed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_weathered_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_oxidized_glow_squid_night_light": {
 		"sound": "copper"
 	},
 	"decocraft:allay_music_box": {
