@@ -95,6 +95,15 @@
 			},
 			"decocraft:ornament": {
 				"goes": "wall_or_floor"
+			},
+			"minecraft:neighbor_change": {
+				"neighbor_directions": [
+					"down",
+					"north",
+					"south",
+					"east",
+					"west"
+				]
 			}
 		},
 		"permutations": [

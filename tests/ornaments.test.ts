@@ -62,6 +62,37 @@ test("standing blocks need something under them", () => {
     expect(place("wall", on("minecraft:air", { isAir: true }))).toBe(true);
 });
 
+describe("hanging blocks pop off when what they hang on is gone", () => {
+    const OPPOSITE: Record<string, string> = { north: "south", south: "north", east: "west", west: "east", up: "below", down: "above" };
+    const change = (goes: string, face: string | undefined, gone: string, more = {}) => {
+        const commands: string[] = [];
+        const wall = { isAir: false, isLiquid: false }, air = { isAir: true, isLiquid: false };
+        const side = (name: string) => () => (name === gone ? air : wall);
+        const block = {
+            x: 1, y: 2, z: 3, isAir: false, isWaterlogged: false, permutation: { getState: () => face }, type: "",
+            ...Object.fromEntries(Object.values(OPPOSITE).map((name) => [name, side(name)])),
+            setType(id: string) { this.type = id; }, ...more,
+        };
+        const dimension = { runCommand: (c: string) => { commands.push(c); block.isAir = true; } };
+        components["decocraft:ornament"].onNeighborChanged({ block, dimension }, { params: { goes } });
+        return { commands, block };
+    };
+    const POPPED = ["setblock 1 2 3 air destroy"];
+    test("only when it's that block, whichever way they face", () => {
+        for (const face of ["north", "south", "east", "west"])
+            for (const gone of Object.values(OPPOSITE))
+                expect(change("wall", face, gone).commands).toEqual(gone === OPPOSITE[face] ? POPPED : []);
+        expect(change("wall_or_floor", "up", "below").commands).toEqual(POPPED);
+        expect(change("wall_or_floor", "up", "south").commands).toEqual([]);
+        expect(change("ceiling", undefined, "above").commands).toEqual(POPPED);
+        expect(change("ceiling", undefined, "below").commands).toEqual([]);
+    });
+    test("and leave their water behind", () => {
+        expect(change("wall", "north", "south", { isWaterlogged: true }).block.type).toBe("minecraft:water");
+        expect(change("wall", "north", "south").block.type).toBe("");
+    });
+});
+
 test("every block says where it goes", () => {
     for (const file of readdirSync("behaviour_pack/blocks", { recursive: true }) as string[]) {
         if (!file.endsWith(".json")) continue;

@@ -107,6 +107,11 @@
 			},
 			"decocraft:ornament": {
 				"goes": "ceiling"
+			},
+			"minecraft:neighbor_change": {
+				"neighbor_directions": [
+					"up"
+				]
 			}
 		},
 		"permutations": [

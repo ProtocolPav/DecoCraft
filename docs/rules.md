@@ -33,7 +33,10 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
 | `ceiling` | The underside of a block | It pops off |
 | `planted` | On top of soil, like a flower: a list of blocks | It pops off |
 
-- Except for `standing`, the `placement_filter` does the work, and has to match. Name each face: `side` and `all` don't work.
+- Except for `standing`, the `placement_filter` decides where it can be placed, and has to match. Name each face: `side` and
+  `all` don't work.
+- Popping off needs `neighbor_change` as well, watching the sides that can hold it up. Without a list of blocks to look for,
+  the filter doesn't notice that a wall is gone. `scripts-dev/ornaments.ts` does the rest.
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
 - It faces the player who places it, or away from its wall.
 

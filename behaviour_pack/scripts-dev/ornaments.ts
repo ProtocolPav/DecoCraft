@@ -1,11 +1,12 @@
-import { Block, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
+import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
 import { BUCKETS, POT, PROPS } from "./kitchen/props";
 import { interact } from "./kitchen/interact";
+import { getState } from "./utils/states";
 
 // Everything DecoCraft adds is an ornament: something to look at, that the rest of the world doesn't build on. Most of that
 // is in the block files (see docs/rules.md). This is the part that Minecraft has no setting for.
 
-/** Where a block goes. "standing" is checked here, and the rest by the block's own placement filter. */
+/** Where a block goes. The block's placement filter decides that too, except for "standing", which is checked here. */
 interface Params { goes: "standing" | "wall" | "wall_or_floor" | "ceiling" | "planted" }
 
 const ours = (typeId: string) => typeId.startsWith("decocraft:");
@@ -15,6 +16,31 @@ function beforeOnPlayerPlace(event: BlockComponentPlayerPlaceBeforeEvent, { para
     if ((params as Params).goes !== "standing") return;
     const below = event.block.below();
     if (below && (below.isAir || below.isLiquid || ours(below.typeId))) event.cancel = true;
+}
+
+/** The block it hangs on or from. It's named after the side of that block it was placed on, so a "north" one has it to the south. */
+function heldUpBy(block: Block, goes: Params["goes"]) {
+    if (goes === "ceiling") return block.above();
+    switch (getState<string>(block.permutation, "minecraft:block_face")) {
+        case "up": return block.below();
+        case "north": return block.south();
+        case "south": return block.north();
+        case "east": return block.west();
+        case "west": return block.east();
+    }
+}
+
+/**
+ * Pops a block off when what it hangs on is gone. The placement filter only does that if it lists blocks to look for, which
+ * is why plants don't need this.
+ */
+function onNeighborChanged({ block, dimension }: BlockComponentNeighborChangedAfterEvent, { params }: { params: unknown }) {
+    const support = heldUpBy(block, (params as Params).goes);
+    if (!support || !(support.isAir || support.isLiquid)) return;
+    const { x, y, z, isWaterlogged } = block;
+    // Like breaking it by hand: it drops, and so does what was in or on it
+    dimension.runCommand(`setblock ${x} ${y} ${z} air destroy`);
+    if (isWaterlogged && block.isAir) block.setType("minecraft:water");
 }
 
 /** Items that put something down in the world, but aren't called the same as what they place. */
@@ -42,7 +68,7 @@ function clickLater(block: Block, run: () => void) {
 
 export default function registerOrnaments() {
     system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) =>
-        blockComponentRegistry.registerCustomComponent("decocraft:ornament", { beforeOnPlayerPlace }));
+        blockComponentRegistry.registerCustomComponent("decocraft:ornament", { beforeOnPlayerPlace, onNeighborChanged }));
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack, faceLocation } = event;

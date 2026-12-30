@@ -41,6 +41,9 @@ const WALLS = ["east", "north", "south", "west"];
 /** The faces a block can be placed on for each value of "goes". A standing block has no filter: the script checks it. */
 const GOES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "up"].sort(), ceiling: ["down"], planted: ["up"] };
 
+/** Where the block that holds it up can be, for the ones that pop off through the script. */
+const WATCHES = { wall: WALLS, wall_or_floor: [...WALLS, "down"].sort(), ceiling: ["up"] };
+
 let permutations = 0;
 const ids = new Set();
 for (const file of files(`${BP}/blocks`)) {
@@ -66,6 +69,8 @@ for (const file of files(`${BP}/blocks`)) {
     need(goes in GOES, `${id}: decocraft:ornament has to say where it goes: ${Object.keys(GOES).join(", ")}`);
     const filter = components["minecraft:placement_filter"]?.conditions;
     need((filter?.length ?? 0) <= 1 && isDeepStrictEqual(filter?.[0].allowed_faces?.toSorted(), GOES[goes]), `${id}: its placement filter doesn't match "${goes}"`);
+    // The filter alone doesn't notice when a wall or ceiling is gone
+    need(isDeepStrictEqual(components["minecraft:neighbor_change"]?.neighbor_directions?.toSorted(), WATCHES[goes]), `${id}: neighbor_change has to watch ${WATCHES[goes] ?? "nothing"}`);
     need(!!filter?.[0].block_filter === (goes === "planted"), `${id}: only planted blocks are picky about the block they're on`);
     need(!goes?.startsWith("wall") || description.traits?.["minecraft:placement_position"], `${id}: needs the placement_position trait to face away from its wall`);
 
