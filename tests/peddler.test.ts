@@ -84,6 +84,11 @@ describe("seasons", () => {
         expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("kitchen");
         expect(pickSet(at("2027-12-24T00:00:00Z"))).toBe("kitchen");
     });
+    test("without a permanent set it's always the winter one, and nothing afterwards", () => {
+        random.mockReturnValue(0.99);
+        expect(pickSet(at("2026-12-30T12:00:00Z"), [])).toBe("winter_2026");
+        expect(pickSet(at("2027-03-01T00:00:00Z"), [])).toBeUndefined();
+    });
     test("every set has an event, prices and an outfit", () => {
         const { component_groups, events } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
         const outfits = JSON.parse(readFileSync("resource_pack/render_controllers/peddler.render_controllers.json", "utf8"))
