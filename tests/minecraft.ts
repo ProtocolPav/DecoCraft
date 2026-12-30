@@ -12,7 +12,7 @@ for (const file of readdirSync("behaviour_pack/blocks", { recursive: true }) as 
         for (const s of trait.enabled_states) states[s] = s.endsWith("block_face") ? ["up", "north", "south", "east", "west"] : ["north", "south", "east", "west"];
     blocks.set(description.identifier, states);
 }
-const VANILLA_BLOCKS = new Set(["dirt", "torch", "red_wool", "cake", "flower_pot", "white_carpet"].map((id) => `minecraft:${id}`));
+const VANILLA_BLOCKS = new Set(["dirt", "torch", "red_wool", "cake", "flower_pot", "white_carpet", "candle", "red_candle", "light_blue_candle"].map((id) => `minecraft:${id}`));
 const STACK: Record<string, number> = { "minecraft:cake": 1, "minecraft:egg": 16, "minecraft:bucket": 16, "minecraft:water_bucket": 1, "minecraft:mushroom_stew": 1, "minecraft:rabbit_stew": 1 };
 
 class BlockPermutation {
@@ -32,6 +32,8 @@ class BlockPermutation {
 class ItemStack {
     constructor(readonly typeId: string, public amount = 1) {}
     get maxAmount() { return STACK[this.typeId] ?? 64; }
+    wear = { damage: 0, maxDurability: 64, getDamageChance: () => 100 };
+    getComponent(name: string) { return name === "minecraft:durability" && this.typeId === "minecraft:flint_and_steel" ? this.wear : undefined; }
 }
 export class Player {
     id = "steve"; isSneaking = false; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
@@ -60,14 +62,16 @@ export class Player {
 export class Dimension {
     dropped: Record<string, number> = {};
     sounds: string[] = [];
+    particles: { id: string; at: { x: number; y: number; z: number } }[] = [];
     playSound(s: string) { this.sounds.push(s); }
+    spawnParticle(id: string, at: { x: number; y: number; z: number }) { this.particles.push({ id, at }); }
     spawnItem(s: ItemStack) {
         if (s.amount > s.maxAmount) throw new Error(`${s.typeId}: too many in one stack`);
         this.dropped[s.typeId] = (this.dropped[s.typeId] ?? 0) + s.amount;
     }
 }
 export class Block {
-    isValid = true; x = 0; y = 0; z = 0;
+    isValid = true; isWaterlogged = false; x = 0; y = 0; z = 0;
     constructor(readonly dimension: Dimension, public permutation: BlockPermutation) {}
     get typeId() { return this.permutation.type.id; }
     center() { return { x: 0.5, y: 0.5, z: 0.5 }; }
@@ -109,6 +113,7 @@ mock.module("@minecraft/server", () => ({
     BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
     BlockPermutation, ItemStack, Player, system, world, GameMode: { Creative: "Creative", Survival: "Survival" },
     EntityComponentTypes: { Inventory: "minecraft:inventory" },
+    ItemComponentTypes: { Durability: "minecraft:durability", Enchantable: "minecraft:enchantable" },
 }));
 await import("../behaviour_pack/scripts-dev/main");
 handlers.startup({ blockComponentRegistry: { registerCustomComponent: (name: string, c: any) => { components[name] = c; } } });

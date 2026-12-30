@@ -36,6 +36,108 @@
 		},
 		"decocraft:presents": {
 			"textures": "textures/blocks/winter_2026/presents"
+		},
+		"decocraft:candle": {
+			"textures": "textures/blocks/candles/candle"
+		},
+		"decocraft:candle_lit": {
+			"textures": "textures/blocks/candles/candle_lit"
+		},
+		"decocraft:white_candle": {
+			"textures": "textures/blocks/candles/white_candle"
+		},
+		"decocraft:white_candle_lit": {
+			"textures": "textures/blocks/candles/white_candle_lit"
+		},
+		"decocraft:light_gray_candle": {
+			"textures": "textures/blocks/candles/light_gray_candle"
+		},
+		"decocraft:light_gray_candle_lit": {
+			"textures": "textures/blocks/candles/light_gray_candle_lit"
+		},
+		"decocraft:gray_candle": {
+			"textures": "textures/blocks/candles/gray_candle"
+		},
+		"decocraft:gray_candle_lit": {
+			"textures": "textures/blocks/candles/gray_candle_lit"
+		},
+		"decocraft:black_candle": {
+			"textures": "textures/blocks/candles/black_candle"
+		},
+		"decocraft:black_candle_lit": {
+			"textures": "textures/blocks/candles/black_candle_lit"
+		},
+		"decocraft:brown_candle": {
+			"textures": "textures/blocks/candles/brown_candle"
+		},
+		"decocraft:brown_candle_lit": {
+			"textures": "textures/blocks/candles/brown_candle_lit"
+		},
+		"decocraft:red_candle": {
+			"textures": "textures/blocks/candles/red_candle"
+		},
+		"decocraft:red_candle_lit": {
+			"textures": "textures/blocks/candles/red_candle_lit"
+		},
+		"decocraft:orange_candle": {
+			"textures": "textures/blocks/candles/orange_candle"
+		},
+		"decocraft:orange_candle_lit": {
+			"textures": "textures/blocks/candles/orange_candle_lit"
+		},
+		"decocraft:yellow_candle": {
+			"textures": "textures/blocks/candles/yellow_candle"
+		},
+		"decocraft:yellow_candle_lit": {
+			"textures": "textures/blocks/candles/yellow_candle_lit"
+		},
+		"decocraft:lime_candle": {
+			"textures": "textures/blocks/candles/lime_candle"
+		},
+		"decocraft:lime_candle_lit": {
+			"textures": "textures/blocks/candles/lime_candle_lit"
+		},
+		"decocraft:green_candle": {
+			"textures": "textures/blocks/candles/green_candle"
+		},
+		"decocraft:green_candle_lit": {
+			"textures": "textures/blocks/candles/green_candle_lit"
+		},
+		"decocraft:cyan_candle": {
+			"textures": "textures/blocks/candles/cyan_candle"
+		},
+		"decocraft:cyan_candle_lit": {
+			"textures": "textures/blocks/candles/cyan_candle_lit"
+		},
+		"decocraft:light_blue_candle": {
+			"textures": "textures/blocks/candles/light_blue_candle"
+		},
+		"decocraft:light_blue_candle_lit": {
+			"textures": "textures/blocks/candles/light_blue_candle_lit"
+		},
+		"decocraft:blue_candle": {
+			"textures": "textures/blocks/candles/blue_candle"
+		},
+		"decocraft:blue_candle_lit": {
+			"textures": "textures/blocks/candles/blue_candle_lit"
+		},
+		"decocraft:purple_candle": {
+			"textures": "textures/blocks/candles/purple_candle"
+		},
+		"decocraft:purple_candle_lit": {
+			"textures": "textures/blocks/candles/purple_candle_lit"
+		},
+		"decocraft:magenta_candle": {
+			"textures": "textures/blocks/candles/magenta_candle"
+		},
+		"decocraft:magenta_candle_lit": {
+			"textures": "textures/blocks/candles/magenta_candle_lit"
+		},
+		"decocraft:pink_candle": {
+			"textures": "textures/blocks/candles/pink_candle"
+		},
+		"decocraft:pink_candle_lit": {
+			"textures": "textures/blocks/candles/pink_candle_lit"
 		}
 	}
 }

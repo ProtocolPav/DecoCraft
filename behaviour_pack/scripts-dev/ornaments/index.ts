@@ -1,6 +1,7 @@
 import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
 import { PROPS } from "../props";
 import { getState } from "../utils/states";
+import { burn } from "./candles";
 import { dropContents } from "./drops";
 import { interact } from "./interact";
 
@@ -79,6 +80,8 @@ export default function registerOrnaments() {
             },
             onBreak: dropContents,
         });
+        // And the ones that burn have this one, which says how high up their flame is
+        blockComponentRegistry.registerCustomComponent("decocraft:candle_flame", { onTick: burn });
     });
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {

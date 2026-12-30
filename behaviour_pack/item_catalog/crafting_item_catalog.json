@@ -19,6 +19,15 @@
 							"decocraft:gingerbread_castle",
 							"decocraft:fairy_lights"
 						]
+					},
+					{
+						"group_identifier": {
+							"icon": "decocraft:chamberstick",
+							"name": "decocraft:itemGroup.name.cottage_bedroom"
+						},
+						"items": [
+							"decocraft:chamberstick"
+						]
 					}
 				]
 			}

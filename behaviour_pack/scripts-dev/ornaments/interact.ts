@@ -2,6 +2,7 @@ import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune } from "./kinds";
+import { candlestick } from "./candles";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -37,6 +38,7 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "build": return build(prop, block, player, held);
         case "shake": return shake(prop, block, held);
         case "tune": return tune(prop, block, held);
+        case "candlestick": return candlestick(prop, block, player, held);
     }
 }
 

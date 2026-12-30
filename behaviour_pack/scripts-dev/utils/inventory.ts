@@ -1,4 +1,4 @@
-import { EntityComponentTypes, GameMode, ItemStack, Player } from "@minecraft/server";
+import { EntityComponentTypes, GameMode, ItemComponentTypes, ItemStack, Player } from "@minecraft/server";
 
 const hand = (player: Player) =>
     player.getComponent(EntityComponentTypes.Inventory)?.container?.getSlot(player.selectedSlotIndex);
@@ -24,6 +24,23 @@ export function useHeld(player: Player, leaves?: string) {
     } else {
         slot.setItem(leaves ? new ItemStack(leaves) : undefined);
     }
+}
+
+/** Wears the held tool down by one, like using it in the game does, and breaks it when it's worn out. Free in Creative. */
+export function damageHeld(player: Player) {
+    if (isCreative(player)) return;
+    const slot = hand(player);
+    const tool = slot?.getItem();
+    const wear = tool?.getComponent(ItemComponentTypes.Durability);
+    if (!slot || !tool || !wear) return;
+    const unbreaking = tool.getComponent(ItemComponentTypes.Enchantable)?.getEnchantment("unbreaking")?.level ?? 0;
+    if (Math.random() * 100 >= wear.getDamageChance(unbreaking)) return;
+    if (wear.damage >= wear.maxDurability) {
+        slot.setItem(undefined);
+        return player.dimension.playSound("random.break", player.location);
+    }
+    wear.damage += 1;
+    slot.setItem(tool);
 }
 
 /** Hands an item back to the player. In Creative nothing was used up, so nothing comes back. */

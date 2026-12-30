@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 16 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** None of these blocks exist yet. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far, and the Pillow and Counting Sheep have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -32,10 +32,17 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 
 ## Bedside
 ### Chamberstick
-`decocraft:chamberstick`. A candle in a little dish with a ring to carry it by, like the Peddler's.
-- **Empty hand:** lights it or snuffs it out.
-- **Light:** 7 when it's lit
-- **States:** `lit`, true or false
+`decocraft:chamberstick`. A little copper dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
+its candle works like one on its own.
+- **Click with** any of Minecraft's 17 candles: puts it in, or swaps it with the one that's there. That's a plain candle, or a white
+  candle, light gray candle, gray candle, black candle, brown candle, red candle, orange candle, yellow candle, lime candle,
+  green candle, cyan candle, light blue candle, blue candle, purple candle, magenta candle or pink candle.
+- **Click with** flint and steel or a fire charge: lights it, unless it's in water. Water puts it out as well.
+- **Empty hand:** puts it out. If it isn't lit, takes the candle.
+- **Light:** 3 when it's lit, like one candle
+- **Drops** its candle
+- **States:** `holds`, which is empty, candle or dyed_candle · `colour`, the 16 dyes · `lit`, true or false. A state can't have
+  more than 16 values, so the plain candle isn't one of the colours.
 
 ### Glow Squid Night Light
 `decocraft:glow_squid_night_light`
@@ -120,7 +127,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Quilt, Picture Book, Chamberstick, Glow Squid Night Light, Silhouette | `cycle` | |
+| Quilt, Picture Book, Glow Squid Night Light, Silhouette | `cycle` | |
+| Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
 | Wash Basin, Little Trunk, Bed Warmer | `holder` | |
 | Slippers, Dream Charm | `decorate` | |
 | Vanity Tray | `slots` | |
@@ -131,7 +139,9 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 - **The allay** has eight poses that take turns, because a block's model can't be animated.
 - **Clicks during the tune** do nothing. The script keeps track of that and not a state, so that a music box in a chunk that
   unloads halfway can be wound up again.
-- **Block permutations:** about 410 in total, or 550 with `on_bed`. The limit in `bun run check` is 32,768.
+- **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
+  own could stay for 11 seconds after the candle is put out.
+- **Block permutations:** about 790 in total, or 930 with `on_bed`. The Chamberstick has 384 of them, for its candles. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -143,7 +153,8 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
   noise, and no hard outlines.
 - **One or two colours for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are
   our own.
-- **Minecraft's own textures** for plain materials like planks, copper and wool.
+- **Minecraft's own textures** for plain materials like planks, copper and wool. For metal, put the texture's bright edge along the
+  top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
 The quilt patterns, book pages, silhouettes and the allay need textures of their own. Everything stays under one block tall.
@@ -155,7 +166,7 @@ The quilt patterns, book pages, silhouettes and the allay need textures of their
 | Pillow | Stack up to 4 |
 | Counting Sheep | Count up to 4 |
 | Picture Book | Click to turn the page |
-| Chamberstick | Click to light it |
+| Chamberstick | Add any candle & light it |
 | Glow Squid Night Light | Click to change the light |
 | Midnight Snack | Add up to 3 cookies |
 | Allay Music Box | Wind it up |
@@ -175,7 +186,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
-| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 candles · Midnight Snack for a milk bucket · Picture Book for a book |
+| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book |
 | Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Silhouette for a painting · Wash Basin for 6 clay balls · Vanity Tray for 4 glass · Bed Warmer for 4 copper ingots |
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Little Trunk for 8 spruce planks · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
+import { COLOURS } from "../behaviour_pack/scripts-dev/ornaments/kinds";
 import { PROPS } from "../behaviour_pack/scripts-dev/props";
 import { blocks, components, setup } from "./minecraft";
 
@@ -109,6 +110,11 @@ describe("every prop", () => {
             if (prop.kind === "decorate") for (const s of [...prop.parts.map((p) => p.state), ...(prop.lights ? [prop.lights.lit] : [])]) expect(states[s]).toEqual([false, true]);
             if (prop.kind === "build") expect(states[prop.state]).toEqual([...prop.steps.keys(), prop.steps.length]);
             if (prop.kind === "cycle") expect([...states[prop.state]].sort()).toEqual([...prop.values].sort());
+            if (prop.kind === "candlestick") {
+                expect(states[prop.state]).toEqual(["empty", "candle", "dyed_candle"]);
+                expect(states[prop.colour]).toEqual(COLOURS);
+                expect(states[prop.lit]).toEqual([false, true]);
+            }
             if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
         }
     });

@@ -20,5 +20,8 @@
 	},
 	"decocraft:gingerbread_castle": {
 		"sound": "packed_mud"
+	},
+	"decocraft:chamberstick": {
+		"sound": "copper"
 	}
 }

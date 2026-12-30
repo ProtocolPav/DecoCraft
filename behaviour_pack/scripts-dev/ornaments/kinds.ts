@@ -87,6 +87,22 @@ export interface Build {
     steps: string[];
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Tune | Build;
+/** Holds any of Minecraft's candles, which work like they do on their own: flint and steel lights it, an empty hand puts it out. */
+export interface Candlestick {
+    kind: "candlestick";
+    /** What's in it: "empty", "candle" for the plain one, or "dyed_candle". A state can't have a value for all 17 candles. */
+    state: string;
+    /** Which dyed candle it is. */
+    colour: string;
+    lit: string;
+}
+
+export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Tune | Build | Candlestick;
+
+export const COLOURS = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue",
+    "blue", "purple", "magenta", "pink"];
+/** Every candle there is. */
+export const CANDLES = ["minecraft:candle", ...COLOURS.map((c) => `minecraft:${c}_candle`)];
+export const LIGHTERS = ["minecraft:flint_and_steel", "minecraft:fire_charge"];
 
 export const EMPTY = "empty";

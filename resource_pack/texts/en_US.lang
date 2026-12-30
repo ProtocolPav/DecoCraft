@@ -23,3 +23,6 @@ tile.decocraft:gingerbread_castle.name=Gingerbread Castle
 tile.decocraft:gingerbread_castle.tooltip=Build it with cookies, sugar & more
 tile.decocraft:fairy_lights.name=Fairy Lights
 tile.decocraft:fairy_lights.tooltip=Click to change the lights
+decocraft:itemGroup.name.cottage_bedroom=DecoCraft: Cottage Bedroom
+tile.decocraft:chamberstick.name=Chamberstick
+tile.decocraft:chamberstick.tooltip=Add any candle & light it

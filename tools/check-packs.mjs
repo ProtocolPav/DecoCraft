@@ -17,14 +17,17 @@ const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft
     .flatMap((c) => c.groups).flatMap((g) => g.items);
 const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
 
+// Minecraft's own candles. Its names for them cover the lit and unlit ones at once, so ours point at the pictures instead
+const VANILLA_FILES = /^textures\/blocks\/candles\/((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?candle(_lit)?$/;
+
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
-    need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
+    need(existsSync(`${RP}/${textures}.png`) || VANILLA_FILES.test(textures), `${name}: no texture at ${textures}.png`);
 
 for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_textures.json`))
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
 // The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
-const VANILLA = new Set(["flattened_dirt", "flower_pot", "gold_block", "oak_planks", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
+const VANILLA = new Set(["copper_block", "flattened_dirt", "flower_pot", "gold_block", "oak_planks", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
     "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
 
 // The rules in docs/rules.md: everything is an ornament, which the world around it takes no notice of
@@ -99,6 +102,12 @@ for (const file of files(`${BP}/blocks`)) {
         for (const [name, { ambient_occlusion: shade }] of Object.entries(set["minecraft:material_instances"] ?? {}))
             need(shade === undefined || (typeof shade === "number" && shade >= 0 && shade <= 10), `${id}: ambient_occlusion of "${name}" has to be a number from 0 to 10`);
     for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
+    // The ones that change with its state replace all of the block's materials, so each needs every one its model uses
+    const used = new Set(["*", ...(model?.bones.flatMap((b) => b.cubes).flatMap((c) => Object.values(c.uv)).map((f) => f.material_instance).filter(Boolean) ?? [])]);
+    for (const { condition, components: { "minecraft:material_instances": materials } } of variants.filter((v) => v.components["minecraft:geometry"]?.identifier === geo.identifier)) {
+        for (const { texture } of Object.values(materials)) need(terrain[texture] || VANILLA.has(texture), `${id}: no texture called ${texture}`);
+        for (const name of used) need(materials[name], `${id}: "${condition}" has no material called ${name}`);
+    }
     // How it looks in a flower pot
     const potted = components["minecraft:embedded_visual"];
     if (potted) {
