@@ -1,87 +1,5 @@
-import { WINTER_2026 } from "../winter_2026/props";
+import type { Counter, Holder, Prop } from "../ornaments/kinds";
 
-/** What each prop does when it's clicked. To give a prop a new food or a bigger stack, this is the file to change. */
-
-type Sound = string;
-
-/** Add more of an item, one per click: mugs, plates, eggs, cookies. An empty hand takes one back. */
-export interface Counter {
-    kind: "counter";
-    state: string;
-    min: number;
-    max: number;
-    item: string;
-    sound?: Sound;
-}
-
-export interface Content {
-    value: string;
-    /** The item that puts it in. */
-    item: string;
-    /** What the player is left holding, for things that come in a container. */
-    leaves?: string;
-}
-
-/** Holds one thing at a time, optionally under a lid. */
-export interface Holder {
-    kind: "holder";
-    state: string;
-    contents: Content[];
-    /** Boolean state of the lid. An empty hand opens and closes it, and sneaking takes the contents out. */
-    lid?: string;
-    /** Liquids: they're lost when the block breaks, like in a cauldron. */
-    spills?: boolean;
-    sound?: Sound;
-    /** Dyes that change its colour: item to value. */
-    dyes?: { state: string; colours: Record<string, string> };
-}
-
-/** An empty hand moves on to the next value. */
-export interface Cycle {
-    kind: "cycle";
-    state: string;
-    values: (string | number | boolean)[];
-    sound?: Sound;
-}
-
-/** Separate places that are each full or empty. The one closest to where the player clicks is used. */
-export interface Slots {
-    kind: "slots";
-    /** x and z are from the middle of the block and y from its bottom, in pixels, as in Blockbench. */
-    slots: { state: string; x?: number; y?: number; z?: number }[];
-    /** The item that fills a slot. Without one, an empty hand shows and hides it. */
-    item?: string;
-}
-
-export interface Herbs {
-    kind: "herbs";
-}
-
-/** Decorations that each go on once. An empty hand takes the last one off, or switches the lights if they're on it. */
-export interface Decorate {
-    kind: "decorate";
-    /** In the order they come off, starting with the last one in the list. */
-    parts: { state: string; item: string }[];
-    lights?: { on: string; lit: string };
-}
-
-/** Shake it, and it settles again after a while. */
-export interface Shake {
-    kind: "shake";
-    state: string;
-    ticks: number;
-}
-
-/** Built up one step at a time, each with its own item. An empty hand takes the last step apart again. */
-export interface Build {
-    kind: "build";
-    state: string;
-    steps: string[];
-}
-
-export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake | Build;
-
-export const EMPTY = "empty";
 export const POT = "decocraft:cooking_pot";
 export const HERB_BLOCK = "decocraft:hanging_herbs";
 export const HERB_SPOTS = ["decocraft:spot_1", "decocraft:spot_2", "decocraft:spot_3", "decocraft:spot_4"];
@@ -95,7 +13,8 @@ const food = (...contents: [value: string, item: string][]): Holder => ({
     contents: contents.map(([value, item]) => ({ value, item })),
 });
 
-export const PROPS: Record<string, Prop> = {
+/** What each kitchen block does when it's clicked. To give one a new food or a bigger stack, this is the place to change. */
+export const KITCHEN: Record<string, Prop> = {
     // Add more as you click
     "decocraft:mugs": stack("decocraft:mugs"),
     "decocraft:plate_stack": stack("decocraft:plate_stack"),
@@ -173,6 +92,4 @@ export const PROPS: Record<string, Prop> = {
     "decocraft:place_setting": { kind: "cycle", state: "decocraft:stage", values: [1, 2, 3, 4], sound: "random.pop" },
     "decocraft:cookbook": { kind: "cycle", state: "decocraft:open", values: [false, true], sound: "item.book.page_turn" },
     "decocraft:oil_lamp": { kind: "cycle", state: "decocraft:lit", values: [false, true] },
-
-    ...WINTER_2026,
 };

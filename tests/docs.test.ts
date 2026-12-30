@@ -1,7 +1,8 @@
 // Keeps the block log in docs/ true: see docs/README.md
 import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
-import { PROPS, type Prop } from "../behaviour_pack/scripts-dev/kitchen/props";
+import type { Prop } from "../behaviour_pack/scripts-dev/ornaments/kinds";
+import { PROPS } from "../behaviour_pack/scripts-dev/props";
 
 const pages = (readdirSync("docs/sets") as string[]).map((f) => [f, readFileSync(`docs/sets/${f}`, "utf8")] as const);
 const sections = pages.flatMap(([, page]) => page.split(/^#{2,3} /m).slice(1));

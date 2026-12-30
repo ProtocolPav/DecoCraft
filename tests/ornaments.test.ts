@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
+import { PROPS } from "../behaviour_pack/scripts-dev/props";
 import { blocks, components, setup } from "./minecraft";
 
 const { places } = await import("../behaviour_pack/scripts-dev/ornaments");
@@ -99,4 +100,32 @@ test("every block says where it goes", () => {
         const { components: c } = JSON.parse(readFileSync(`behaviour_pack/blocks/${file}`, "utf8"))["minecraft:block"];
         expect(["standing", "wall", "wall_or_floor", "ceiling", "planted"]).toContain(c["decocraft:ornament"].goes);
     }
+});
+
+describe("every prop", () => {
+    test("only uses states and values its block has", () => {
+        for (const [id, prop] of Object.entries(PROPS)) {
+            const states = blocks.get(id)!;
+            expect(states).toBeDefined();
+            if (prop.kind === "counter") expect(states[prop.state]).toEqual(Array.from({ length: prop.max - prop.min + 1 }, (_, i) => i + prop.min));
+            if (prop.kind === "holder") {
+                expect([...states[prop.state]].sort()).toEqual(["empty", ...prop.contents.map((c) => c.value)].sort());
+                if (prop.lid) expect(states[prop.lid]).toEqual([false, true]);
+            }
+            if (prop.kind === "decorate") for (const s of [...prop.parts.map((p) => p.state), ...(prop.lights ? [prop.lights.lit] : [])]) expect(states[s]).toEqual([false, true]);
+            if (prop.kind === "build") expect(states[prop.state]).toEqual([...prop.steps.keys(), prop.steps.length]);
+            if (prop.kind === "cycle") expect([...states[prop.state]].sort()).toEqual([...prop.values].sort());
+            if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
+        }
+    });
+    test("ignores unrelated items", () => {
+        for (const id of Object.keys(PROPS)) {
+            const s = setup(id);
+            const before = s.block.permutation;
+            s.player.hold("minecraft:dirt", 5);
+            s.click();
+            expect(s.block.permutation).toBe(before);
+            expect(s.player.count("minecraft:dirt")).toBe(5);
+        }
+    });
 });

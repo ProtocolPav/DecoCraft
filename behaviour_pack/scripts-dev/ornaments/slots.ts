@@ -1,6 +1,6 @@
 import { Block, Vector3 } from "@minecraft/server";
 import { getState } from "../utils/states";
-import { Slots } from "./props";
+import { Slots } from "./kinds";
 
 /** Turns a point in the block (0 to 1, world directions) into the model's own directions, in pixels. */
 export function toModel(at: Vector3, facing: string | undefined) {

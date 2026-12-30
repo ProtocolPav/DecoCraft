@@ -1,7 +1,8 @@
 import { Block, BlockComponentPlayerPlaceBeforeEvent, BlockPermutation, Player } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { EMPTY, HERBS, HERB_SPOTS } from "./props";
+import { EMPTY } from "../ornaments/kinds";
+import { HERBS, HERB_SPOTS } from "./props";
 
 /** "decocraft:thyme" -> "thyme", or undefined for anything that isn't a herb. */
 const herbOf = (typeId?: string) => HERBS.find((herb) => `decocraft:${herb}` === typeId);

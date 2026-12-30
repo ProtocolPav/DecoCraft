@@ -1,36 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { BlockPermutation, blocks, component, setup, system } from "./minecraft";
-import { HERBS, PROPS } from "../behaviour_pack/scripts-dev/kitchen/props";
+import { BlockPermutation, components, setup } from "./minecraft";
+import { HERBS, KITCHEN } from "../behaviour_pack/scripts-dev/kitchen/props";
 
-describe("every prop", () => {
-    test("only uses states and values its block has", () => {
-        for (const [id, prop] of Object.entries(PROPS)) {
-            const states = blocks.get(id)!;
-            expect(states).toBeDefined();
-            if (prop.kind === "counter") expect(states[prop.state]).toEqual(Array.from({ length: prop.max - prop.min + 1 }, (_, i) => i + prop.min));
-            if (prop.kind === "holder") {
-                expect([...states[prop.state]].sort()).toEqual(["empty", ...prop.contents.map((c) => c.value)].sort());
-                if (prop.lid) expect(states[prop.lid]).toEqual([false, true]);
-            }
-            if (prop.kind === "decorate") for (const s of [...prop.parts.map((p) => p.state), ...(prop.lights ? [prop.lights.lit] : [])]) expect(states[s]).toEqual([false, true]);
-            if (prop.kind === "build") expect(states[prop.state]).toEqual([...prop.steps.keys(), prop.steps.length]);
-            if (prop.kind === "cycle") expect([...states[prop.state]].sort()).toEqual([...prop.values].sort());
-            if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
-        }
-    });
-    test("ignores unrelated items", () => {
-        for (const id of Object.keys(PROPS)) {
-            const s = setup(id);
-            const before = s.block.permutation;
-            s.player.hold("minecraft:dirt", 5);
-            s.click();
-            expect(s.block.permutation).toBe(before);
-            expect(s.player.count("minecraft:dirt")).toBe(5);
-        }
-    });
-});
-
-for (const id of ["mugs", "plate_stack", "spice_jars", "milk_bottles", "presents"].map((n) => `decocraft:${n}`))
+for (const id of ["mugs", "plate_stack", "spice_jars", "milk_bottles"].map((n) => `decocraft:${n}`))
     test(`${id} stacks to 4 and comes apart again`, () => {
         const s = setup(id);
         s.player.hold(id, 10);
@@ -57,7 +29,7 @@ test("eggs and cookies go in one by one", () => {
 
 describe("food", () => {
     test("goes on, swaps and comes off without gaining or losing any", () => {
-        for (const [id, prop] of Object.entries(PROPS)) {
+        for (const [id, prop] of Object.entries(KITCHEN)) {
             if (prop.kind !== "holder" || prop.spills) continue;
             for (const a of prop.contents) for (const b of prop.contents) {
                 const s = setup(id);
@@ -139,7 +111,7 @@ describe("hanging herbs", () => {
         for (const herb of HERBS) {
             const { player } = setup("decocraft:hanging_herbs");
             const event = { player: player.hold(`decocraft:${herb}`), permutationToPlace: BlockPermutation.resolve("decocraft:hanging_herbs") };
-            component.beforeOnPlayerPlace(event);
+            components["decocraft:herbs"].beforeOnPlayerPlace(event);
             expect(event.permutationToPlace.getState("decocraft:spot_1")).toBe(herb);
         }
     });
@@ -166,21 +138,4 @@ test("lamp, cookbook, place setting and pot rack change with an empty hand", () 
     expect([0, 0, 0, 0].map(() => (table.click(), table.state("stage")))).toEqual([1, 2, 3, 4]);
     const rack = setup("decocraft:pot_rack"); rack.click({ x: 0.25, y: 0.3, z: 0.15 });
     expect(rack.state("fry_pan")).toBe(false); expect(rack.state("ladle")).toBe(true);
-});
-
-test("holding the button down only clicks once", () => {
-    const s = setup("decocraft:cookbook");
-    system.currentTick += 10;
-    for (let i = 0; i < 3; i++) component.onPlayerInteract({ block: s.block, player: s.player });
-    expect(s.state("open")).toBe(true);
-});
-
-test("Creative uses nothing up and gives nothing back", () => {
-    const s = setup("decocraft:mugs", {}, "Creative");
-    s.player.hold("decocraft:mugs"); s.click(); s.click();
-    expect(s.state("count")).toBe(3);
-    expect(s.player.count("decocraft:mugs")).toBe(1);
-    s.player.hold(); s.click();
-    expect(s.player.count("decocraft:mugs")).toBe(0);
-    expect(s.smash()).toEqual({});
 });

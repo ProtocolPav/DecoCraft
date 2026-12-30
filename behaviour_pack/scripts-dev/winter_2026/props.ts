@@ -1,4 +1,4 @@
-import type { Prop } from "../kitchen/props";
+import type { Prop } from "../ornaments/kinds";
 
 /** Winter 2026: cosy at home. */
 export const WINTER_2026: Record<string, Prop> = {

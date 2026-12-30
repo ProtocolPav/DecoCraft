@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { setup, timers } from "./minecraft";
+import { component, setup, system, timers } from "./minecraft";
 
 const PARTS = [["red_baubles", "sweet_berries"], ["gold_baubles", "gold_nugget"], ["lights", "glow_berries"], ["star", "gold_ingot"]];
 
@@ -74,4 +74,32 @@ test("the wreath takes berries and a bow", () => {
         expect(s.state(state)).toBe(true);
     }
     expect(s.smash()).toEqual({ "minecraft:sweet_berries": 1, "minecraft:red_wool": 1 });
+});
+
+test("presents stack to 4 and come apart again", () => {
+    const id = "decocraft:presents";
+    const s = setup(id);
+    s.player.hold(id, 10);
+    for (let i = 0; i < 6; i++) s.click();
+    expect([s.state("count"), s.player.count(id)]).toEqual([4, 7]);
+    s.player.hold();
+    for (let i = 0; i < 6; i++) s.click();
+    expect([s.state("count"), s.player.count(id)]).toEqual([1, 3]);
+});
+
+test("holding the button down only clicks once", () => {
+    const s = setup("decocraft:fairy_lights");
+    system.currentTick += 10;
+    for (let i = 0; i < 3; i++) component.onPlayerInteract({ block: s.block, player: s.player });
+    expect(s.state("mode")).toBe("coloured");
+});
+
+test("Creative uses nothing up and gives nothing back", () => {
+    const s = setup("decocraft:presents", {}, "Creative");
+    s.player.hold("decocraft:presents"); s.click(); s.click();
+    expect(s.state("count")).toBe(3);
+    expect(s.player.count("decocraft:presents")).toBe(1);
+    s.player.hold(); s.click();
+    expect(s.player.count("decocraft:presents")).toBe(0);
+    expect(s.smash()).toEqual({});
 });

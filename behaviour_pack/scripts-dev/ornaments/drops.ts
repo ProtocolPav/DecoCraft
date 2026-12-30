@@ -1,8 +1,8 @@
 import { BlockComponentBlockBreakEvent, BlockPermutation, ItemStack, Player, world } from "@minecraft/server";
 import { getState } from "../utils/states";
 import { isCreative } from "../utils/inventory";
-import { PROPS } from "./props";
-import { hangingHerbs } from "./herbs";
+import { PROPS } from "../props";
+import { hangingHerbs } from "../kitchen/herbs";
 
 /** What a block holds on top of the block itself, which the game drops on its own. */
 export function contentsOf(permutation: BlockPermutation): string[] {

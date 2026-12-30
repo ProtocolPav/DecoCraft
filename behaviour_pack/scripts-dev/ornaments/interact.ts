@@ -1,8 +1,8 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
-import { interactHerbs } from "./herbs";
+import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./kinds";
+import { interactHerbs } from "../kitchen/herbs";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
