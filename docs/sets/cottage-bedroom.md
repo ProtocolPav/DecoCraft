@@ -1,5 +1,5 @@
 # Cottage Bedroom
-**Goodnight:** the last ten minutes before you sleep. A set of 19 blocks for small bedrooms, from
+**Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
 > **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
@@ -103,12 +103,6 @@ its candle works like one on its own.
 - **Click with** rabbit hide: turns them into bunny slippers. **Leather:** cow slippers. One swaps for the other. **Empty hand:** takes it off.
 - **States:** `animal`, which is empty, bunny or cow
 
-### Peg Rail
-`decocraft:peg_rail`. It comes with everything on it.
-- **Goes** on walls. Rails next to each other join up. You can walk through it.
-- **Empty hand:** shows or hides the thing closest to where you click.
-- **States:** `nightcap`, `gown` and `satchel`, true or false
-
 ## Around the room
 ### Dream Charm
 `decocraft:dream_charm`. A hoop of woven string.
@@ -149,7 +143,6 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
 | Slippers | `holder` | |
 | Dream Charm | `decorate` | |
-| Peg Rail | `slots` | Done: `nearestSlots` also works on walls, where `block_face` says which way a block is turned |
 | Allay Music Box | `tune` | Done: a new kind, which plays a note and moves `turn` on by one, 16 times. It still needs its melody |
 
 - **The tune** can be played with Minecraft's own note block sounds, so it needs no sound file.
@@ -192,7 +185,6 @@ The quilt patterns, book pages, cuddly toys, squid and the allay need textures o
 | Midnight Snack | Add up to 2 cookies |
 | Allay Music Box | Wind it up |
 | Slippers | Add rabbit hide or leather |
-| Peg Rail | Click things to show or hide them |
 | Dream Charm | Add a feather, membrane & amethyst |
 
 ## The Peddler
@@ -203,7 +195,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
 | Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book · each Cuddly Toy for 3 white wool |
-| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Bedside Clock for 4 gold ingots |
+| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Bedside Clock for 4 gold ingots |
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
 
@@ -211,7 +203,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 1. The bed test, and what it changes above.
 2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Bedside Clock.
 3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, the seven Cuddly Toys.
-4. The most work: Peg Rail, Allay Music Box.
+4. The most work: Allay Music Box.
 5. The Peddler's outfit and prices.
 6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and
    Glow Squid Night Light. The night light's eyes, spots and tentacle tips glow, and `local_lighting.json` can give it teal light.
