@@ -1,0 +1,24 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.decocraft.peddler": {
+			"arrays": {
+				"textures": {
+					"Array.outfits": [
+						"Texture.default",
+						"Texture.kitchen"
+					]
+				}
+			},
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Array.outfits[query.variant]"
+			]
+		}
+	}
+}

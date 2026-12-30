@@ -1,0 +1,25 @@
+{
+	"entity_sounds": {
+		"entities": {
+			"decocraft:peddler": {
+				"volume": 1.0,
+				"pitch": [
+					0.8,
+					1.0
+				],
+				"events": {
+					"ambient": "mob.wanderingtrader.idle",
+					"death": "mob.wanderingtrader.death",
+					"hurt": "mob.wanderingtrader.hurt",
+					"haggle": "mob.wanderingtrader.haggle",
+					"haggle.yes": "mob.wanderingtrader.yes",
+					"haggle.no": "mob.wanderingtrader.no",
+					"drink": "mob.wanderingtrader.drink_potion",
+					"drink.milk": "mob.wanderingtrader.drink_milk",
+					"disappeared": "mob.wanderingtrader.disappeared",
+					"reappeared": "mob.wanderingtrader.reappeared"
+				}
+			}
+		}
+	}
+}

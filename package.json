@@ -12,7 +12,8 @@
   "scripts": {
     "bundle": "node esbuild.js",
     "models": "node tools/build-models.mjs",
-    "check": "tsc --noEmit && node tools/build-models.mjs --check && node tools/check-packs.mjs && bun test",
-    "package": "node esbuild.js && bash tools/package.sh"
+    "check": "tsc --noEmit && node tools/build-models.mjs --check && node tools/build-trades.mjs --check && node tools/check-packs.mjs && bun test",
+    "package": "node esbuild.js && bash tools/package.sh",
+    "trades": "node tools/build-trades.mjs"
   }
 }

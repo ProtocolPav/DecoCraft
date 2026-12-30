@@ -1,0 +1,74 @@
+{
+	"slots": [
+		{
+			"name": "Herb",
+			"stock": 4,
+			"price": "3-5 emerald",
+			"trades": [
+				{ "sells": "4 garlic", "for": "4 bone_meal" },
+				{ "sells": "4 chillies", "for": "4 bone_meal" },
+				{ "sells": "4 thyme", "for": "4 bone_meal" },
+				{ "sells": "4 bay_leaves", "for": "4 bone_meal" },
+				{ "sells": "4 lavender", "for": "4 bone_meal" },
+				{ "sells": "4 onions", "for": "4 bone_meal" }
+			]
+		},
+		{
+			"name": "Small thing",
+			"stock": 4,
+			"price": "3-5 emerald",
+			"trades": [
+				{ "sells": "2 mugs", "for": "4 clay_ball" },
+				{ "sells": "2 plate_stack", "for": "2 quartz" },
+				{ "sells": "2 spice_jars", "for": "3 glass" },
+				{ "sells": "2 milk_bottles", "for": "2 glass_bottle" },
+				{ "sells": "1 tea_towel", "for": "2 white_wool" },
+				{ "sells": "1 chopping_board", "for": "4 birch_planks" },
+				{ "sells": "1 utensil_crock", "for": "4 brick" },
+				{ "sells": "1 cookbook", "for": "1 book" }
+			]
+		},
+		{
+			"name": "Useful prop",
+			"stock": 3,
+			"price": "5-10 emerald",
+			"trades": [
+				{ "sells": "1 frying_pan", "for": "3 iron_ingot" },
+				{ "sells": "1 baking_tray", "for": "3 iron_ingot" },
+				{ "sells": "1 mixing_bowl", "for": "6 clay_ball" },
+				{ "sells": "1 fruit_bowl", "for": "4 oak_planks" },
+				{ "sells": "1 egg_basket", "for": "6 wheat" },
+				{ "sells": "1 cookie_jar", "for": "4 glass" },
+				{ "sells": "1 cheese_wheel", "for": "1 milk_bucket" },
+				{ "sells": "1 place_setting", "for": "3 red_wool" }
+			]
+		},
+		{
+			"name": "Showpiece",
+			"stock": 2,
+			"price": "3-5 diamond",
+			"trades": [
+				{ "sells": "1 copper_kettle", "for": "5 copper_ingot" },
+				{ "sells": "1 oil_lamp", "for": "4 gold_ingot" },
+				{ "sells": "1 bottle_rack", "for": "6 spruce_planks" },
+				{ "sells": "1 cake_stand", "for": "4 quartz" },
+				{ "sells": "1 pot_rack", "for": "6 iron_ingot" },
+				{ "sells": "1 cooking_pot", "for": "7 iron_ingot" }
+			]
+		},
+		{
+			"name": "Bargain",
+			"stock": 1,
+			"trades": [
+				{ "sells": "8 tea_towel", "for": "1 cake", "odds": 2 },
+				{ "sells": "8 mugs", "for": "1 honey_bottle", "odds": 2 },
+				{ "sells": "8 plate_stack", "for": "8 glow_berries", "odds": 2 },
+				{ "sells": "8 spice_jars", "for": "6 cookie", "odds": 2 },
+				{ "sells": "16 onions", "for": "1 pumpkin_pie", "odds": 2 },
+				{ "sells": "16 garlic", "for": "4 baked_potato", "odds": 2 },
+				{ "sells": "4 fruit_bowl", "for": "1 rabbit_stew", "odds": 2 },
+				{ "sells": "2 oil_lamp", "for": "1 golden_carrot", "odds": 1 }
+			]
+		}
+	]
+}

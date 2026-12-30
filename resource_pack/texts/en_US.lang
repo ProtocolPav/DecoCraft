@@ -61,3 +61,5 @@ item.decocraft:lavender.tooltip=Hang & mix on ceilings
 tile.decocraft:lavender.tooltip=Hang & mix on ceilings
 item.decocraft:onions.tooltip=Hang & mix on ceilings
 tile.decocraft:onions.tooltip=Hang & mix on ceilings
+entity.decocraft:peddler.name=Peddler
+item.spawn_egg.entity.decocraft:peddler.name=Peddler Spawn Egg

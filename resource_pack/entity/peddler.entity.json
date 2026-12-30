@@ -1,0 +1,40 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "decocraft:peddler",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/peddler/peddler",
+				"kitchen": "textures/entity/peddler/peddler_kitchen"
+			},
+			"geometry": {
+				"default": "geometry.decocraft.peddler"
+			},
+			"scripts": {
+				"scale": "0.9375",
+				"animate": [
+					"general",
+					"look_at_target",
+					{
+						"move": "query.modified_move_speed"
+					}
+				]
+			},
+			"animations": {
+				"general": "animation.villager.general",
+				"look_at_target": "animation.common.look_at_target",
+				"move": "animation.villager.move"
+			},
+			"render_controllers": [
+				"controller.render.decocraft.peddler"
+			],
+			"spawn_egg": {
+				"base_color": "#6b2c30",
+				"overlay_color": "#b48a3c"
+			}
+		}
+	}
+}

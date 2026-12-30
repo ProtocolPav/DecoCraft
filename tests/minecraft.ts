@@ -74,8 +74,25 @@ export class Block {
 export const handlers: Record<string, any> = {};
 export let component: any;
 const event = (name: string) => ({ subscribe: (fn: any) => { handlers[name] = fn; } });
-export const system = { currentTick: 0, run: (fn: () => void) => fn(), beforeEvents: { startup: event("startup") } };
-export const world = { gameRules: { doTileDrops: true }, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
+export const properties = new Map<string, unknown>();
+/** The overworld as the peddler sees it: `ground` decides what's on the surface at each spot. */
+export const overworld = {
+    players: [] as Player[], peddlers: [] as any[],
+    ground: (_: { x: number; z: number }): any => solid(),
+    getPlayers: () => overworld.players,
+    getEntities: () => overworld.peddlers,
+    getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
+    spawnEntity: (id: string, at: any) => { overworld.peddlers.push({ id, at }); },
+};
+export const solid = (typeId = "minecraft:grass_block", more = {}) =>
+    ({ typeId, y: 64, isAir: false, isLiquid: false, above: () => ({ isAir: true }), ...more });
+export const system = {
+    currentTick: 0, run: (fn: () => void) => fn(), runInterval: () => 0,
+    beforeEvents: { startup: event("startup") }, afterEvents: { scriptEventReceive: event("command") },
+};
+export const world = { gameRules: { doTileDrops: true, doMobSpawning: true },
+    getDynamicProperty: (k: string) => properties.get(k), setDynamicProperty: (k: string, v: unknown) => { v === undefined ? properties.delete(k) : properties.set(k, v); },
+    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
 
 mock.module("@minecraft/server", () => ({
     BlockPermutation, ItemStack, Player, system, world, GameMode: { Creative: "Creative", Survival: "Survival" },

@@ -4,8 +4,8 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 
 import { basename, dirname, join } from "node:path";
 
 const SOURCE = "behaviour_pack/blockbench";
-const GEOMETRY = "resource_pack/models/blocks";
-const TEXTURES = "resource_pack/textures/blocks";
+const GEOMETRY = "resource_pack/models";
+const TEXTURES = "resource_pack/textures";
 const check = process.argv.includes("--check");
 
 // Cubes matching these patterns each get a bone of their own, so that scripts can show them one at a time
@@ -21,6 +21,12 @@ function convertCube(cube) {
     if (rotation.some((r) => r)) {
         out.pivot = vec(-origin[0], origin[1], origin[2]);
         out.rotation = vec(-rotation[0], -rotation[1], rotation[2]);
+    }
+    if (cube.inflate) out.inflate = cube.inflate;
+    if (cube.box_uv) {
+        out.uv = cube.uv_offset ?? [0, 0];
+        if (cube.mirror_uv) out.mirror = true;
+        return out;
     }
     out.uv = {};
     for (const [face, { uv, texture }] of Object.entries(cube.faces)) {
@@ -65,6 +71,36 @@ function convert(name, model) {
     };
 }
 
+/** Mobs have bones inside bones, which blocks don't need. */
+function convertMob(name, model) {
+    const elements = new Map(model.elements.map((e) => [e.uuid, e]));
+    const groups = new Map(model.groups.map((g) => [g.uuid, g]));
+    const bones = [];
+    const walk = (node, parent) => {
+        const { name, origin, rotation = [0, 0, 0] } = groups.get(node.uuid);
+        const bone = { name, ...(parent && { parent }), pivot: vec(-origin[0], origin[1], origin[2]) };
+        if (rotation.some((r) => r)) bone.rotation = vec(-rotation[0], -rotation[1], rotation[2]);
+        const cubes = node.children.filter((c) => typeof c === "string").map((id) => convertCube(elements.get(id)));
+        bones.push(cubes.length ? { ...bone, cubes } : bone);
+        for (const child of node.children) if (typeof child !== "string") walk(child, name);
+    };
+    model.outliner.forEach((node) => walk(node));
+    return {
+        format_version: "1.12.0",
+        "minecraft:geometry": [{
+            description: {
+                identifier: `geometry.decocraft.${name}`,
+                texture_width: model.resolution.width,
+                texture_height: model.resolution.height,
+                visible_bounds_width: 2,
+                visible_bounds_height: 3.5,
+                visible_bounds_offset: [0, 1.5, 0],
+            },
+            bones,
+        }],
+    };
+}
+
 let stale = 0;
 function output(path, content) {
     const data = Buffer.from(content);
@@ -80,9 +116,16 @@ for (const file of readdirSync(SOURCE, { recursive: true }).filter((f) => f.ends
     const name = basename(file, ".bbmodel");
     const set = dirname(file);
     const model = JSON.parse(readFileSync(join(SOURCE, file), "utf8"));
+    const decode = (t) => Buffer.from(t.source.split(",")[1], "base64");
+    if (set === "entity") {
+        output(join(GEOMETRY, set, `${name}.geo.json`), JSON.stringify(convertMob(name, model), null, "\t") + "\n");
+        // Every texture in the model is one of its outfits
+        for (const t of model.textures) output(join(TEXTURES, set, name, t.name), decode(t));
+        continue;
+    }
     if (model.textures.length !== 1) throw new Error(`${name}: expected exactly one texture`);
-    output(join(GEOMETRY, set, `${name}.geo.json`), JSON.stringify(convert(name, model), null, "\t") + "\n");
-    output(join(TEXTURES, set, `${name}.png`), Buffer.from(model.textures[0].source.split(",")[1], "base64"));
+    output(join(GEOMETRY, "blocks", set, `${name}.geo.json`), JSON.stringify(convert(name, model), null, "\t") + "\n");
+    output(join(TEXTURES, "blocks", set, `${name}.png`), decode(model.textures[0]));
 }
 
 if (check && stale) {

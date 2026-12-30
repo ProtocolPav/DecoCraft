@@ -14,7 +14,7 @@ const icons = json(`${RP}/textures/item_texture.json`).texture_data;
 const sounds = json(`${RP}/blocks.json`);
 const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft:crafting_items_catalog"].categories
     .flatMap((c) => c.groups).flatMap((g) => g.items);
-const geometry = new Map(files(`${RP}/models/blocks`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
+const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
 
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
     need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
@@ -74,6 +74,22 @@ for (const file of files(`${BP}/items`)) {
 for (const key of lang) {
     const id = key.match(/^(?:tile|item)\.(decocraft:[a-z_]+)\.(?:name|tooltip)$/)?.[1];
     if (id) need(ids.has(id), `en_US.lang: ${key} is for something that doesn't exist`);
+}
+for (const file of files(`${BP}/trading`))
+    for (const { trades } of json(file).tiers.flatMap((t) => t.groups))
+        for (const { gives } of trades) for (const { item } of gives) need(ids.has(item), `${file}: sells ${item}, which doesn't exist`);
+for (const file of files(`${BP}/entities`)) {
+    const { description, component_groups } = json(file)["minecraft:entity"];
+    const name = description.identifier.split(":")[1];
+    const client = json(`${RP}/entity/${name}.entity.json`)["minecraft:client_entity"].description;
+    need(client.identifier === description.identifier, `${file}: no matching entity in the resource pack`);
+    for (const g of Object.values(client.geometry)) need(geometry.has(g), `${name}: no geometry called ${g}`);
+    for (const t of Object.values(client.textures)) need(existsSync(`${RP}/${t}.png`), `${name}: no texture at ${t}.png`);
+    need(lang.has(`entity.${description.identifier}.name`), `${name}: no name in en_US.lang`);
+    for (const g of Object.values(component_groups)) {
+        const table = g["minecraft:economy_trade_table"]?.table;
+        if (table) need(existsSync(`${BP}/${table}`), `${name}: no trade table at ${table}`);
+    }
 }
 for (const id of catalog) need(ids.has(id), `item catalog: ${id} doesn't exist`);
 need(permutations < 65536 / 2, `${permutations} permutations, over half of what a world should have`);

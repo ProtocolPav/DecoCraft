@@ -7,7 +7,7 @@ Needs Minecraft **26.70** or newer. No experiments, and only the stable Script A
 ## Playing with it
 Download the `.mcaddon` from the [latest release](https://github.com/ProtocolPav/DecoCraft/releases/latest) and open it,
 then add DecoCraft to your world under **Behaviour Packs**. The blocks are in the Creative menu under **Construction**, in
-the group *DecoCraft: Kitchen*. There are no crafting recipes yet.
+the group *DecoCraft: Kitchen*, or you can buy them from the Peddler. There are no crafting recipes yet.
 
 **Click with an item to add it. Click with an empty hand to take it back, or to open, close and switch things.**
 
@@ -31,6 +31,15 @@ the group *DecoCraft: Kitchen*. There are no crafting recipes yet.
 | Tea Towel | | hangs on walls, folded on top of blocks |
 | Copper Kettle, Cheese Wheel, Utensil Crock | | |
 
+### The Peddler
+A travelling merchant who turns up on his own, a little more often than the wandering trader. Each visit he brings five
+things from one set: a herb, a small thing, a useful prop, a showpiece and a bargain. He wants what a thing is made of,
+plus some emeralds or diamonds, and what he asks for changes from visit to visit. Once he's sold out, or has stayed 40 to
+60 minutes, he leaves when nobody is within 24 blocks.
+
+To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
+would. He doesn't visit while the `doMobSpawning` game rule is off.
+
 ### Achievements
 Since 26.50, Minecraft turns achievements off in any world with a behaviour pack from outside the Marketplace
 ([MCPE-242529](https://bugs.mojang.com/browse/MCPE/issues/MCPE-242529), "Works As Intended"). DecoCraft is marked as an
@@ -43,6 +52,7 @@ You need [Bun](https://bun.sh) and Node.
 bun install
 bun run bundle   # behaviour_pack/scripts-dev -> behaviour_pack/scripts/main.js
 bun run models   # Blockbench models -> geometry and textures
+bun run trades   # the Peddler's price lists -> trade tables
 bun run check    # types, models, packs and interactions
 bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 ```
@@ -50,6 +60,9 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 - **Models and textures** come from `behaviour_pack/blockbench`. Edit them in Blockbench, then run `bun run models`.
   Every cube has to be in a group, and each group becomes a part that a block can show or hide.
 - **What a block does when it's clicked** is in `behaviour_pack/scripts-dev/kitchen/props.ts`.
+- **What the Peddler sells and for how much** is in `behaviour_pack/trading-dev`, one file per set. Change it, then run
+  `bun run trades`. What the fields mean is at the top of `tools/build-trades.mjs`.
+- **How often he visits** is `CHANCES` in `behaviour_pack/scripts-dev/peddler/visits.ts`.
 - **Which part shows when** is `bone_visibility` in the block's file in `behaviour_pack/blocks`.
 
 ## Publishing

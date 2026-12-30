@@ -1,0 +1,961 @@
+{
+	"tiers": [
+		{
+			"total_exp_required": 0,
+			"groups": [
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:garlic",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:chillies",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:thyme",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:bay_leaves",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:lavender",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bone_meal",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:onions",
+									"quantity": 4
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				},
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
+									"item": "minecraft:clay_ball",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:mugs",
+									"quantity": 2
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:quartz",
+									"quantity": 2
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:plate_stack",
+									"quantity": 2
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glass",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:spice_jars",
+									"quantity": 2
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glass_bottle",
+									"quantity": 2
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:milk_bottles",
+									"quantity": 2
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:white_wool",
+									"quantity": 2
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:tea_towel",
+									"quantity": 1
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:birch_planks",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:chopping_board",
+									"quantity": 1
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:brick",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:utensil_crock",
+									"quantity": 1
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:book",
+									"quantity": 1
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cookbook",
+									"quantity": 1
+								}
+							],
+							"max_uses": 4,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				},
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
+									"item": "minecraft:iron_ingot",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:frying_pan",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:iron_ingot",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:baking_tray",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:clay_ball",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:mixing_bowl",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:oak_planks",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:fruit_bowl",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:wheat",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:egg_basket",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glass",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cookie_jar",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:milk_bucket",
+									"quantity": 1
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cheese_wheel",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:red_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 10
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:place_setting",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				},
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
+									"item": "minecraft:copper_ingot",
+									"quantity": 5
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:copper_kettle",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:gold_ingot",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:oil_lamp",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:spruce_planks",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:bottle_rack",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:quartz",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cake_stand",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:iron_ingot",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:pot_rack",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:iron_ingot",
+									"quantity": 7
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 3,
+										"max": 5
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cooking_pot",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				},
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
+									"item": "minecraft:cake",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:tea_towel",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:cake",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:tea_towel",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:honey_bottle",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:mugs",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:honey_bottle",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:mugs",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glow_berries",
+									"quantity": 8
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:plate_stack",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glow_berries",
+									"quantity": 8
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:plate_stack",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:cookie",
+									"quantity": 6
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:spice_jars",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:cookie",
+									"quantity": 6
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:spice_jars",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:pumpkin_pie",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:onions",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:pumpkin_pie",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:onions",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:baked_potato",
+									"quantity": 4
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:garlic",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:baked_potato",
+									"quantity": 4
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:garlic",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:rabbit_stew",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:fruit_bowl",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:rabbit_stew",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:fruit_bowl",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:golden_carrot",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:oil_lamp",
+									"quantity": 2
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				}
+			]
+		}
+	]
+}
