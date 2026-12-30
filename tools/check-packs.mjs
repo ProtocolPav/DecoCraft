@@ -17,8 +17,9 @@ const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft
     .flatMap((c) => c.groups).flatMap((g) => g.items);
 const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
 
-// Minecraft's own candles. Its names for them cover the lit and unlit ones at once, so ours point at the pictures instead
-const VANILLA_FILES = /^textures\/blocks\/candles\/((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?candle(_lit)?$/;
+// Pictures of Minecraft's own that it has no name for on a block, so we have one: candles, where its names cover the lit and
+// unlit ones at once, and the allay, which is a mob
+const VANILLA_FILES = /^textures\/entity\/allay\/allay$|^textures\/blocks\/candles\/((white|light_gray|gray|black|brown|red|orange|yellow|lime|green|cyan|light_blue|blue|purple|magenta|pink)_)?candle(_lit)?$/;
 
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
     need(existsSync(`${RP}/${textures}.png`) || VANILLA_FILES.test(textures), `${name}: no texture at ${textures}.png`);

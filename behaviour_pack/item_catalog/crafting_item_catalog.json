@@ -26,7 +26,8 @@
 							"name": "decocraft:itemGroup.name.cottage_bedroom"
 						},
 						"items": [
-							"decocraft:chamberstick"
+							"decocraft:chamberstick",
+							"decocraft:allay_music_box"
 						]
 					}
 				]

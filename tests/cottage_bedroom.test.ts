@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { CANDLES } from "../behaviour_pack/scripts-dev/ornaments/kinds";
-import { components, setup } from "./minecraft";
+import { components, setup, timers } from "./minecraft";
+import { LULLABY } from "../behaviour_pack/scripts-dev/cottage_bedroom/lullaby";
 
 const ID = "decocraft:chamberstick";
 const lit = { "decocraft:holds": "candle", "decocraft:lit": true };
@@ -81,5 +82,28 @@ describe("chamberstick", () => {
         expect([s.state("lit"), s.dimension.particles.length]).toEqual([false, 1]);
         s.player.hold(FLINT); s.click();
         expect(s.state("lit")).toBe(false);
+    });
+});
+
+describe("allay music box", () => {
+    const tick = () => timers.splice(0).forEach((run) => run());
+    test("the lullaby fits on note blocks, and turns the allay all the way around", () => {
+        for (const { notes, wait } of LULLABY) {
+            expect(wait).toBeGreaterThan(0);
+            for (const { sound, pitch, volume } of notes) expect([sound, pitch >= 0.5 && pitch <= 2, volume > 0 && volume <= 1]).toEqual([sound, true, true]);
+        }
+        expect(LULLABY.filter((m) => m.turns).length % 8).toBe(1); // back at the front on the last beat
+    });
+    test("an empty hand winds it up, and it faces you again when the tune is over", () => {
+        const s = setup("decocraft:allay_music_box");
+        s.player.hold("minecraft:apple");
+        s.click();
+        expect(s.dimension.sounds).toHaveLength(0);
+        s.player.hold();
+        s.click();
+        const seen = new Set([s.state("turn")]);
+        for (const _ of LULLABY) { tick(); seen.add(s.state("turn")); }
+        expect([seen.size, s.state("turn"), timers.length]).toEqual([8, 0, 0]);
+        expect(s.dimension.sounds).toHaveLength(LULLABY.reduce((n, m) => n + m.notes.length, 0));
     });
 });

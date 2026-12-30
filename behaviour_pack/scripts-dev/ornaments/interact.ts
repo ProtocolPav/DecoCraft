@@ -8,8 +8,8 @@ import { nearestSlots } from "./slots";
 const ADD = "block.itemframe.add_item";
 const TAKE = "block.itemframe.remove_item";
 
-export const play = (block: Block, sound: string, pitch = 1) =>
-    block.dimension.playSound(sound, block.center(), { pitch });
+export const play = (block: Block, sound: string, pitch = 1, volume = 1) =>
+    block.dimension.playSound(sound, block.center(), { pitch, volume });
 
 const set = (block: Block, state: string, value: string | number | boolean) =>
     block.setPermutation(withState(block.permutation, state, value));
@@ -169,22 +169,28 @@ function shake({ state, ticks }: Shake, block: Block, held?: string) {
 // Kept here and not in a state, so that one whose chunk was unloaded halfway can be wound up again
 const playing = new Set<string>();
 
-function tune({ state, steps, notes, ticks, sound }: Tune, block: Block, held?: string) {
+function tune({ state, steps, tune }: Tune, block: Block, held?: string) {
     const { typeId, x, y, z } = block;
     const key = `${block.dimension.id} ${x} ${y} ${z}`;
     if (held || playing.has(key)) return;
     playing.add(key);
+    let beats = 0;
     const next = (i: number) => {
         // The block may be broken or out of reach by now
-        if (!block.isValid || block.typeId !== typeId || i === notes.length) {
+        if (!block.isValid || block.typeId !== typeId) {
             playing.delete(key);
             return;
         }
-        const note = notes[i];
-        // The same pitches as a note block
-        if (note !== null) play(block, sound, 2 ** ((note - 12) / 12));
-        set(block, state, i === notes.length - 1 ? 0 : (i + 1) % steps);
-        system.runTimeout(() => next(i + 1), ticks);
+        if (i === tune.length) {
+            playing.delete(key);
+            set(block, state, 0);
+            return;
+        }
+        const { notes, turns, wait } = tune[i];
+        for (const { sound, pitch, volume } of notes) play(block, sound, pitch, volume);
+        // It faces forwards on the first beat, and starts to turn on the second
+        if (turns) set(block, state, beats++ % steps);
+        system.runTimeout(() => next(i + 1), wait);
     };
     next(0);
 }

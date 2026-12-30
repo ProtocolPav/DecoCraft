@@ -26,3 +26,5 @@ tile.decocraft:fairy_lights.tooltip=Click to change the lights
 decocraft:itemGroup.name.cottage_bedroom=DecoCraft: Cottage Bedroom
 tile.decocraft:chamberstick.name=Chamberstick
 tile.decocraft:chamberstick.tooltip=Add any candle & light it
+tile.decocraft:allay_music_box.name=Allay Music Box
+tile.decocraft:allay_music_box.tooltip=Wind it up

@@ -1,5 +1,7 @@
 // The kinds of ornament there are, by what a click does to them. Each set has a props.ts that says which kind its blocks are.
 
+import type { Moment } from "./score";
+
 type Sound = string;
 
 /** Add more of an item, one per click, like presents. An empty hand takes one back. */
@@ -66,18 +68,15 @@ export interface Shake {
     ticks: number;
 }
 
-/** Wind it up, and it plays a tune while it turns around: one step for each note, and back to the first one at the end. */
+/** Wind it up, and it plays a tune while it turns around: one step for each beat, and facing forwards again at the end. */
 export interface Tune {
     kind: "tune";
     /** Which way it's turned, from 0. */
     state: string;
     /** How many steps there are in a full turn. */
     steps: number;
-    /** In semitones above the lowest note of a note block, 0 to 24, or null for a rest. */
-    notes: (number | null)[];
-    /** How long each note lasts. */
-    ticks: number;
-    sound: Sound;
+    /** Written music, turned into sounds by `compose`. */
+    tune: Moment[];
 }
 
 /** Built up one step at a time, each with its own item. An empty hand takes the last step apart again. */
