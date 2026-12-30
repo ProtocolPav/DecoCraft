@@ -2,17 +2,19 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 16 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack and Bedside Clock have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock and Quilt have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 
 ## In and on the bed
 ### Quilt
-`decocraft:quilt`
-- **Goes** on a wall, where it hangs from a rod, or on top of a block, where it's folded up. You can walk through it.
-- **Empty hand:** goes through patchwork, stripes, stars and flowers.
-- **States:** `pattern`, which is patchwork, stripes, stars or flowers
+`decocraft:quilt`. Quilts with the same pattern next to each other join into one big quilt.
+- **Goes** on walls. You can walk through it.
+- **Look:** it hangs from an oak rod by three loops. Patchwork is blue, pink and yellow, stripes are blue and white, stars are a big yellow star on a night sky, and flowers are pink and white squares. The cloth is in the tones of Minecraft's cushions, with a white back.
+- **Joining:** to the left, right, top and bottom, on the same wall and with the same pattern. The border only goes around the outside, the pattern runs on, and only the top row has a rod and loops.
+- **Placing** one next to a quilt gives it the same pattern, so that it joins. **Empty hand:** goes through patchwork, stripes, stars and flowers, for the whole big quilt at once.
+- **States:** `pattern`, which is patchwork, stripes, stars or flowers; `joined` 0 to 15, which adds up 1 for the left, 2 for the right, 4 for the top and 8 for the bottom, as you look at it
 
 ### Pillow
 `decocraft:pillow`
@@ -116,21 +118,22 @@ its candle works like one on its own.
 
 ## Before building
 **Test things on beds in the game first.** A bed is 9 pixels tall and nothing lowers our blocks, so one placed on a bed would
-hover 7 pixels above it. The Quilt, Pillow, Counting Sheep and Picture Book all belong there. Use a stand-in block to find out:
+hover 7 pixels above it. The Pillow, Counting Sheep and Picture Book all belong there. Use a stand-in block to find out:
 
 1. Can one of our blocks be placed on a bed at all, by sneaking?
 2. Can you still sleep in the bed, and click it, with something on it?
 3. Does moving the block down 7 pixels with `minecraft:transformation` move its outline too?
 
-If all three work, those four get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
+If all three work, those three get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
 away has to be decided too: `standing` blocks stay, which would leave them sunk into whatever comes next. That's a change to
-[the rules](../rules.md), so agree on it first. If the test fails, they only go on full blocks, and the Quilt still has walls.
+[the rules](../rules.md), so agree on it first. If the test fails, they only go on full blocks.
 
 ## Code it needs
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Quilt, Picture Book, Glow Squid Night Light | `cycle` | |
+| Picture Book, Glow Squid Night Light | `cycle` | |
+| Quilt | `cycle` | Joining: placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns. A click goes through a whole quilt, up to 64 blocks |
 | Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
 | Slippers, Wash Basin, Little Trunk, Bed Warmer | `holder` | |
@@ -145,7 +148,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 1,150 in total, or 1,290 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so does the Bedside Clock, for its times, walls and directions. The limit in `bun run check` is 32,768.
+- **Block permutations:** about 1,440 in total, or 1,480 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -204,6 +207,6 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 ## Still to decide
 - **Is it permanent or seasonal?** Suggestion: permanent. It would be the only permanent set, so the Peddler would come all year.
   Until 28 February 2027 he'd bring Winter 2026 on two visits out of three.
-- **Overlap with other themes.** Hearthside lists folded blankets and candles, and Library a reading candle. Suggestion: take the
-  blankets out of Hearthside, and keep the ring and dish for this set's candle. Desert Caravan lists cushions in
+- **Overlap with other themes.** Hearthside lists candles, and Library a reading candle. Suggestion: keep the ring and dish for
+  this set's candle. Hearthside can keep its folded blankets, because the Quilt only hangs on walls. Desert Caravan lists cushions in
   several colours, which Minecraft has itself since 26.50, so those can go.

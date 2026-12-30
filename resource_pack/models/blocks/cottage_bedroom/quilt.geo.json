@@ -1,0 +1,6479 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.decocraft.quilt",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [
+					0,
+					0.5,
+					0
+				]
+			},
+			"bones": [
+				{
+					"name": "rod",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								14,
+								6
+							],
+							"size": [
+								16,
+								1,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										8
+									],
+									"uv_size": [
+										128,
+										8
+									],
+									"material_instance": "oak_planks"
+								},
+								"south": {
+									"uv": [
+										0,
+										16
+									],
+									"uv_size": [
+										128,
+										8
+									],
+									"material_instance": "oak_planks"
+								},
+								"up": {
+									"uv": [
+										128,
+										8
+									],
+									"uv_size": [
+										-128,
+										-8
+									],
+									"material_instance": "oak_planks"
+								},
+								"down": {
+									"uv": [
+										128,
+										32
+									],
+									"uv_size": [
+										-128,
+										-8
+									],
+									"material_instance": "oak_planks"
+								},
+								"east": {
+									"uv": [
+										16,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									],
+									"material_instance": "oak_planks"
+								},
+								"west": {
+									"uv": [
+										40,
+										8
+									],
+									"uv_size": [
+										8,
+										8
+									],
+									"material_instance": "oak_planks"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_loops",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								4,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										0
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										32,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										48,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										79,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-1,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										0
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										32,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										48,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										79,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										0
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										32,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										48,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										79,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										78,
+										0
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_0",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										1
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										14
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										0
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										14
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										0
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										1
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										14
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										0
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										1
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										14
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										16
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										17
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										32
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_5",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										16
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										17
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										32
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_6",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										16
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										17
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										32
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_7",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										16
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										17
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										32
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_8",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										32
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										33
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										46
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_9",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										32
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										33
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										46
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_10",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										32
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										33
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										46
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_11",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										32
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										33
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										46
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_12",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										48
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										49
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										64
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_13",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										48
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										49
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										64
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_14",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										48
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										49
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										64
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "patchwork_15",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										48
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										49
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										64
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_loops",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								4,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										1
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-1,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										1
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										1
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										1
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										1
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_0",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										1
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										14
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										0
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										1
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										14
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										0
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										1
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										14
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										0
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										0
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										1
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										14
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										16
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										17
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										32
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_5",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										16
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										17
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										32
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_6",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										16
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										17
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										32
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_7",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										16
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										16
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										17
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										32
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_8",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										32
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										33
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										46
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_9",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										32
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										33
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										46
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_10",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										32
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										33
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										46
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_11",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										32
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										32
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										33
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										46
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_12",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										48
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										49
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										64
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_13",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										48
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										49
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										64
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_14",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										48
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										49
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										64
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stripes_15",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										48
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										48
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										49
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										64
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_loops",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								4,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										3
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-1,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										3
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										14,
+										3
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										2
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										2
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_0",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										65
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										78
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										65
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										78
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										64
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										65
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										78
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										64
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										65
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										78
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										80
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										81
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										96
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_5",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										81
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										96
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_6",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										80
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										81
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										96
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_7",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										80
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										81
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										96
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_8",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										96
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										97
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										110
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_9",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										96
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										97
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										110
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_10",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										96
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										97
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										110
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_11",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										96
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										97
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										110
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_12",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										0,
+										112
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										0,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										13,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										14,
+										113
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										14,
+										128
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_13",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										16,
+										112
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										16,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										30,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										31,
+										113
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										31,
+										128
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_14",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										32,
+										112
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										32,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										46,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										47,
+										113
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										47,
+										128
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "stars_15",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										48,
+										112
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										48,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										63,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										64,
+										113
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										64,
+										128
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_loops",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								4,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										4
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-1,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										4
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						},
+						{
+							"origin": [
+								-6,
+								13,
+								5
+							],
+							"size": [
+								2,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										78,
+										4
+									],
+									"uv_size": [
+										2,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										96,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										112,
+										3
+									],
+									"uv_size": [
+										-1,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"east": {
+									"uv": [
+										47,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								},
+								"west": {
+									"uv": [
+										31,
+										3
+									],
+									"uv_size": [
+										1,
+										1
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_0",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										64
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										65
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										78
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_1",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										64
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										65
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										78
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_2",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										64
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										65
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										78
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_3",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										64
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										64
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										65
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										78
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_4",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										80
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										81
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										96
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_5",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										80
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										81
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										96
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_6",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										80
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										81
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										96
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_7",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										80
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										80
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										81
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										96
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_8",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										96
+									],
+									"uv_size": [
+										14,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										97
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										110
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_9",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										96
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										97
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										110
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_10",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										96
+									],
+									"uv_size": [
+										15,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										97
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										110
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_11",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								14,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										96
+									],
+									"uv_size": [
+										16,
+										14
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										96
+									],
+									"uv_size": [
+										1,
+										14
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										97
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										110
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										112
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_12",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								14,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										64,
+										112
+									],
+									"uv_size": [
+										14,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										64,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										77,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										78,
+										113
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										78,
+										128
+									],
+									"uv_size": [
+										-14,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										112,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_13",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										80,
+										112
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										80,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										94,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										95,
+										113
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										95,
+										128
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_14",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-7,
+								0,
+								6
+							],
+							"size": [
+								15,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										96,
+										112
+									],
+									"uv_size": [
+										15,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										96,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										110,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										111,
+										113
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										111,
+										128
+									],
+									"uv_size": [
+										-15,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										120,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "flowers_15",
+					"pivot": [
+						0,
+						0,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								-8,
+								0,
+								6
+							],
+							"size": [
+								16,
+								16,
+								1
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										112,
+										112
+									],
+									"uv_size": [
+										16,
+										16
+									]
+								},
+								"east": {
+									"uv": [
+										112,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"west": {
+									"uv": [
+										127,
+										112
+									],
+									"uv_size": [
+										1,
+										16
+									]
+								},
+								"up": {
+									"uv": [
+										128,
+										113
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"down": {
+									"uv": [
+										128,
+										128
+									],
+									"uv_size": [
+										-16,
+										-1
+									]
+								},
+								"south": {
+									"uv": [
+										0,
+										0
+									],
+									"uv_size": [
+										128,
+										128
+									],
+									"material_instance": "wool_colored_white"
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
