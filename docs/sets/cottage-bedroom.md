@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 13 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and Glow Squid Night Light have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -53,7 +53,8 @@ its candle works like one on its own.
   more than 16 values, so the plain candle isn't one of the colours.
 
 ### Glow Squid Night Light
-`decocraft:glow_squid_night_light`
+`decocraft:glow_squid_night_light`. A little glow squid sitting on its eight tentacles.
+- **Look:** the size of Minecraft's baby glow squid and in its colours, with glowing spots and tentacle tips. When it's off, it's dark and has its eyes shut. When it's dim they're half open, and when it's bright they're wide open and nearly white.
 - **Empty hand:** goes through dim, bright and off.
 - **Light:** 4 when it's dim, 9 when it's bright
 - **States:** `mode`, which is dim, bright or off
