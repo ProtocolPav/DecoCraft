@@ -1,0 +1,74 @@
+// Catches the mistakes Minecraft only reports in its content log, as an invisible block or a missing texture.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const BP = "behaviour_pack", RP = "resource_pack";
+const problems = [];
+const need = (ok, message) => ok || problems.push(message);
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+const files = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".json")).map((f) => join(dir, f));
+
+const lang = new Set(readFileSync(`${RP}/texts/en_US.lang`, "utf8").split("\n").map((l) => l.split("=")[0]));
+const terrain = json(`${RP}/textures/terrain_texture.json`).texture_data;
+const icons = json(`${RP}/textures/item_texture.json`).texture_data;
+const sounds = json(`${RP}/blocks.json`);
+const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft:crafting_items_catalog"].categories
+    .flatMap((c) => c.groups).flatMap((g) => g.items);
+const geometry = new Map(files(`${RP}/models/blocks`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
+
+for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
+    need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
+
+let permutations = 0;
+const ids = new Set();
+for (const file of files(`${BP}/blocks`)) {
+    const { description, components, permutations: variants = [] } = json(file)["minecraft:block"];
+    const id = description.identifier;
+    ids.add(id);
+    const states = { ...description.states };
+    for (const trait of Object.values(description.traits ?? {}))
+        for (const s of trait.enabled_states)
+            states[s] = s.endsWith("block_face") ? ["down", "up", "north", "south", "east", "west"] : ["north", "south", "east", "west"];
+    permutations += Object.values(states).reduce((n, values) => n * values.length, 1);
+    for (const [s, values] of Object.entries(states)) need(values.length <= 16, `${id}: ${s} has more than 16 values`);
+
+    const geo = components["minecraft:geometry"];
+    const model = geometry.get(geo.identifier);
+    need(model, `${id}: no geometry called ${geo.identifier}`);
+    const bones = new Set(model?.bones.map((b) => b.name));
+    const conditions = variants.map((v) => v.condition);
+    for (const [bone, shown] of Object.entries(geo.bone_visibility ?? {})) {
+        need(bones.has(bone), `${id}: no bone called ${bone}`);
+        if (typeof shown === "string") conditions.push(shown);
+    }
+    for (const c of conditions)
+        for (const [, state, , text, bare] of c.matchAll(/q\.block_state\('([^']+)'\)(?: (?:==|!=|>=) ('([^']*)'|(\d+)))?/g)) {
+            need(states[state], `${id}: ${state} isn't one of its states`);
+            const value = text ?? (bare && Number(bare));
+            if (value !== undefined) need(states[state]?.includes(value), `${id}: ${state} is never ${value}`);
+        }
+    for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture], `${id}: no texture called ${texture}`);
+    need(sounds[id], `${id}: no sound in blocks.json`);
+    need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);
+    if (description.menu_category.category !== "none") need(catalog.includes(id), `${id}: missing from the item catalog`);
+
+    // The 30x30x30 pixel limit for custom models
+    for (const cube of model?.bones.flatMap((b) => b.cubes) ?? [])
+        for (let i = 0; i < 3; i++) need(Math.abs(cube.origin[i]) <= 30 && cube.size[i] <= 30, `${id}: a cube is outside the size limit`);
+}
+for (const file of files(`${BP}/items`)) {
+    const { description, components } = json(file)["minecraft:item"];
+    ids.add(description.identifier);
+    need(icons[components["minecraft:icon"]], `${description.identifier}: no icon`);
+    need(lang.has(`item.${description.identifier}`), `${description.identifier}: no name in en_US.lang`);
+    const { block } = components["minecraft:block_placer"] ?? {};
+    if (block) need(ids.has(block), `${description.identifier}: places ${block}, which doesn't exist`);
+}
+for (const id of catalog) need(ids.has(id), `item catalog: ${id} doesn't exist`);
+need(permutations < 65536 / 2, `${permutations} permutations, over half of what a world should have`);
+
+if (problems.length) {
+    console.error(problems.map((p) => `  ✘  ${p}`).join("\n"));
+    process.exit(1);
+}
+console.log(`✅  Packs are consistent: ${ids.size} blocks and items, ${permutations} block permutations`);

@@ -1,0 +1,165 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:fruit_bowl",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.kitchen"
+			},
+			"states": {
+				"decocraft:food": [
+					"empty",
+					"apple",
+					"sweet_berries",
+					"glow_berries"
+				]
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					],
+					"y_rotation_offset": 180
+				}
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.fruit_bowl",
+				"bone_visibility": {
+					"food_apples": "q.block_state('decocraft:food') == 'apple'",
+					"food_mixed": "q.block_state('decocraft:food') == 'sweet_berries' || q.block_state('decocraft:food') == 'glow_berries'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "decocraft:fruit_bowl",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-6,
+					0,
+					-6
+				],
+				"size": [
+					12,
+					8,
+					12
+				]
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						2,
+						0,
+						2
+					],
+					"max": [
+						14,
+						5,
+						14
+					]
+				}
+			],
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.4
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "oak_planks",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:food') == 'empty'",
+				"components": {
+					"minecraft:selection_box": {
+						"origin": [
+							-6,
+							0,
+							-6
+						],
+						"size": [
+							12,
+							5,
+							12
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								2,
+								0,
+								2
+							],
+							"max": [
+								14,
+								5,
+								14
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

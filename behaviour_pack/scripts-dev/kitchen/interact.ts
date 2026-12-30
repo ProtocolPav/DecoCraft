@@ -1,0 +1,120 @@
+import { Block, Player, system, Vector3 } from "@minecraft/server";
+import { getState, withState } from "../utils/states";
+import { giveBack, heldItem, useHeld } from "../utils/inventory";
+import { Counter, Cycle, EMPTY, Holder, Prop, Slots } from "./props";
+import { interactHerbs } from "./herbs";
+import { nearestSlots } from "./slots";
+
+const ADD = "block.itemframe.add_item";
+const TAKE = "block.itemframe.remove_item";
+
+export const play = (block: Block, sound: string, pitch = 1) =>
+    block.dimension.playSound(sound, block.center(), { pitch });
+
+const set = (block: Block, state: string, value: string | number | boolean) =>
+    block.setPermutation(withState(block.permutation, state, value));
+
+// Holding the button down repeats the click, which would make lids flap open and closed
+const COOLDOWN = 4;
+const lastClick = new Map<string, number>();
+
+function tooSoon(player: Player) {
+    const now = system.currentTick;
+    const last = lastClick.get(player.id);
+    if (last !== undefined && now - last < COOLDOWN) return true;
+    lastClick.set(player.id, now);
+    return false;
+}
+
+export function interact(prop: Prop, block: Block, player: Player, at?: Vector3) {
+    if (tooSoon(player)) return;
+    const held = heldItem(player)?.typeId;
+    switch (prop.kind) {
+        case "counter": return counter(prop, block, player, held);
+        case "holder": return holder(prop, block, player, held);
+        case "cycle": return cycle(prop, block, held);
+        case "slots": return slots(prop, block, player, held, at);
+        case "herbs": return interactHerbs(block, player, held);
+    }
+}
+
+function counter(prop: Counter, block: Block, player: Player, held?: string) {
+    const count = getState<number>(block.permutation, prop.state) ?? prop.min;
+    if (held === prop.item && count < prop.max) {
+        useHeld(player);
+        set(block, prop.state, count + 1);
+        play(block, prop.sound ?? ADD);
+    } else if (!held && count > prop.min) {
+        set(block, prop.state, count - 1);
+        giveBack(player, prop.item);
+        play(block, TAKE);
+    }
+}
+
+function holder(prop: Holder, block: Block, player: Player, held?: string) {
+    const now = getState<string>(block.permutation, prop.state) ?? EMPTY;
+    const inside = prop.contents.find((c) => c.value === now);
+    const closed = prop.lid ? getState<boolean>(block.permutation, prop.lid) === true : false;
+
+    if (!held) {
+        if (prop.lid && !player.isSneaking) {
+            set(block, prop.lid, !closed);
+            return play(block, closed ? "block.barrel.open" : "block.barrel.close", 1.4);
+        }
+        // Stew needs a bowl to come out, but water can just be poured away
+        if (closed || !inside || (inside.leaves && inside.value !== "water")) return;
+        set(block, prop.state, EMPTY);
+        if (inside.leaves) return play(block, "bucket.empty_water");
+        giveBack(player, inside.item);
+        return play(block, TAKE);
+    }
+    if (closed) return;
+
+    // Scoop it back out with its own container
+    if (inside?.leaves === held) {
+        useHeld(player, inside.item);
+        set(block, prop.state, EMPTY);
+        return play(block, inside.value === "water" ? "bucket.fill_water" : TAKE);
+    }
+
+    const added = prop.contents.find((c) => c.item === held);
+    if (!added || added === inside || (inside && prop.spills)) return;
+    useHeld(player, added.leaves);
+    if (inside) giveBack(player, inside.item);
+    set(block, prop.state, added.value);
+    play(block, added.value === "water" ? "bucket.empty_water" : prop.sound ?? ADD);
+}
+
+function cycle(prop: Cycle, block: Block, held?: string) {
+    if (held) return;
+    const now = prop.values.indexOf(getState(block.permutation, prop.state)!);
+    const next = prop.values[(now + 1) % prop.values.length];
+    set(block, prop.state, next);
+    if (prop.state === "decocraft:lit") play(block, next ? "fire.ignite" : "random.fizz", 1.2);
+    else play(block, prop.sound ?? "random.pop");
+}
+
+function slots(prop: Slots, block: Block, player: Player, held?: string, at?: Vector3) {
+    const full = (state: string) => getState<boolean>(block.permutation, state) === true;
+    const near = nearestSlots(prop, block, at);
+
+    if (!prop.item) {
+        if (held) return;
+        const state = near[0].state;
+        play(block, full(state) ? TAKE : ADD);
+        return set(block, state, !full(state));
+    }
+    if (held === prop.item) {
+        const slot = near.find((s) => !full(s.state));
+        if (!slot) return;
+        useHeld(player);
+        set(block, slot.state, true);
+        play(block, "insert.chiseled_bookshelf");
+    } else if (!held) {
+        const slot = near.find((s) => full(s.state));
+        if (!slot) return;
+        set(block, slot.state, false);
+        giveBack(player, prop.item);
+        play(block, "pickup.chiseled_bookshelf");
+    }
+}

@@ -1,0 +1,25 @@
+{
+	"format_version": 3,
+	"metadata": {
+		"authors": [
+			"ProtocolPav"
+		],
+		"product_type": "addon",
+		"url": "https://github.com/ProtocolPav/DecoCraft"
+	},
+	"header": {
+		"name": "DecoCraft RP",
+		"description": "Decorative blocks that feel like they belong in Minecraft",
+		"min_engine_version": "1.26.70",
+		"uuid": "a768ff0b-d1db-460b-b5a7-49a9ff952aea",
+		"version": "0.0.0",
+		"pack_scope": "world"
+	},
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "2ad79d52-324e-4eb4-9576-b4a117ec18e5",
+			"version": "0.0.0"
+		}
+	]
+}

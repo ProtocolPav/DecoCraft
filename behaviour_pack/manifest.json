@@ -1,0 +1,41 @@
+{
+	"format_version": 3,
+	"metadata": {
+		"authors": [
+			"ProtocolPav"
+		],
+		"product_type": "addon",
+		"url": "https://github.com/ProtocolPav/DecoCraft"
+	},
+	"header": {
+		"name": "DecoCraft BP",
+		"description": "Decorative blocks that feel like they belong in Minecraft",
+		"min_engine_version": "1.26.70",
+		"uuid": "29744701-943e-49d3-ad97-11c517059de9",
+		"version": "0.0.0"
+	},
+	"modules": [
+		{
+			"type": "data",
+			"uuid": "ee4d55bf-0ad8-49cd-9da2-29666707d702",
+			"version": "0.0.0"
+		},
+		{
+			"type": "script",
+			"language": "javascript",
+			"uuid": "b3748533-d117-4279-8ef1-22009f69ebcd",
+			"entry": "scripts/main.js",
+			"version": "0.0.0"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "a768ff0b-d1db-460b-b5a7-49a9ff952aea",
+			"version": "0.0.0"
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "2.12.0"
+		}
+	]
+}

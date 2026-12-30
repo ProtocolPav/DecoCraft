@@ -1,0 +1,72 @@
+{
+	"format_version": "1.26.70",
+	"decocraft:copper_kettle": {
+		"sound": "copper"
+	},
+	"decocraft:cheese_wheel": {
+		"sound": "cloth"
+	},
+	"decocraft:utensil_crock": {
+		"sound": "decorated_pot"
+	},
+	"decocraft:mugs": {
+		"sound": "decorated_pot"
+	},
+	"decocraft:spice_jars": {
+		"sound": "glass"
+	},
+	"decocraft:milk_bottles": {
+		"sound": "glass"
+	},
+	"decocraft:plate_stack": {
+		"sound": "decorated_pot"
+	},
+	"decocraft:chopping_board": {
+		"sound": "wood"
+	},
+	"decocraft:frying_pan": {
+		"sound": "metal"
+	},
+	"decocraft:baking_tray": {
+		"sound": "metal"
+	},
+	"decocraft:mixing_bowl": {
+		"sound": "decorated_pot"
+	},
+	"decocraft:fruit_bowl": {
+		"sound": "wood"
+	},
+	"decocraft:cake_stand": {
+		"sound": "glass"
+	},
+	"decocraft:cooking_pot": {
+		"sound": "metal"
+	},
+	"decocraft:egg_basket": {
+		"sound": "scaffolding"
+	},
+	"decocraft:cookie_jar": {
+		"sound": "glass"
+	},
+	"decocraft:bottle_rack": {
+		"sound": "wood"
+	},
+	"decocraft:pot_rack": {
+		"sound": "chain"
+	},
+	"decocraft:hanging_herbs": {
+		"sound": "hanging_roots"
+	},
+	"decocraft:place_setting": {
+		"sound": "cloth"
+	},
+	"decocraft:cookbook": {
+		"sound": "chiseled_bookshelf"
+	},
+	"decocraft:oil_lamp": {
+		"sound": "lantern"
+	},
+	"decocraft:tea_towel": {
+		"sound": "cloth"
+	}
+}

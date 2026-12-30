@@ -1,0 +1,104 @@
+// A small stand-in for the parts of @minecraft/server that DecoCraft uses, reading the real block files for their states.
+import { mock } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+
+type Value = string | number | boolean;
+const blocks = new Map<string, Record<string, Value[]>>();
+for (const file of readdirSync("behaviour_pack/blocks/kitchen")) {
+    const { description } = JSON.parse(readFileSync(`behaviour_pack/blocks/kitchen/${file}`, "utf8"))["minecraft:block"];
+    const states: Record<string, Value[]> = { ...description.states };
+    for (const trait of Object.values<any>(description.traits ?? {}))
+        for (const s of trait.enabled_states) states[s] = s.endsWith("block_face") ? ["up", "north", "south", "east", "west"] : ["north", "south", "east", "west"];
+    blocks.set(description.identifier, states);
+}
+const STACK: Record<string, number> = { "minecraft:cake": 1, "minecraft:egg": 16, "minecraft:bucket": 16, "minecraft:water_bucket": 1, "minecraft:mushroom_stew": 1, "minecraft:rabbit_stew": 1 };
+
+class BlockPermutation {
+    constructor(readonly type: { id: string }, private values: Record<string, Value>) {}
+    static resolve(id: string, values: Record<string, Value> = {}) {
+        const states = blocks.get(id) ?? {};
+        return new BlockPermutation({ id }, { ...Object.fromEntries(Object.entries(states).map(([k, v]) => [k, v[0]])), ...values });
+    }
+    getState(name: string) { return this.values[name]; }
+    withState(name: string, value: Value) {
+        // Minecraft throws for these too
+        if (!blocks.get(this.type.id)?.[name]?.includes(value)) throw new Error(`${this.type.id}: ${name} can't be ${value}`);
+        return new BlockPermutation(this.type, { ...this.values, [name]: value });
+    }
+}
+class ItemStack {
+    constructor(readonly typeId: string, public amount = 1) {}
+    get maxAmount() { return STACK[this.typeId] ?? 64; }
+}
+export class Player {
+    id = "steve"; isSneaking = false; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
+    items: (ItemStack | undefined)[] = Array(36).fill(undefined);
+    constructor(readonly dimension: Dimension, public mode = "Survival") {}
+    getGameMode() { return this.mode; }
+    getComponent() {
+        const items = this.items;
+        return { container: {
+            getSlot: (i: number) => ({
+                hasItem: () => !!items[i], getItem: () => items[i], setItem: (s?: ItemStack) => { items[i] = s; },
+                get amount() { return items[i]!.amount; }, set amount(n) { items[i]!.amount = n; },
+            }),
+            addItem: (s: ItemStack) => {
+                const same = items.find((o) => o?.typeId === s.typeId && o.amount < o.maxAmount);
+                if (same) { same.amount++; return; }
+                const free = items.findIndex((o, i) => !o && i > 0); // keep the hand empty, for clearer tests
+                if (free < 0) return s;
+                items[free] = s;
+            },
+        } };
+    }
+    hold(typeId?: string, amount = 1) { this.items[0] = typeId ? new ItemStack(typeId, amount) : undefined; return this; }
+    count(typeId: string) { return this.items.reduce((n, i) => n + (i?.typeId === typeId ? i.amount : 0), 0); }
+}
+export class Dimension {
+    dropped: Record<string, number> = {};
+    sounds: string[] = [];
+    playSound(s: string) { this.sounds.push(s); }
+    spawnItem(s: ItemStack) {
+        if (s.amount > s.maxAmount) throw new Error(`${s.typeId}: too many in one stack`);
+        this.dropped[s.typeId] = (this.dropped[s.typeId] ?? 0) + s.amount;
+    }
+}
+export class Block {
+    isValid = true;
+    constructor(readonly dimension: Dimension, public permutation: BlockPermutation) {}
+    get typeId() { return this.permutation.type.id; }
+    center() { return { x: 0.5, y: 0.5, z: 0.5 }; }
+    setPermutation(p: BlockPermutation) { this.permutation = p; }
+    setType(id: string) { this.permutation = BlockPermutation.resolve(id); }
+}
+export const handlers: Record<string, any> = {};
+export let component: any;
+const event = (name: string) => ({ subscribe: (fn: any) => { handlers[name] = fn; } });
+export const system = { currentTick: 0, run: (fn: () => void) => fn(), beforeEvents: { startup: event("startup") } };
+export const world = { gameRules: { doTileDrops: true }, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
+
+mock.module("@minecraft/server", () => ({
+    BlockPermutation, ItemStack, Player, system, world, GameMode: { Creative: "Creative", Survival: "Survival" },
+    EntityComponentTypes: { Inventory: "minecraft:inventory" },
+}));
+await import("../behaviour_pack/scripts-dev/main");
+handlers.startup({ blockComponentRegistry: { registerCustomComponent: (_: string, c: any) => { component = c; } } });
+
+export function setup(id: string, states: Record<string, Value> = {}, mode?: string) {
+    const dimension = new Dimension();
+    const player = new Player(dimension, mode);
+    const block = new Block(dimension, BlockPermutation.resolve(id, states));
+    const click = (faceLocation?: { x: number; y: number; z: number }) => {
+        system.currentTick += 10;
+        const e = { block, player, faceLocation, itemStack: player.items[0], isFirstEvent: true, cancel: false };
+        handlers.interact(e);
+        if (!e.cancel) component.onPlayerInteract(e);
+    };
+    const smash = () => {
+        component.onBreak({ block, dimension, brokenBlockPermutation: block.permutation, entitySource: player });
+        return dimension.dropped;
+    };
+    const state = (name: string) => block.permutation.getState(`decocraft:${name}`);
+    return { player, block, click, smash, state, dimension };
+}
+export { blocks, BlockPermutation };

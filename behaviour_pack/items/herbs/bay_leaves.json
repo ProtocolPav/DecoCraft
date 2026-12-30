@@ -1,0 +1,19 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "decocraft:bay_leaves",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.kitchen"
+			}
+		},
+		"components": {
+			"minecraft:icon": "decocraft:bay_leaves",
+			"minecraft:max_stack_size": 64,
+			"minecraft:block_placer": {
+				"block": "decocraft:hanging_herbs"
+			}
+		}
+	}
+}
