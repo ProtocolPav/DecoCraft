@@ -20,8 +20,9 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **States:** `count` 1 to 4
 
 ### Counting Sheep
-`decocraft:counting_sheep`
-- **Click with** another toy sheep: adds it, up to 4. The last one is black. **Empty hand:** takes one off.
+`decocraft:counting_sheep`. A toy sheep jumping over a little oak fence, with more of the fence behind it.
+- **Click with** another one: adds a sheep, up to 4. The second has landed, the third waits its turn, and the last one is black
+  and has fallen asleep. **Empty hand:** takes one off.
 - **States:** `count` 1 to 4
 
 ### Picture Book
