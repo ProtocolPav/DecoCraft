@@ -73,4 +73,9 @@ keep the `0.0.0` placeholder. The version comes from the commit messages since t
 - `fix: ...`, `chore: ...` and the rest raise the patch version (1.2.0 -> 1.2.1)
 - `feat!: ...` or a `BREAKING CHANGE:` footer raises the major version (1.2.0 -> 2.0.0)
 
+### Drops
+A new set is made on its own branch, `drop/<name>`, so fixes can still go out from `main` in the meantime. Every push there
+replaces the drop's **test build** on the releases page. It installs next to the normal DecoCraft under its own name, but use
+only one of them in a world, since both have the same blocks. When the drop is ready, merging it into `main` releases it.
+
 Renaming a block or one of its states, or changing a state's values, breaks blocks that players have already placed.
