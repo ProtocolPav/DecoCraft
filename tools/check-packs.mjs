@@ -108,6 +108,8 @@ for (const file of files(`${BP}/entities`)) {
 for (const id of catalog) need(ids.has(id), `item catalog: ${id} doesn't exist`);
 need(permutations < 65536 / 2, `${permutations} permutations, over half of what a world should have`);
 
+need(json(`${RP}/manifest.json`).capabilities?.includes("pbr"), "the resource pack needs the pbr capability, or the game turns Vibrant Visuals off");
+
 if (problems.length) {
     console.error(problems.map((p) => `  ✘  ${p}`).join("\n"));
     process.exit(1);

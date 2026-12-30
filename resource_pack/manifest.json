@@ -21,5 +21,8 @@
 			"uuid": "2ad79d52-324e-4eb4-9576-b4a117ec18e5",
 			"version": "0.0.0"
 		}
+	],
+	"capabilities": [
+		"pbr"
 	]
 }
