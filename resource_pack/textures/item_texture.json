@@ -1,5 +1,24 @@
 {
 	"resource_pack_name": "decocraft",
 	"texture_name": "atlas.items",
-	"texture_data": {}
+	"texture_data": {
+		"decocraft:garlic": {
+			"textures": "textures/items/herbs/garlic"
+		},
+		"decocraft:chillies": {
+			"textures": "textures/items/herbs/chillies"
+		},
+		"decocraft:thyme": {
+			"textures": "textures/items/herbs/thyme"
+		},
+		"decocraft:bay_leaves": {
+			"textures": "textures/items/herbs/bay_leaves"
+		},
+		"decocraft:lavender": {
+			"textures": "textures/items/herbs/lavender"
+		},
+		"decocraft:onions": {
+			"textures": "textures/items/herbs/onions"
+		}
+	}
 }

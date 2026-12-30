@@ -8,6 +8,7 @@
 			},
 			"textures": {
 				"default": "textures/entity/peddler/peddler",
+				"kitchen": "textures/entity/peddler/peddler_kitchen",
 				"winter_2026": "textures/entity/peddler/peddler_winter_2026"
 			},
 			"geometry": {

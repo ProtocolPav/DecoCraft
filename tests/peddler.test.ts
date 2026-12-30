@@ -74,11 +74,20 @@ test("the snow globe is rare: one showpiece in five, and only one of it", () => 
 
 describe("seasons", () => {
     const at = (date: string) => Date.parse(date);
-    test("it's always the winter one up to the end of February, and nothing afterwards", () => {
-        random.mockReturnValue(0.99);
+    test("two visits out of three are the winter one, up to the end of February", () => {
+        for (const [roll, set] of [[0, "winter_2026"], [0.66, "winter_2026"], [0.67, "kitchen"]] as const) {
+            random.mockReturnValue(roll);
+            expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe(set);
+        }
+        random.mockReturnValue(0);
         expect(pickSet(at("2027-02-28T23:59:59Z"))).toBe("winter_2026");
-        expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("winter_2026");
-        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBeUndefined();
+        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("kitchen");
+        expect(pickSet(at("2027-12-24T00:00:00Z"))).toBe("kitchen");
+    });
+    test("without a permanent set it's always the winter one, and nothing afterwards", () => {
+        random.mockReturnValue(0.99);
+        expect(pickSet(at("2026-12-30T12:00:00Z"), [])).toBe("winter_2026");
+        expect(pickSet(at("2027-03-01T00:00:00Z"), [])).toBeUndefined();
     });
     test("every set has an event, prices and an outfit", () => {
         const { component_groups, events } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
@@ -94,7 +103,7 @@ describe("seasons", () => {
     });
 });
 
-test.each([["winter_2026", [1, 2, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
+test.each([["kitchen", [1, 1, 1, 1, 1], 28], ["winter_2026", [1, 2, 1, 1], 7]] as const)("the %s prices make sense", (set, picks, size) => {
     const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
     expect(groups.map((g: any) => g.num_to_select)).toEqual([...picks]);
     expect(picks.reduce((a, b) => a + b, 0)).toBe(5);

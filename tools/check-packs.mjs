@@ -7,7 +7,7 @@ const BP = "behaviour_pack", RP = "resource_pack";
 const problems = [];
 const need = (ok, message) => ok || problems.push(message);
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
-const files = (dir) => !existsSync(dir) ? [] : readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".json")).map((f) => join(dir, f));
+const files = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".json")).map((f) => join(dir, f));
 
 const lang = new Set(readFileSync(`${RP}/texts/en_US.lang`, "utf8").split("\n").map((l) => l.split("=")[0]));
 const terrain = json(`${RP}/textures/terrain_texture.json`).texture_data;

@@ -4,6 +4,7 @@ Every block DecoCraft has, set by set: where it goes, what clicking it does, wha
 ## Sets
 | Set | Blocks | Added in | Status |
 |---|---|---|---|
+| [Kitchen](sets/kitchen.md) | 23 | v1.0.0 | Permanent |
 | [Winter 2026](sets/winter-2026.md) | 7 | v1.3.0 | Seasonal, on sale until the end of February 2027 |
 
 Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/DecoCraft/labels/theme).
@@ -13,7 +14,7 @@ These are about clicking. How blocks behave in the world, and where they can go,
 - **Click with an item** to add it. In Survival it's used up, in Creative it isn't.
 - **Click with an empty hand** to take the last thing back. If a block has something to open, close or switch, an empty hand
   does that instead, and you **sneak** to take things out.
-- **Breaking a block** drops everything that was in or on it.
+- **Breaking a block** drops everything that was in or on it. The only exception is what's inside the Cooking Pot.
 - **Items a block doesn't use** do nothing to it.
 - **Tooltips** say what clicking a block does. A yearly collectible, like the Snow Globe, has its season on a second, coloured line.
 - **Light** goes from 0 to 15. A torch is 14.

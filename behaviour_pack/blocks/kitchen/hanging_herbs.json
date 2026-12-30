@@ -1,0 +1,151 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:hanging_herbs",
+			"menu_category": {
+				"category": "none"
+			},
+			"states": {
+				"decocraft:spot_1": [
+					"empty",
+					"garlic",
+					"chillies",
+					"thyme",
+					"bay_leaves",
+					"lavender",
+					"onions"
+				],
+				"decocraft:spot_2": [
+					"empty",
+					"garlic",
+					"chillies",
+					"thyme",
+					"bay_leaves",
+					"lavender",
+					"onions"
+				],
+				"decocraft:spot_3": [
+					"empty",
+					"garlic",
+					"chillies",
+					"thyme",
+					"bay_leaves",
+					"lavender",
+					"onions"
+				],
+				"decocraft:spot_4": [
+					"empty",
+					"garlic",
+					"chillies",
+					"thyme",
+					"bay_leaves",
+					"lavender",
+					"onions"
+				]
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.hanging_herbs",
+				"bone_visibility": {
+					"spot1_garlic": "q.block_state('decocraft:spot_1') == 'garlic'",
+					"spot1_chillies": "q.block_state('decocraft:spot_1') == 'chillies'",
+					"spot1_thyme": "q.block_state('decocraft:spot_1') == 'thyme'",
+					"spot1_bay": "q.block_state('decocraft:spot_1') == 'bay_leaves'",
+					"spot1_lavender": "q.block_state('decocraft:spot_1') == 'lavender'",
+					"spot1_onions": "q.block_state('decocraft:spot_1') == 'onions'",
+					"spot2_garlic": "q.block_state('decocraft:spot_2') == 'garlic'",
+					"spot2_chillies": "q.block_state('decocraft:spot_2') == 'chillies'",
+					"spot2_thyme": "q.block_state('decocraft:spot_2') == 'thyme'",
+					"spot2_bay": "q.block_state('decocraft:spot_2') == 'bay_leaves'",
+					"spot2_lavender": "q.block_state('decocraft:spot_2') == 'lavender'",
+					"spot2_onions": "q.block_state('decocraft:spot_2') == 'onions'",
+					"spot3_garlic": "q.block_state('decocraft:spot_3') == 'garlic'",
+					"spot3_chillies": "q.block_state('decocraft:spot_3') == 'chillies'",
+					"spot3_thyme": "q.block_state('decocraft:spot_3') == 'thyme'",
+					"spot3_bay": "q.block_state('decocraft:spot_3') == 'bay_leaves'",
+					"spot3_lavender": "q.block_state('decocraft:spot_3') == 'lavender'",
+					"spot3_onions": "q.block_state('decocraft:spot_3') == 'onions'",
+					"spot4_garlic": "q.block_state('decocraft:spot_4') == 'garlic'",
+					"spot4_chillies": "q.block_state('decocraft:spot_4') == 'chillies'",
+					"spot4_thyme": "q.block_state('decocraft:spot_4') == 'thyme'",
+					"spot4_bay": "q.block_state('decocraft:spot_4') == 'bay_leaves'",
+					"spot4_lavender": "q.block_state('decocraft:spot_4') == 'lavender'",
+					"spot4_onions": "q.block_state('decocraft:spot_4') == 'onions'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "decocraft:hanging_herbs",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-7,
+					0,
+					-7
+				],
+				"size": [
+					14,
+					16,
+					14
+				]
+			},
+			"minecraft:collision_box": false,
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0
+			},
+			"minecraft:destruction_particles": {
+				"texture": "moss_block",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"down"
+						]
+					}
+				]
+			},
+			"minecraft:loot": "loot_tables/empty.json",
+			"decocraft:prop": {},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "no_reaction"
+					}
+				]
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"minecraft:chest_obstruction": {
+				"obstruction_rule": "never"
+			},
+			"decocraft:ornament": {
+				"goes": "ceiling"
+			},
+			"minecraft:neighbor_change": {
+				"neighbor_directions": [
+					"up"
+				]
+			},
+			"decocraft:herbs": {}
+		}
+	}
+}

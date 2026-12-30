@@ -358,6 +358,17 @@
 					]
 				}
 			},
+			"decocraft:set_kitchen": {
+				"minecraft:variant": {
+					"value": 1
+				},
+				"minecraft:economy_trade_table": {
+					"display_name": "entity.decocraft:peddler.name",
+					"new_screen": true,
+					"persist_trades": true,
+					"table": "trading/decocraft/kitchen.json"
+				}
+			},
 			"decocraft:set_winter_2026": {
 				"minecraft:variant": {
 					"value": 2
@@ -377,13 +388,38 @@
 						"weight": 1,
 						"add": {
 							"component_groups": [
+								"decocraft:set_kitchen"
+							]
+						}
+					},
+					{
+						"weight": 1,
+						"add": {
+							"component_groups": [
 								"decocraft:set_winter_2026"
 							]
 						}
 					}
 				]
 			},
+			"decocraft:set_kitchen": {
+				"remove": {
+					"component_groups": [
+						"decocraft:set_winter_2026"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"decocraft:set_kitchen"
+					]
+				}
+			},
 			"decocraft:set_winter_2026": {
+				"remove": {
+					"component_groups": [
+						"decocraft:set_kitchen"
+					]
+				},
 				"add": {
 					"component_groups": [
 						"decocraft:set_winter_2026"

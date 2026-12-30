@@ -2,7 +2,7 @@
 
 type Sound = string;
 
-/** Add more of an item, one per click, like presents. An empty hand takes one back. */
+/** Add more of an item, one per click: mugs, plates, eggs, cookies. An empty hand takes one back. */
 export interface Counter {
     kind: "counter";
     state: string;
@@ -51,6 +51,10 @@ export interface Slots {
     item?: string;
 }
 
+export interface Herbs {
+    kind: "herbs";
+}
+
 /** Decorations that each go on once. An empty hand takes the last one off, or switches the lights if they're on it. */
 export interface Decorate {
     kind: "decorate";
@@ -73,6 +77,6 @@ export interface Build {
     steps: string[];
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Build;
+export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake | Build;
 
 export const EMPTY = "empty";

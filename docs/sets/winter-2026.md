@@ -2,7 +2,8 @@
 **Cosy at home:** everything you'd put around a warm room while it snows outside. A seasonal set of 7 blocks, on
 sale until the end of February 2027. After that it's retired, but blocks that people own keep working.
 
-Until 28 February 2027, the Peddler brings this set, in his winter clothes. The prices are in `behaviour_pack/trading-dev/winter_2026.json`.
+Until 28 February 2027, two out of three of the Peddler's visits are
+with this set, in his winter clothes. The prices are in `behaviour_pack/trading-dev/winter_2026.json`.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 

@@ -1,4 +1,5 @@
 import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
+import { BUCKETS, POT } from "../kitchen/props";
 import { PROPS } from "../props";
 import { getState } from "../utils/states";
 import { dropContents } from "./drops";
@@ -84,7 +85,9 @@ export default function registerOrnaments() {
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack, faceLocation } = event;
         if (!itemStack || !ours(block.typeId)) return;
-        if (!places(itemStack.typeId)) return;
+        // The game doesn't always pass buckets on to the block, so the pot listens for them here. Sneaking waterlogs it instead
+        const fillsPot = block.typeId === POT && BUCKETS.has(itemStack.typeId) && !player.isSneaking;
+        if (!fillsPot && !places(itemStack.typeId)) return;
         event.cancel = true;
         const prop = PROPS[block.typeId];
         if (prop && event.isFirstEvent) clickLater(block, () => interact(prop, block, player, faceLocation));
