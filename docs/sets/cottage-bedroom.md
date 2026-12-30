@@ -16,7 +16,7 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 
 ### Pillow
 `decocraft:pillow`
-- **Click with** another pillow: adds it, up to 4: three in a crooked stack, and one leaning in front. **Empty hand:** takes one off.
+- **Click with** another pillow: adds it, up to 4. The second leans against the first, and the others go on top. **Empty hand:** takes one off.
 - **States:** `count` 1 to 4
 
 ### Counting Sheep
@@ -133,12 +133,15 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 - **Block permutations:** about 410 in total, or 550 with `on_bed`. The limit in `bun run check` is 32,768.
 
 ## Look
-It has to look like Minecraft made it. The example is Minecraft's own cushion, which is a single box, and the Pillow follows it:
+It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
 
-- **As few boxes as possible, on whole pixels.** One if that's enough. No half-pixel trims, and nothing small that could be painted.
+- **The outline comes first.** Pick the shape, pose or pattern that gives it away, like a propped-up pillow with a head dent and
+  mattress stripes. A plain box looks like nothing, however well it's painted.
+- **As few boxes as that takes, on whole pixels.** No half-pixel trims, and nothing small that could be painted.
 - **Paint the softness.** Uneven puffs and dents of a few pixels each, lit from the top left and darker towards the bottom. No random
   noise, and no hard outlines.
-- **One colour for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are our own.
+- **One or two colours for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are
+  our own.
 - **Minecraft's own textures** for plain materials like planks, copper and wool.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
