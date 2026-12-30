@@ -22,28 +22,7 @@
 		"sound": "packed_mud"
 	},
 	"decocraft:chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:exposed_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:weathered_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:oxidized_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:waxed_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:waxed_exposed_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:waxed_weathered_chamberstick": {
-		"sound": "copper"
-	},
-	"decocraft:waxed_oxidized_chamberstick": {
-		"sound": "copper"
+		"sound": "metal"
 	},
 	"decocraft:glow_squid_night_light": {
 		"sound": "copper"

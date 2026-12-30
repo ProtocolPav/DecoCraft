@@ -66,7 +66,8 @@ Box, don't count.
   They count as one block in the [block log](README.md).
 - **It oxidizes** on random ticks, with the chance Minecraft has for it, and waits for copper nearby that's behind.
 - **Honeycomb** waxes it, which stops that. **An axe** takes the wax off, and then one stage at a time.
-- **Nothing else about it changes:** it keeps what's in it, its light and the way it faces.
+- **Nothing else about it changes:** it keeps its light and the way it faces.
+- **Only for blocks with few states.** There are eight of each, so one with hundreds of block permutations needs another material.
 - **To make one,** give the normal block `decocraft:oxidizes`, add it to `COPPER` in `scripts-dev/ornaments/stages.ts` and run
   `bun run copper`, which writes the other seven.
 

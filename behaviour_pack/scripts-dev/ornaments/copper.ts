@@ -9,7 +9,7 @@ const AXE = /^minecraft:\w+_axe$/;
 const CHANCE = 64 / 1125;
 const REACH = 4;
 
-/** Changes the copper and nothing else: it keeps its candle, its light and the way it faces. */
+/** Changes the copper and nothing else: it keeps its light and the way it faces. */
 function become(block: Block, version: Copper) {
     const wet = block.isWaterlogged;
     block.setPermutation(BlockPermutation.resolve(idOf(version), block.permutation.getAllStates()));

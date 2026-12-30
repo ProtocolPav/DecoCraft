@@ -66,7 +66,7 @@ Seven blocks, one for each toy, so that you can collect them and put them next t
 
 ## Bedside
 ### Chamberstick
-`decocraft:chamberstick`. A little copper dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
+`decocraft:chamberstick`. A little gold dish with a ring to carry it by, like the Peddler's. It's empty when you place it, and
 its candle works like one on its own.
 - **Click with** any of Minecraft's 17 candles: puts it in, or swaps it with the one that's there. That's a plain candle, or a white
   candle, light gray candle, gray candle, black candle, brown candle, red candle, orange candle, yellow candle, lime candle,
@@ -75,8 +75,6 @@ its candle works like one on its own.
 - **Empty hand:** puts it out. If it isn't lit, takes the candle.
 - **Light:** 3 when it's lit, like one candle
 - **Drops** its candle
-- **Copper:** oxidizes [like Minecraft's](../rules.md#copper-oxidizes), and keeps its candle and its flame. Each stage is a block of its own:
-  `decocraft:exposed_chamberstick` · `decocraft:weathered_chamberstick` · `decocraft:oxidized_chamberstick` · `decocraft:waxed_chamberstick` · `decocraft:waxed_exposed_chamberstick` · `decocraft:waxed_weathered_chamberstick` · `decocraft:waxed_oxidized_chamberstick`
 - **States:** `holds`, which is empty, candle or dyed_candle · `colour`, the 16 dyes · `lit`, true or false. A state can't have
   more than 16 values, so the plain candle isn't one of the colours.
 
@@ -167,7 +165,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 4,150 in total, or 4,210 with `on_bed`. The Chamberstick has 384 of them, for its candles, and that's for each of its eight kinds of copper. So do the Bedside Clock, for its times, walls and directions, and the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
+- **Block permutations:** about 1,470 in total, or 1,530 with `on_bed`. The Chamberstick has 384 of them, for its candles, which is why it isn't copper: eight kinds of it would be 3,072. The Glow Squid Night Light has 12 for each of its eight. The Bedside Clock also has 384, for its times, walls and directions, and so does the Quilt, for its patterns, joins and walls. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -210,7 +208,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
-| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book · each Cuddly Toy for 3 white wool |
+| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 gold ingots · Midnight Snack for a milk bucket · Picture Book for a book · each Cuddly Toy for 3 white wool |
 | Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Bedside Clock for 4 gold ingots |
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
