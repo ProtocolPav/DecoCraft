@@ -1,7 +1,7 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./kinds";
+import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune } from "./kinds";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
@@ -36,6 +36,7 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "decorate": return decorate(prop, block, player, held);
         case "build": return build(prop, block, player, held);
         case "shake": return shake(prop, block, held);
+        case "tune": return tune(prop, block, held);
     }
 }
 
@@ -161,6 +162,29 @@ function shake({ state, ticks }: Shake, block: Block, held?: string) {
         // The block may be broken or out of reach by now
         if (block.isValid && block.typeId === typeId) set(block, state, false);
     }, ticks);
+}
+
+// Kept here and not in a state, so that one whose chunk was unloaded halfway can be wound up again
+const playing = new Set<string>();
+
+function tune({ state, steps, notes, ticks, sound }: Tune, block: Block, held?: string) {
+    const { typeId, x, y, z } = block;
+    const key = `${block.dimension.id} ${x} ${y} ${z}`;
+    if (held || playing.has(key)) return;
+    playing.add(key);
+    const next = (i: number) => {
+        // The block may be broken or out of reach by now
+        if (!block.isValid || block.typeId !== typeId || i === notes.length) {
+            playing.delete(key);
+            return;
+        }
+        const note = notes[i];
+        // The same pitches as a note block
+        if (note !== null) play(block, sound, 2 ** ((note - 12) / 12));
+        set(block, state, i === notes.length - 1 ? 0 : (i + 1) % steps);
+        system.runTimeout(() => next(i + 1), ticks);
+    };
+    next(0);
 }
 
 function build({ state, steps }: Build, block: Block, player: Player, held?: string) {

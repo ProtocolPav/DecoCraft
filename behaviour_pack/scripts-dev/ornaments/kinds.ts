@@ -66,6 +66,20 @@ export interface Shake {
     ticks: number;
 }
 
+/** Wind it up, and it plays a tune while it turns around: one step for each note, and back to the first one at the end. */
+export interface Tune {
+    kind: "tune";
+    /** Which way it's turned, from 0. */
+    state: string;
+    /** How many steps there are in a full turn. */
+    steps: number;
+    /** In semitones above the lowest note of a note block, 0 to 24, or null for a rest. */
+    notes: (number | null)[];
+    /** How long each note lasts. */
+    ticks: number;
+    sound: Sound;
+}
+
 /** Built up one step at a time, each with its own item. An empty hand takes the last step apart again. */
 export interface Build {
     kind: "build";
@@ -73,6 +87,6 @@ export interface Build {
     steps: string[];
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Build;
+export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Tune | Build;
 
 export const EMPTY = "empty";

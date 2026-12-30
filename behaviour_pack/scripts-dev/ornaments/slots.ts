@@ -18,7 +18,9 @@ export function toModel(at: Vector3, facing: string | undefined) {
 /** The slots in order of how close they are to where the player clicked. */
 export function nearestSlots(prop: Slots, block: Block, at?: Vector3) {
     if (!at) return prop.slots;
-    const point = toModel(at, getState<string>(block.permutation, "minecraft:cardinal_direction"));
+    // Blocks on walls are turned by the side they're on
+    const facing = getState<string>(block.permutation, "minecraft:cardinal_direction") ?? getState<string>(block.permutation, "minecraft:block_face");
+    const point = toModel(at, facing);
     const distance = (s: Slots["slots"][number]) =>
         (["x", "y", "z"] as const).reduce((sum, axis) => {
             const value = s[axis];
