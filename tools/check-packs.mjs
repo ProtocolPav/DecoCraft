@@ -158,7 +158,7 @@ need(permutations < 65536 / 2, `${permutations} permutations, over half of what 
 
 // Every texture says what it's made of for Vibrant Visuals. These are from before that rule and still need it: take a name out
 // once it has its maps, and don't add any
-const NO_MAPS_YET = new Set(["bedside_clock", "counting_sheep", "glow_squid_night_light", "midnight_snack", "picture_book", "pillow", "quilt", "slippers",
+const NO_MAPS_YET = new Set(["bedside_clock", "counting_sheep", "midnight_snack", "picture_book", "pillow", "quilt", "slippers",
     "fairy_lights", "gingerbread_castle", "little_spruce", "potted_little_spruce", "presents", "snow_globe_2026", "snow_swirl", "stocking",
     "twinkle_a", "twinkle_b", "wreath"]);
 for (const file of readdirSync(`${RP}/textures/blocks`, { recursive: true }).filter((f) => f.endsWith(".png"))) {

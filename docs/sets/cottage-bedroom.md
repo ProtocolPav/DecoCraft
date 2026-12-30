@@ -79,8 +79,11 @@ its candle works like one on its own.
   more than 16 values, so the plain candle isn't one of the colours.
 
 ### Glow Squid Night Light
-`decocraft:glow_squid_night_light`. A little glow squid sitting on its eight tentacles.
-- **Look:** the size of Minecraft's baby glow squid and in its colours, with glowing spots and tentacle tips. When it's off, it's dark and has its eyes shut. When it's dim they're half open, and when it's bright they're wide open and nearly white.
+`decocraft:glow_squid_night_light`. A bedside lamp with a little glow squid as its shade.
+- **Look:** a square shade with the squid's face, on a copper stand with a gold pull chain. Its eight tentacles hang down as the
+  fringe. It's in the colours of Minecraft's glow squids, with glowing spots and tentacle tips. When it's off, it's dark and has its
+  eyes shut. When it's dim they're half open, and when it's bright they're wide open and nearly white.
+- **Not a toy:** without the stand it looked like one of the Cuddly Toys, so the lamp has to be what you see first.
 - **Empty hand:** goes through dim, bright and off.
 - **Light:** 4 when it's dim, 9 when it's bright
 - **States:** `mode`, which is dim, bright or off
@@ -213,8 +216,8 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, the seven Cuddly Toys.
 4. The most work: Allay Music Box.
 5. The Peddler's outfit and prices.
-6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and
-   Glow Squid Night Light. The night light's eyes, spots and tentacle tips glow, and `local_lighting.json` can give it teal light.
+6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt and Picture Book.
+   The Glow Squid Night Light has its maps, and `local_lighting.json` can give it teal light.
    The candle flame and the Chamberstick's dish need a look too.
 
 ## Still to decide
