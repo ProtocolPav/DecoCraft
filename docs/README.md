@@ -15,8 +15,8 @@ Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/Dec
   does that instead, and you **sneak** to take things out.
 - **Breaking a block** drops everything that was in or on it. The only exception is what's inside the Cooking Pot.
 - **Items a block doesn't use** do nothing to it.
-- **Tooltips** say what clicking a block does. Blocks from a seasonal set have a second, coloured line with the season.
-- **Light** goes from 0 to 15. A torch is 14, and a single candle is 3.
+- **Tooltips** say what clicking a block does. A yearly collectible, like the Snow Globe, has its season on a second, coloured line.
+- **Light** goes from 0 to 15. A torch is 14.
 
 ## Adding a set
 1. Copy the layout of a set's page into `sets/<name>.md`, with a `###` section for each block.

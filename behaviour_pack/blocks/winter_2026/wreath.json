@@ -75,7 +75,6 @@
 				"conditions": [
 					{
 						"allowed_faces": [
-							"up",
 							"north",
 							"south",
 							"east",

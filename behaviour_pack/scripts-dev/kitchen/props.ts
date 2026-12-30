@@ -83,18 +83,7 @@ export interface Build {
     steps: string[];
 }
 
-/** Candles that are filled in order, lit together, and put out before they come off. */
-export interface Candles {
-    kind: "candles";
-    spots: string[];
-    lit: string;
-    /** Candle item to value. */
-    candles: Record<string, string>;
-    /** What the block itself drops, because it has no item of its own. */
-    base: string;
-}
-
-export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake | Build | Candles;
+export type Prop = Counter | Holder | Cycle | Slots | Herbs | Decorate | Shake | Build;
 
 export const EMPTY = "empty";
 export const POT = "decocraft:cooking_pot";

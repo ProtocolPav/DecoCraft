@@ -30,13 +30,6 @@ export const WINTER_2026: Record<string, Prop> = {
             { state: "decocraft:bow", item: "minecraft:red_wool" },
         ],
     },
-    "decocraft:candle_wreath": {
-        kind: "candles",
-        spots: ["decocraft:candle_1", "decocraft:candle_2", "decocraft:candle_3", "decocraft:candle_4"],
-        lit: "decocraft:lit",
-        candles: { "minecraft:candle": "plain", "minecraft:red_candle": "red", "minecraft:white_candle": "white", "minecraft:green_candle": "green" },
-        base: "decocraft:wreath",
-    },
     "decocraft:gingerbread_castle": {
         kind: "build",
         state: "decocraft:stage",

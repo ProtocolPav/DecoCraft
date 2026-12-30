@@ -3,7 +3,6 @@ import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
 import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./props";
 import { interactHerbs } from "./herbs";
-import { interactCandles } from "../winter_2026/candles";
 import { FLOWER_POT, moveToPot, takeFromPot } from "../winter_2026/potting";
 import { nearestSlots } from "./slots";
 
@@ -38,7 +37,6 @@ export function interact(prop: Prop, block: Block, player: Player, at?: Vector3)
         case "slots": return slots(prop, block, player, held, at);
         case "decorate": return decorate(prop, block, player, held);
         case "build": return build(prop, block, player, held);
-        case "candles": return interactCandles(prop, block, player, held);
         case "shake": return shake(prop, block, held);
         case "herbs": return interactHerbs(block, player, held);
     }

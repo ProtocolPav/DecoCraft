@@ -16,10 +16,8 @@ const catalog = json(`${BP}/item_catalog/crafting_item_catalog.json`)["minecraft
     .flatMap((c) => c.groups).flatMap((g) => g.items);
 const geometry = new Map(files(`${RP}/models`).flatMap((f) => json(f)["minecraft:geometry"]).map((g) => [g.description.identifier, g]));
 
-// Files of Minecraft's own that we give a name of ours: it has the lit candles only as part of a list
-const VANILLA_FILES = /^textures\/blocks\/candles\/((red|white|green)_)?candle(_lit)?$/;
 for (const [name, { textures }] of [...Object.entries(terrain), ...Object.entries(icons)])
-    need(existsSync(`${RP}/${textures}.png`) || VANILLA_FILES.test(textures), `${name}: no texture at ${textures}.png`);
+    need(existsSync(`${RP}/${textures}.png`), `${name}: no texture at ${textures}.png`);
 
 for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_textures.json`))
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);

@@ -6,12 +6,6 @@
 		"blend_frames": false
 	},
 	{
-		"flipbook_texture": "textures/blocks/winter_2026/candle_flame",
-		"atlas_tile": "decocraft:candle_flame",
-		"ticks_per_frame": 4,
-		"blend_frames": false
-	},
-	{
 		"flipbook_texture": "textures/blocks/winter_2026/twinkle_a",
 		"atlas_tile": "decocraft:twinkle_a",
 		"ticks_per_frame": 14,

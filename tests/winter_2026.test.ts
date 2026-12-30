@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { BlockPermutation, component, handlers, setup, timers } from "./minecraft";
+import { setup, timers } from "./minecraft";
 
 const PARTS = [["red_baubles", "sweet_berries"], ["gold_baubles", "gold_nugget"], ["lights", "glow_berries"], ["star", "gold_ingot"]];
 
@@ -105,41 +105,12 @@ test("the stocking can be filled and dyed", () => {
     expect(s.smash()).toEqual({ "minecraft:coal": 1 });
 });
 
-describe("the wreath", () => {
-    test("lies down on top of a block, and hangs on its sides", () => {
-        for (const [face, id] of [["up", "decocraft:candle_wreath"], ["north", "decocraft:wreath"]]) {
-            const event = { permutationToPlace: BlockPermutation.resolve("decocraft:wreath", { "minecraft:block_face": face }) };
-            component.beforeOnPlayerPlace(event);
-            expect(event.permutationToPlace.type.id).toBe(id);
-        }
-    });
-    test("is laid down after all if the game placed the hanging one", () => {
-        const s = setup("decocraft:wreath", { "minecraft:block_face": "up" });
-        handlers.placed({ block: s.block, player: s.player });
-        expect(s.block.typeId).toBe("decocraft:candle_wreath");
-    });
-    test("takes up to 4 candles in any mix, and gives the same ones back", () => {
-        const s = setup("decocraft:candle_wreath");
-        s.player.hold("minecraft:flint_and_steel");
-        s.click(); // nothing to light
-        expect(s.state("lit")).toBe(false);
-        for (const c of ["red_candle", "candle", "red_candle", "green_candle", "white_candle"]) { s.player.hold(`minecraft:${c}`); s.click(); }
-        expect([1, 2, 3, 4].map((i) => s.state(`candle_${i}`))).toEqual(["red", "plain", "red", "green"]);
-        s.player.hold("minecraft:flint_and_steel");
+test("the wreath takes berries and a bow", () => {
+    const s = setup("decocraft:wreath");
+    for (const [state, item] of [["berries", "minecraft:sweet_berries"], ["bow", "minecraft:red_wool"]]) {
+        s.player.hold(item);
         s.click();
-        expect(s.state("lit")).toBe(true);
-        expect(s.smash()).toEqual({ "decocraft:wreath": 1, "minecraft:red_candle": 2, "minecraft:candle": 1, "minecraft:green_candle": 1 });
-        s.player.hold();
-        s.click(); // only puts them out
-        expect([s.state("lit"), s.state("candle_4")]).toEqual([false, "green"]);
-        for (let i = 0; i < 5; i++) s.click();
-        expect(s.player.count("minecraft:red_candle")).toBe(2);
-        expect(s.state("candle_1")).toBe("none");
-    });
-    test("doesn't take other candles", () => {
-        const s = setup("decocraft:candle_wreath");
-        s.player.hold("minecraft:cyan_candle");
-        s.click();
-        expect(s.player.count("minecraft:cyan_candle")).toBe(1);
-    });
+        expect(s.state(state)).toBe(true);
+    }
+    expect(s.smash()).toEqual({ "minecraft:sweet_berries": 1, "minecraft:red_wool": 1 });
 });

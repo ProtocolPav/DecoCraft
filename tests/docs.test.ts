@@ -17,7 +17,6 @@ function itemsFor(prop: Prop): string[] {
         case "slots": return prop.item ? [prop.item] : [];
         case "decorate": return prop.parts.map((p) => p.item);
         case "build": return prop.steps;
-        case "candles": return Object.keys(prop.candles);
         default: return [];
     }
 }

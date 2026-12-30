@@ -39,21 +39,11 @@ Unless it says otherwise, a block stands on anything, faces you when you place i
 - **States:** `colour`, which is red or green; `contents`, which is empty, stuffed or coal
 
 ### Wreath
-`decocraft:wreath` on a wall, and `decocraft:candle_wreath` when it's lying on top of a block
-
-On a wall:
-- **Click with** sweet berries for berries, and red wool for a bow. You can walk through it.
+`decocraft:wreath`
+- **Goes** on walls. You can walk through it.
+- **Click with** sweet berries for berries, and red wool for a bow.
 - **Empty hand:** takes the last one off.
 - **States:** `berries` and `bow`, true or false
-
-On top of a block:
-- **Click with** a candle, red candle, white candle or green candle: adds it, up to 4 in any mix.
-- **Flint and steel:** lights them all. It doesn't wear down.
-- **Empty hand:** puts them out if they're lit, otherwise takes the last one off.
-- **Drops** the wreath and its candles.
-- **Light:** 3 for each lit candle, up to 12
-- **States:** `candle_1`, `candle_2`, `candle_3` and `candle_4`, which are none, plain, red, white or green; `lit`, true or
-  false
 
 ### Gingerbread Castle
 `decocraft:gingerbread_castle`

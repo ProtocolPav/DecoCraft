@@ -14,7 +14,6 @@ describe("every prop", () => {
             }
             if (prop.kind === "decorate") for (const s of [...prop.parts.map((p) => p.state), ...(prop.lights ? [prop.lights.lit] : [])]) expect(states[s]).toEqual([false, true]);
             if (prop.kind === "build") expect(states[prop.state]).toEqual([...prop.steps.keys(), prop.steps.length]);
-            if (prop.kind === "candles") for (const s of prop.spots) expect(states[s]).toEqual(["none", ...Object.values(prop.candles)]);
             if (prop.kind === "cycle") expect([...states[prop.state]].sort()).toEqual([...prop.values].sort());
             if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
         }
