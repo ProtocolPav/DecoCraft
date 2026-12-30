@@ -60,14 +60,14 @@
 			"name": "Bargain",
 			"stock": 1,
 			"trades": [
-				{ "sells": "8 tea_towel", "for": "1 cake", "price": "64 slime_ball", "odds": 2 },
-				{ "sells": "8 mugs", "for": "16 honey_bottle", "price": "16 dragon_breath", "odds": 2 },
-				{ "sells": "8 plate_stack", "for": "64 chorus_fruit", "price": "32 pufferfish", "odds": 2 },
-				{ "sells": "8 spice_jars", "for": "64 blaze_powder", "price": "32 magma_cream", "odds": 2 },
-				{ "sells": "16 onions", "for": "64 pumpkin_pie", "price": "8 poisonous_potato", "odds": 2 },
-				{ "sells": "16 garlic", "for": "64 rotten_flesh", "price": "16 ghast_tear", "odds": 2 },
-				{ "sells": "4 fruit_bowl", "for": "8 golden_apple", "price": "32 glistering_melon_slice", "odds": 2 },
-				{ "sells": "8 oil_lamp", "for": "64 golden_carrot", "price": "1 nether_star", "odds": 1 }
+				{ "sells": "8 tea_towel", "for": ["1 cake", "16 slime_ball", "8 honey_bottle"], "odds": 2 },
+				{ "sells": "8 mugs", "for": ["8 honey_bottle", "4 dragon_breath", "16 cocoa_beans"], "odds": 2 },
+				{ "sells": "8 plate_stack", "for": ["8 pufferfish", "16 chorus_fruit", "1 rabbit_stew"], "odds": 2 },
+				{ "sells": "8 spice_jars", "for": ["16 blaze_powder", "8 magma_cream", "8 fermented_spider_eye"], "odds": 2 },
+				{ "sells": "16 onions", "for": ["8 pumpkin_pie", "2 poisonous_potato", "32 baked_potato"], "odds": 2 },
+				{ "sells": "16 garlic", "for": ["32 rotten_flesh", "4 ghast_tear", "4 phantom_membrane"], "odds": 2 },
+				{ "sells": "4 fruit_bowl", "for": ["2 golden_apple", "16 glistering_melon_slice", "32 glow_berries"], "odds": 2 },
+				{ "sells": "4 oil_lamp", "for": ["16 golden_carrot", "1 nether_star", "32 glowstone_dust"], "odds": 1 }
 			]
 		}
 	]

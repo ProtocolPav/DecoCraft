@@ -3,7 +3,8 @@
 //
 // Each slot shows one of its trades per visit, picked at random:
 //   sells   how many of which DecoCraft block or item, e.g. "2 mugs"
-//   for     the material he wants, e.g. "4 clay_ball", or "4-6 clay_ball" to have him pick a number each visit
+//   for     the material he wants, e.g. "4 clay_ball", or "4-6 clay_ball" to have him pick a number each visit.
+//           A list like ["1 cake", "16 slime_ball"] has him crave one of them each visit, all equally likely
 //   price   what it costs on top, for the whole slot or for one trade
 //   stock   how often it can be bought per visit, for the whole slot or for one trade
 //   odds    how likely it is compared with the rest of its slot (1 if left out)
@@ -22,6 +23,9 @@ function item(text, namespace, where) {
     return { item: `${namespace}:${id}`, quantity: max ? { min: +min, max: +max } : +min };
 }
 
+const wanted = (text, where) =>
+    Array.isArray(text) ? { choice: text.map((t) => item(t, "minecraft", where)) } : item(text, "minecraft", where);
+
 let stale = 0;
 for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
     const set = basename(file, ".json");
@@ -32,7 +36,7 @@ for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
             const where = `${file}, ${slot.name}`;
             const price = trade.price ?? slot.price;
             const row = {
-                wants: [item(trade.for, "minecraft", where), ...(price ? [item(price, "minecraft", where)] : [])],
+                wants: [wanted(trade.for, where), ...(price ? [item(price, "minecraft", where)] : [])],
                 gives: [item(trade.sells, "decocraft", where)],
                 max_uses: trade.stock ?? slot.stock,
                 trader_exp: 0,

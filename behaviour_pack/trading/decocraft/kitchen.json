@@ -701,12 +701,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:cake",
-									"quantity": 1
-								},
-								{
-									"item": "minecraft:slime_ball",
-									"quantity": 64
+									"choice": [
+										{
+											"item": "minecraft:cake",
+											"quantity": 1
+										},
+										{
+											"item": "minecraft:slime_ball",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:honey_bottle",
+											"quantity": 8
+										}
+									]
 								}
 							],
 							"gives": [
@@ -722,12 +730,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:cake",
-									"quantity": 1
-								},
-								{
-									"item": "minecraft:slime_ball",
-									"quantity": 64
+									"choice": [
+										{
+											"item": "minecraft:cake",
+											"quantity": 1
+										},
+										{
+											"item": "minecraft:slime_ball",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:honey_bottle",
+											"quantity": 8
+										}
+									]
 								}
 							],
 							"gives": [
@@ -743,12 +759,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:honey_bottle",
-									"quantity": 16
-								},
-								{
-									"item": "minecraft:dragon_breath",
-									"quantity": 16
+									"choice": [
+										{
+											"item": "minecraft:honey_bottle",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:dragon_breath",
+											"quantity": 4
+										},
+										{
+											"item": "minecraft:cocoa_beans",
+											"quantity": 16
+										}
+									]
 								}
 							],
 							"gives": [
@@ -764,12 +788,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:honey_bottle",
-									"quantity": 16
-								},
-								{
-									"item": "minecraft:dragon_breath",
-									"quantity": 16
+									"choice": [
+										{
+											"item": "minecraft:honey_bottle",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:dragon_breath",
+											"quantity": 4
+										},
+										{
+											"item": "minecraft:cocoa_beans",
+											"quantity": 16
+										}
+									]
 								}
 							],
 							"gives": [
@@ -785,12 +817,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:chorus_fruit",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:pufferfish",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:pufferfish",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:chorus_fruit",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:rabbit_stew",
+											"quantity": 1
+										}
+									]
 								}
 							],
 							"gives": [
@@ -806,12 +846,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:chorus_fruit",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:pufferfish",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:pufferfish",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:chorus_fruit",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:rabbit_stew",
+											"quantity": 1
+										}
+									]
 								}
 							],
 							"gives": [
@@ -827,12 +875,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:blaze_powder",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:magma_cream",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:blaze_powder",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:magma_cream",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:fermented_spider_eye",
+											"quantity": 8
+										}
+									]
 								}
 							],
 							"gives": [
@@ -848,12 +904,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:blaze_powder",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:magma_cream",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:blaze_powder",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:magma_cream",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:fermented_spider_eye",
+											"quantity": 8
+										}
+									]
 								}
 							],
 							"gives": [
@@ -869,12 +933,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:pumpkin_pie",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:poisonous_potato",
-									"quantity": 8
+									"choice": [
+										{
+											"item": "minecraft:pumpkin_pie",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:poisonous_potato",
+											"quantity": 2
+										},
+										{
+											"item": "minecraft:baked_potato",
+											"quantity": 32
+										}
+									]
 								}
 							],
 							"gives": [
@@ -890,12 +962,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:pumpkin_pie",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:poisonous_potato",
-									"quantity": 8
+									"choice": [
+										{
+											"item": "minecraft:pumpkin_pie",
+											"quantity": 8
+										},
+										{
+											"item": "minecraft:poisonous_potato",
+											"quantity": 2
+										},
+										{
+											"item": "minecraft:baked_potato",
+											"quantity": 32
+										}
+									]
 								}
 							],
 							"gives": [
@@ -911,12 +991,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:rotten_flesh",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:ghast_tear",
-									"quantity": 16
+									"choice": [
+										{
+											"item": "minecraft:rotten_flesh",
+											"quantity": 32
+										},
+										{
+											"item": "minecraft:ghast_tear",
+											"quantity": 4
+										},
+										{
+											"item": "minecraft:phantom_membrane",
+											"quantity": 4
+										}
+									]
 								}
 							],
 							"gives": [
@@ -932,12 +1020,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:rotten_flesh",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:ghast_tear",
-									"quantity": 16
+									"choice": [
+										{
+											"item": "minecraft:rotten_flesh",
+											"quantity": 32
+										},
+										{
+											"item": "minecraft:ghast_tear",
+											"quantity": 4
+										},
+										{
+											"item": "minecraft:phantom_membrane",
+											"quantity": 4
+										}
+									]
 								}
 							],
 							"gives": [
@@ -953,12 +1049,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:golden_apple",
-									"quantity": 8
-								},
-								{
-									"item": "minecraft:glistering_melon_slice",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:golden_apple",
+											"quantity": 2
+										},
+										{
+											"item": "minecraft:glistering_melon_slice",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:glow_berries",
+											"quantity": 32
+										}
+									]
 								}
 							],
 							"gives": [
@@ -974,12 +1078,20 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:golden_apple",
-									"quantity": 8
-								},
-								{
-									"item": "minecraft:glistering_melon_slice",
-									"quantity": 32
+									"choice": [
+										{
+											"item": "minecraft:golden_apple",
+											"quantity": 2
+										},
+										{
+											"item": "minecraft:glistering_melon_slice",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:glow_berries",
+											"quantity": 32
+										}
+									]
 								}
 							],
 							"gives": [
@@ -995,18 +1107,26 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:golden_carrot",
-									"quantity": 64
-								},
-								{
-									"item": "minecraft:nether_star",
-									"quantity": 1
+									"choice": [
+										{
+											"item": "minecraft:golden_carrot",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:nether_star",
+											"quantity": 1
+										},
+										{
+											"item": "minecraft:glowstone_dust",
+											"quantity": 32
+										}
+									]
 								}
 							],
 							"gives": [
 								{
 									"item": "decocraft:oil_lamp",
-									"quantity": 8
+									"quantity": 4
 								}
 							],
 							"max_uses": 1,
