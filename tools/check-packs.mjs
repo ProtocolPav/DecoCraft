@@ -50,6 +50,8 @@ for (const file of files(`${BP}/blocks`)) {
     for (const { texture } of Object.values(components["minecraft:material_instances"])) need(terrain[texture], `${id}: no texture called ${texture}`);
     need(sounds[id], `${id}: no sound in blocks.json`);
     need(lang.has(`tile.${id}.name`), `${id}: no name in en_US.lang`);
+    if (components["decocraft:prop"] && description.menu_category.category !== "none")
+        need(lang.has(`tile.${id}.tooltip`), `${id}: can be clicked, but has no tooltip saying so in en_US.lang`);
     if (description.menu_category.category !== "none") need(catalog.includes(id), `${id}: missing from the item catalog`);
 
     // The 30x30x30 pixel limit for custom models
@@ -63,6 +65,10 @@ for (const file of files(`${BP}/items`)) {
     need(lang.has(`item.${description.identifier}`), `${description.identifier}: no name in en_US.lang`);
     const { block } = components["minecraft:block_placer"] ?? {};
     if (block) need(ids.has(block), `${description.identifier}: places ${block}, which doesn't exist`);
+}
+for (const key of lang) {
+    const id = key.match(/^(?:tile|item)\.(decocraft:[a-z_]+)\.(?:name|tooltip)$/)?.[1];
+    if (id) need(ids.has(id), `en_US.lang: ${key} is for something that doesn't exist`);
 }
 for (const id of catalog) need(ids.has(id), `item catalog: ${id} doesn't exist`);
 need(permutations < 65536 / 2, `${permutations} permutations, over half of what a world should have`);
