@@ -6,6 +6,8 @@ Every block DecoCraft has, set by set: where it goes, what clicking it does, wha
 |---|---|---|---|
 | [Winter 2026](sets/winter-2026.md) | 7 | v1.3.0 | Seasonal, on sale until the end of February 2027 |
 
+The Kitchen set was in v1.0.0 to v1.3.0. Since v2.0.0 it's on its own branch, `drop/kitchen`, until it's ready to come back.
+
 Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/DecoCraft/labels/theme).
 
 ## Rules every block follows
