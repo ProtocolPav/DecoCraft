@@ -8,7 +8,8 @@ labels: theme
 <!-- A sentence or two: what is it, and what would you build with it? -->
 
 ## Block ideas
-<!-- Small props that fit vanilla, not full blocks. If one could do something when clicked, say what. -->
+<!-- Ornaments that fit vanilla, not full blocks: see docs/rules.md. If one could do something when clicked, say what.
+     Say where it goes if it doesn't stand on a block: on walls, on ceilings or planted. -->
 - [ ] 
 - [ ] 
 - [ ] 

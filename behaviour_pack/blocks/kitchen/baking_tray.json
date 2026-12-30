@@ -78,7 +78,28 @@
 			"minecraft:movable": {
 				"movement_type": "popped"
 			},
-			"decocraft:prop": {}
+			"decocraft:prop": {},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "no_reaction"
+					}
+				]
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"minecraft:chest_obstruction": {
+				"obstruction_rule": "never"
+			},
+			"decocraft:ornament": {
+				"goes": "standing"
+			}
 		},
 		"permutations": [
 			{

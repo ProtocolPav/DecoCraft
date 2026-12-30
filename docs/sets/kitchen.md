@@ -1,7 +1,7 @@
 # Kitchen
 The first set: 23 blocks for a lived-in kitchen. Permanent, and sold by the Peddler since v1.2.0.
 
-Unless it says otherwise, a block stands on anything, faces you when you place it, and gives no light.
+Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 
 ## Stack them up
 ### Mug

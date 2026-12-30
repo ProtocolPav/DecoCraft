@@ -5,7 +5,7 @@ on sale until the end of February 2027. After that it's retired, but blocks that
 Not released yet. It's on the `drop/winter-2026` branch. Until 28 February 2027, two out of three of the Peddler's visits are
 with this set, in his winter clothes. The prices are in `behaviour_pack/trading-dev/winter_2026.json`.
 
-Unless it says otherwise, a block stands on anything, faces you when you place it, and gives no light.
+Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
 
 ### Snow Globe
 `decocraft:snow_globe_2026`. This year's collectible: every winter gets a new globe with one scene of its own. The Peddler has it on

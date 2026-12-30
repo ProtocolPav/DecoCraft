@@ -1,0 +1,42 @@
+# Rules for every block
+DecoCraft makes **ornaments**, not building blocks. An ornament is there to be looked at and clicked. Apart from that, the
+world takes no notice of it: nothing builds on it, sticks to it, piles up on it or flows around it.
+
+These rules are strict, for every set, old and new. `bun run check` fails if a block breaks one it can check. If a block
+really needs an exception, agree on it first and write it down here.
+
+## It's decorative
+- It's a small prop. No full blocks, cupboards or furniture you could build a wall from.
+- Clicking it only changes how it looks. It doesn't craft, store, power or give anything that wasn't put in.
+- It looks like it belongs in Minecraft: Minecraft's own textures where they fit, and simple shapes.
+
+## The world ignores it
+| | Rule | Set with |
+|---|---|---|
+| **Placing** | Nothing can be placed on or against it, sneaking or not. Items it uses still work. | `scripts-dev/ornaments.ts`, for every `decocraft:` block |
+| **Snow and rain** | Snow never piles up on it or in it, and rain falls through. | `precipitation_interactions`: `none` |
+| **Water** | It can be waterlogged. Flowing water goes through and leaves it standing. | `liquid_detection`: `can_contain_liquid`, `no_reaction` |
+| **Fences, walls and panes** | They don't connect to it. | `connection_rule`: `none` |
+| **Chests** | One below it always opens. | `chest_obstruction`: `never` |
+| **Pistons** | They pop it off. | `movable`: `popped` |
+| **Light** | It doesn't block any. It can give some. | `light_dampening`: 0 |
+| **Fire and redstone** | It doesn't catch fire from its neighbours or carry power. | no `flammable` or `redstone_conductivity` |
+
+## Where it goes
+Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
+
+| `goes` | Where | When what it's on is gone |
+|---|---|---|
+| `standing` | On top of any block. Not in mid-air, on a liquid or on another ornament. | It stays, so that builders can take the block away |
+| `wall` | The side of a block, never the floor or ceiling | It pops off |
+| `wall_or_floor` | The side or the top of a block | It pops off |
+| `ceiling` | The underside of a block | It pops off |
+| `planted` | On top of soil, like a flower: a list of blocks | It pops off |
+
+- Except for `standing`, the `placement_filter` does the work, and has to match. Name each face: `side` and `all` don't work.
+- Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
+- It faces the player who places it, or away from its wall.
+
+## The rest
+- Breaking it gives back everything that was put in or on it.
+- What a click does follows the [rules in the block log](README.md#rules-every-block-follows).

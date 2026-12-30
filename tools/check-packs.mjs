@@ -1,4 +1,5 @@
 // Catches the mistakes Minecraft only reports in its content log, as an invisible block or a missing texture.
+import { isDeepStrictEqual } from "node:util";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -26,6 +27,20 @@ for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_tex
 const VANILLA = new Set(["flattened_dirt", "flower_pot", "gold_block", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
     "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
 
+// The rules in docs/rules.md: everything is an ornament, which the world around it takes no notice of
+const ORNAMENT = {
+    "minecraft:precipitation_interactions": { precipitation_behavior: "none" },
+    "minecraft:liquid_detection": { detection_rules: [{ liquid_type: "water", can_contain_liquid: true, on_liquid_touches: "no_reaction" }] },
+    "minecraft:connection_rule": { accepts_connections_from: "none" },
+    "minecraft:chest_obstruction": { obstruction_rule: "never" },
+    "minecraft:movable": { movement_type: "popped" },
+    "minecraft:light_dampening": 0,
+};
+const NOT_FOR_ORNAMENTS = ["minecraft:flammable", "minecraft:replaceable", "minecraft:redstone_conductivity", "minecraft:crafting_table"];
+const WALLS = ["east", "north", "south", "west"];
+/** The faces a block can be placed on for each value of "goes". A standing block has no filter: the script checks it. */
+const GOES = { standing: undefined, wall: WALLS, wall_or_floor: [...WALLS, "up"].sort(), ceiling: ["down"], planted: ["up"] };
+
 let permutations = 0;
 const ids = new Set();
 for (const file of files(`${BP}/blocks`)) {
@@ -43,6 +58,16 @@ for (const file of files(`${BP}/blocks`)) {
     for (const { allowed_faces = [] } of components["minecraft:placement_filter"]?.conditions ?? [])
         for (const face of allowed_faces)
             need(["up", "down", "north", "south", "east", "west"].includes(face), `${id}: can't be placed on "${face}", name each face instead`);
+
+    for (const [name, value] of Object.entries(ORNAMENT))
+        need(isDeepStrictEqual(components[name], value), `${id}: ${name} has to be ${JSON.stringify(value)}, see docs/rules.md`);
+    for (const name of NOT_FOR_ORNAMENTS) need(!components[name], `${id}: an ornament can't have ${name}, see docs/rules.md`);
+    const goes = components["decocraft:ornament"]?.goes;
+    need(goes in GOES, `${id}: decocraft:ornament has to say where it goes: ${Object.keys(GOES).join(", ")}`);
+    const filter = components["minecraft:placement_filter"]?.conditions;
+    need((filter?.length ?? 0) <= 1 && isDeepStrictEqual(filter?.[0].allowed_faces?.toSorted(), GOES[goes]), `${id}: its placement filter doesn't match "${goes}"`);
+    need(!!filter?.[0].block_filter === (goes === "planted"), `${id}: only planted blocks are picky about the block they're on`);
+    need(!goes?.startsWith("wall") || description.traits?.["minecraft:placement_position"], `${id}: needs the placement_position trait to face away from its wall`);
 
     const geo = components["minecraft:geometry"];
     const model = geometry.get(geo.identifier);

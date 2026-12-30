@@ -12,6 +12,7 @@ for (const file of readdirSync("behaviour_pack/blocks", { recursive: true }) as 
         for (const s of trait.enabled_states) states[s] = s.endsWith("block_face") ? ["up", "north", "south", "east", "west"] : ["north", "south", "east", "west"];
     blocks.set(description.identifier, states);
 }
+const VANILLA_BLOCKS = new Set(["dirt", "torch", "red_wool", "cake", "flower_pot", "white_carpet"].map((id) => `minecraft:${id}`));
 const STACK: Record<string, number> = { "minecraft:cake": 1, "minecraft:egg": 16, "minecraft:bucket": 16, "minecraft:water_bucket": 1, "minecraft:mushroom_stew": 1, "minecraft:rabbit_stew": 1 };
 
 class BlockPermutation {
@@ -74,6 +75,8 @@ export class Block {
     setType(id: string) { this.permutation = BlockPermutation.resolve(id); }
 }
 export const handlers: Record<string, any> = {};
+/** By name, and the one that handles clicks on its own. */
+export const components: Record<string, any> = {};
 export let component: any;
 const event = (name: string) => {
     const all: any[] = [];
@@ -103,11 +106,14 @@ export const world = { gameRules: { doTileDrops: true, doMobSpawning: true },
     getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
 
 mock.module("@minecraft/server", () => ({
+    BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
     BlockPermutation, ItemStack, Player, system, world, GameMode: { Creative: "Creative", Survival: "Survival" },
     EntityComponentTypes: { Inventory: "minecraft:inventory" },
 }));
 await import("../behaviour_pack/scripts-dev/main");
-handlers.startup({ blockComponentRegistry: { registerCustomComponent: (_: string, c: any) => { component = c; } } });
+handlers.startup({ blockComponentRegistry: { registerCustomComponent: (name: string, c: any) => { components[name] = c; } } });
+
+component = components["decocraft:prop"];
 
 export function setup(id: string, states: Record<string, Value> = {}, mode?: string) {
     const dimension = new Dimension();
@@ -118,6 +124,7 @@ export function setup(id: string, states: Record<string, Value> = {}, mode?: str
         const e = { block, player, faceLocation, itemStack: player.items[0], isFirstEvent: true, cancel: false };
         handlers.interact(e);
         if (!e.cancel) component.onPlayerInteract(e);
+        return e;
     };
     const smash = () => {
         component.onBreak({ block, dimension, brokenBlockPermutation: block.permutation, entitySource: player });

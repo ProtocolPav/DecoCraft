@@ -1,5 +1,5 @@
 import { system, world } from "@minecraft/server";
-import { BUCKETS, HERB_BLOCK, POT, PROPS } from "./props";
+import { HERB_BLOCK, PROPS } from "./props";
 import { interact } from "./interact";
 import { placeHerb, repairHerb } from "./herbs";
 import { dropContents } from "./drops";
@@ -18,18 +18,6 @@ export default function registerKitchen() {
             onBreak(event) {
                 dropContents(event);
             },
-        });
-    });
-
-    // Buckets don't reach onPlayerInteract reliably (the game skips it for empty ones), so the pot listens for them here
-    world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
-        if (event.block.typeId !== POT || !event.itemStack || !BUCKETS.has(event.itemStack.typeId)) return;
-        if (event.player.isSneaking) return;
-        event.cancel = true;
-        if (!event.isFirstEvent) return;
-        const { block, player, faceLocation } = event;
-        system.run(() => {
-            if (block.isValid && block.typeId === POT) interact(PROPS[POT], block, player, faceLocation);
         });
     });
 

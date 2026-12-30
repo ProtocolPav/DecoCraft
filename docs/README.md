@@ -10,6 +10,7 @@ Every block DecoCraft has, set by set: where it goes, what clicking it does, wha
 Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/DecoCraft/labels/theme).
 
 ## Rules every block follows
+These are about clicking. How blocks behave in the world, and where they can go, is in the **[rules for every block](rules.md)**.
 - **Click with an item** to add it. In Survival it's used up, in Creative it isn't.
 - **Click with an empty hand** to take the last thing back. If a block has something to open, close or switch, an empty hand
   does that instead, and you **sneak** to take things out.
@@ -19,9 +20,10 @@ Ideas for more sets are in the [theme issues](https://github.com/ProtocolPav/Dec
 - **Light** goes from 0 to 15. A torch is 14.
 
 ## Adding a set
-1. Copy the layout of a set's page into `sets/<name>.md`, with a `###` section for each block.
-2. Add the set to the table above.
-3. When something changes later, change the block's section and add a line to the page's **History**.
+1. Read the [rules for every block](rules.md). They're strict.
+2. Copy the layout of a set's page into `sets/<name>.md`, with a `###` section for each block.
+3. Add the set to the table above.
+4. When something changes later, change the block's section and add a line to the page's **History**.
 
 `bun run check` fails if a block has no section here, or if its section leaves out one of its states or an item that can be
 used on it.

@@ -43,6 +43,7 @@ bun run check    # types, models, packs and interactions
 bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 ```
 
+- **[The rules for every block](docs/rules.md)** are strict: what makes something an ornament, and where it can go.
 - **Models and textures** come from `behaviour_pack/blockbench`. Edit them in Blockbench, then run `bun run models`.
   Every cube has to be in a group, and each group becomes a part that a block can show or hide.
   For plain materials, use Minecraft's own textures, so that blocks fit in with any texture pack: name the texture in

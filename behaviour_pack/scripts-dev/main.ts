@@ -1,6 +1,7 @@
 import registerKitchen from "./kitchen";
+import registerOrnaments from "./ornaments";
 import registerPeddler from "./peddler/visits";
-import { PROPS } from "./kitchen/props";
 
 registerKitchen();
+registerOrnaments();
 registerPeddler();
