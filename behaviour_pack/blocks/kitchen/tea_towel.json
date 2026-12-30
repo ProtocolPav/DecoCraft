@@ -55,7 +55,7 @@
 				"explosion_resistance": 0.1
 			},
 			"minecraft:destruction_particles": {
-				"texture": "wool",
+				"texture": "wool_colored_white",
 				"particle_count": 40
 			},
 			"minecraft:light_dampening": 0,
@@ -67,7 +67,10 @@
 					{
 						"allowed_faces": [
 							"up",
-							"side"
+							"north",
+							"south",
+							"east",
+							"west"
 						]
 					}
 				]

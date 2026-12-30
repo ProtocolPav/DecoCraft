@@ -32,6 +32,11 @@ for (const file of files(`${BP}/blocks`)) {
     permutations += Object.values(states).reduce((n, values) => n * values.length, 1);
     for (const [s, values] of Object.entries(states)) need(values.length <= 16, `${id}: ${s} has more than 16 values`);
 
+    // Mojang's documentation also lists "side" and "all", but the tea towel went missing in 26.70 when it used "side"
+    for (const { allowed_faces = [] } of components["minecraft:placement_filter"]?.conditions ?? [])
+        for (const face of allowed_faces)
+            need(["up", "down", "north", "south", "east", "west"].includes(face), `${id}: can't be placed on "${face}", name each face instead`);
+
     const geo = components["minecraft:geometry"];
     const model = geometry.get(geo.identifier);
     need(model, `${id}: no geometry called ${geo.identifier}`);
