@@ -1,0 +1,7 @@
+{
+	"format_version": "1.21.30",
+	"minecraft:texture_set": {
+		"color": "cuddly_cheeky_bugger",
+		"metalness_emissive_roughness_subsurface": "cuddly_cheeky_bugger_mers"
+	}
+}

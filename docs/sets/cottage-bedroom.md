@@ -1,8 +1,8 @@
 # Cottage Bedroom
-**Goodnight:** the last ten minutes before you sleep. A set of 13 blocks for small bedrooms, from
+**Goodnight:** the last ten minutes before you sleep. A set of 19 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light and Dream Charm have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -33,10 +33,36 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 - **Empty hand:** turns the page: closed, a creeper, a dragon, and a villager asleep at the end.
 - **States:** `page`, which is closed, creeper, dragon or end
 
-### Cuddly Toy
-`decocraft:cuddly_toy`. A floppy plush sitting up, with stitches and button eyes.
-- **Empty hand:** changes the animal: a panda, a fox, an axolotl or a baby creeper.
-- **States:** `animal`, which is panda, fox, axolotl or creeper
+## Cuddly Toys
+Seven blocks, one for each toy, so that you can collect them and put them next to each other. They belong on the bed too.
+- **Clicking** does nothing, so they have no states and no tooltip.
+- **Look:** they face you with a big head and their feet out, in the exact colours of Minecraft's own. Each one has a tiny label sewn
+  in at the side: flat, one pixel wide and two tall, purple over yellow like Minecraft's wool. It's the same on all of
+  them, and the colours aren't those of a country's flag.
+- **Vibrant Visuals:** cloth all over, dull and soft like wool. Only the eyes of the fox, the axolotl, the bee and the Cheeky Bugger
+  shine. Nothing glows.
+
+### Cuddly Panda
+`decocraft:cuddly_panda`
+
+### Cuddly Fox
+`decocraft:cuddly_fox`
+
+### Cuddly Axolotl
+`decocraft:cuddly_axolotl`. A pink one. Its gills are flat and see-through around the edges, so it needs `alpha_test`.
+
+### Cuddly Creeper
+`decocraft:cuddly_creeper`. A baby one, with the real creeper's face.
+
+### Cuddly Bee
+`decocraft:cuddly_bee`
+
+### Cuddly Warden
+`decocraft:cuddly_warden`. It has a little heart on its chest. Its horns are flat and see-through around the edges, so it needs
+`alpha_test`.
+
+### Cuddly Cheeky Bugger
+`decocraft:cuddly_cheeky_bugger`. The pink fish from Amethyst's Fishing Bonanza, with its eyebrows, its grin and its little hat.
 
 ## Bedside
 ### Chamberstick
@@ -102,13 +128,13 @@ its candle works like one on its own.
 
 ## Before building
 **Test things on beds in the game first.** A bed is 9 pixels tall and nothing lowers our blocks, so one placed on a bed would
-hover 7 pixels above it. The Pillow, Counting Sheep, Picture Book and Cuddly Toy all belong there. Use a stand-in block to find out:
+hover 7 pixels above it. The Pillow, Counting Sheep, Picture Book and Cuddly Toys all belong there. Use a stand-in block to find out:
 
 1. Can one of our blocks be placed on a bed at all, by sneaking?
 2. Can you still sleep in the bed, and click it, with something on it?
 3. Does moving the block down 7 pixels with `minecraft:transformation` move its outline too?
 
-If all three work, those four get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
+If all three work, all of those get an `on_bed` state, true or false, set when they're placed. What happens when the bed is taken
 away has to be decided too: `standing` blocks stay, which would leave them sunk into whatever comes next. That's a change to
 [the rules](../rules.md), so agree on it first. If the test fails, they only go on full blocks.
 
@@ -116,7 +142,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Picture Book, Cuddly Toy, Glow Squid Night Light | `cycle` | |
+| Picture Book, Glow Squid Night Light | `cycle` | |
+| The seven Cuddly Toys | none, they aren't clicked | |
 | Quilt | `cycle` | Joining: placing, breaking or clicking one looks at the four around it and updates their `joined`. Minecraft's own `minecraft:connection` trait only goes sideways and doesn't know about patterns. A click goes through a whole quilt, up to 64 blocks |
 | Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
@@ -160,7 +187,6 @@ The quilt patterns, book pages, cuddly toys, squid and the allay need textures o
 | Pillow | Stack up to 4 |
 | Counting Sheep | Count up to 4 |
 | Picture Book | Click to turn the page |
-| Cuddly Toy | Click to change the animal |
 | Chamberstick | Add any candle & light it |
 | Glow Squid Night Light | Click to change the light |
 | Midnight Snack | Add up to 2 cookies |
@@ -176,7 +202,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
-| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book · Cuddly Toy for 3 white wool |
+| Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book · each Cuddly Toy for 3 white wool |
 | Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Bedside Clock for 4 gold ingots |
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
@@ -184,7 +210,7 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 ## Building order
 1. The bed test, and what it changes above.
 2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Bedside Clock.
-3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, Cuddly Toy.
+3. The ones with more parts: Quilt, Picture Book, Glow Squid Night Light, Dream Charm, the seven Cuddly Toys.
 4. The most work: Peg Rail, Allay Music Box.
 5. The Peddler's outfit and prices.
 6. Vibrant Visuals for the ones from before: Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book and
