@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 18 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light, Dream Charm and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack, Bedside Clock, Quilt, Picture Book, Glow Squid Night Light, Dream Charm, Allay Music Box and all seven Cuddly Toys have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -93,8 +93,12 @@ its candle works like one on its own.
 
 ### Allay Music Box
 `decocraft:allay_music_box`
+- **Look:** Minecraft's jukebox as a low box, with its frame, its grille and the slot on top. Minecraft's own allay, in its real size, stands
+  on a gold pin in the slot. A copper crank with a gold knob on the side turns along with it. It's all Minecraft's own textures, which bring
+  their own maps for Vibrant Visuals.
 - **Empty hand:** winds it up. The allay turns around twice to a short tune, one step for each note, and stops facing forwards.
-- **States:** `turn` 0 to 7
+- **States:** `turn` 0 to 7. Each one shows its own `allay_0` to `allay_7`, and `crank_0` to `crank_3` go around twice as fast. The allay has holes in
+  its wings and dress, so it needs `alpha_test`.
 
 ## Getting ready for bed
 ### Slippers
@@ -145,6 +149,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Dream Charm | `decorate` | |
 | Allay Music Box | `tune` | Done: a new kind, which plays a note and moves `turn` on by one, 16 times. It still needs its melody |
 
+- **The allay's texture** belongs to a mob, so `terrain_texture.json` needs a name for `textures/entity/allay/allay`, and the pack check has to allow
+  it. Test in the game that a block can use it. If it can't, the box needs a copy of our own, with maps.
 - **The tune** can be played with Minecraft's own note block sounds, so it needs no sound file.
 - **The allay** has eight poses that take turns, because a block's model can't be animated.
 - **Clicks during the tune** do nothing. The script keeps track of that and not a state, so that a music box in a chunk that

@@ -27,7 +27,7 @@ for (const { flipbook_texture, atlas_tile } of json(`${RP}/textures/flipbook_tex
     need(terrain[atlas_tile]?.textures === flipbook_texture, `${atlas_tile}: its animation and its texture don't match`);
 
 // The names Minecraft has for the textures of its own that we use, from the vanilla terrain_texture.json
-const VANILLA = new Set(["copper_block", "flattened_dirt", "flower_pot", "gold_block", "oak_planks", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
+const VANILLA = new Set(["copper_block", "flattened_dirt", "flower_pot", "gold_block", "jukebox_side", "jukebox_top", "oak_planks", "quartz_slab_top", "snow", "spruce_log_side", "spruce_planks",
     "stripped_spruce_log_side", "wool_colored_green", "wool_colored_red", "wool_colored_white", "wool_colored_yellow"]);
 
 // The rules in docs/rules.md: everything is an ornament, which the world around it takes no notice of
