@@ -52,8 +52,9 @@ its candle works like one on its own.
 
 ### Midnight Snack
 `decocraft:midnight_snack`. A glass of milk and a plate, with only crumbs on it when there are no cookies.
-- **Click with** a cookie: adds it, up to 3. **Empty hand:** takes one off.
-- **States:** `cookies` 0 to 3
+- **Look:** round cookies in the exact colours of Minecraft's own, and milk like in its bucket. The second cookie lies on top of the first, a bit out of line. The plate is Minecraft's own quartz, with a raised lip. The top of the glass is see-through, so the block needs `alpha_test`.
+- **Click with** a cookie: adds it, up to 2. **Empty hand:** takes one off.
+- **States:** `cookies` 0 to 2
 
 ### Allay Music Box
 `decocraft:allay_music_box`
@@ -154,7 +155,7 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
   noise, and no hard outlines.
 - **One or two colours for each thing, in about seven tones.** Cloth uses the exact tones of Minecraft's cushions. The pixels are
   our own.
-- **Minecraft's own textures** for plain materials like planks, copper and wool. For metal, put the texture's bright edge along the
+- **Minecraft's own textures** for plain materials like planks, copper, quartz and wool. For metal, put the texture's bright edge along the
   top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
@@ -169,7 +170,7 @@ The quilt patterns, book pages, silhouettes and the allay need textures of their
 | Picture Book | Click to turn the page |
 | Chamberstick | Add any candle & light it |
 | Glow Squid Night Light | Click to change the light |
-| Midnight Snack | Add up to 3 cookies |
+| Midnight Snack | Add up to 2 cookies |
 | Allay Music Box | Wind it up |
 | Wash Basin | Fill with a water bucket |
 | Vanity Tray | Click things to show or hide them |
