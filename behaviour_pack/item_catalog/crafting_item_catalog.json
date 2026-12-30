@@ -7,42 +7,6 @@
 				"groups": [
 					{
 						"group_identifier": {
-							"icon": "decocraft:cooking_pot",
-							"name": "decocraft:itemGroup.name.kitchen"
-						},
-						"items": [
-							"decocraft:cooking_pot",
-							"decocraft:copper_kettle",
-							"decocraft:frying_pan",
-							"decocraft:baking_tray",
-							"decocraft:mixing_bowl",
-							"decocraft:chopping_board",
-							"decocraft:pot_rack",
-							"decocraft:utensil_crock",
-							"decocraft:mugs",
-							"decocraft:plate_stack",
-							"decocraft:place_setting",
-							"decocraft:spice_jars",
-							"decocraft:milk_bottles",
-							"decocraft:bottle_rack",
-							"decocraft:cake_stand",
-							"decocraft:cheese_wheel",
-							"decocraft:cookie_jar",
-							"decocraft:fruit_bowl",
-							"decocraft:egg_basket",
-							"decocraft:cookbook",
-							"decocraft:oil_lamp",
-							"decocraft:tea_towel",
-							"decocraft:garlic",
-							"decocraft:chillies",
-							"decocraft:thyme",
-							"decocraft:bay_leaves",
-							"decocraft:lavender",
-							"decocraft:onions"
-						]
-					},
-					{
-						"group_identifier": {
 							"icon": "decocraft:snow_globe_2026",
 							"name": "decocraft:itemGroup.name.winter_2026"
 						},

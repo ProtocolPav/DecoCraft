@@ -6,7 +6,7 @@
 				"textures": {
 					"Array.outfits": [
 						"Texture.default",
-						"Texture.kitchen",
+						"Texture.default",
 						"Texture.winter_2026"
 					]
 				}

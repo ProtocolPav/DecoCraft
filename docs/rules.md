@@ -13,7 +13,7 @@ really needs an exception, agree on it first and write it down here.
 ## The world ignores it
 | | Rule | Set with |
 |---|---|---|
-| **Placing** | Nothing can be placed on or against it, sneaking or not. Items it uses still work. | `scripts-dev/ornaments.ts`, for every `decocraft:` block |
+| **Placing** | Nothing can be placed on or against it, sneaking or not. Items it uses still work. | `scripts-dev/ornaments/index.ts`, for every `decocraft:` block |
 | **Snow and rain** | Snow never piles up on it or in it, and rain falls through. | `precipitation_interactions`: `none` |
 | **Water** | It can be waterlogged. Flowing water goes through and leaves it standing. | `liquid_detection`: `can_contain_liquid`, `no_reaction` |
 | **Fences, walls and panes** | They don't connect to it. | `connection_rule`: `none` |
@@ -36,7 +36,7 @@ Every block has one of these as `"decocraft:ornament": { "goes": "..." }`:
 - Except for `standing`, the `placement_filter` decides where it can be placed, and has to match. Name each face: `side` and
   `all` don't work.
 - Popping off needs `neighbor_change` as well, watching the sides that can hold it up. Without a list of blocks to look for,
-  the filter doesn't notice that a wall is gone. `scripts-dev/ornaments.ts` does the rest.
+  the filter doesn't notice that a wall is gone. `scripts-dev/ornaments/index.ts` does the rest.
 - Things on walls and ceilings and plants can be walked through. Things that stand are solid, unless they're flat on the ground.
 - It faces the player who places it, or away from its wall.
 

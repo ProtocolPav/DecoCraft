@@ -1,7 +1,8 @@
 import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
-import { BUCKETS, POT, PROPS } from "./kitchen/props";
-import { interact } from "./kitchen/interact";
-import { getState } from "./utils/states";
+import { PROPS } from "../props";
+import { getState } from "../utils/states";
+import { dropContents } from "./drops";
+import { interact } from "./interact";
 
 // Everything DecoCraft adds is an ornament: something to look at, that the rest of the world doesn't build on. Most of that
 // is in the block files (see docs/rules.md). This is the part that Minecraft has no setting for.
@@ -67,15 +68,23 @@ function clickLater(block: Block, run: () => void) {
 }
 
 export default function registerOrnaments() {
-    system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) =>
-        blockComponentRegistry.registerCustomComponent("decocraft:ornament", { beforeOnPlayerPlace, onNeighborChanged }));
+    system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+        // Every block has this one
+        blockComponentRegistry.registerCustomComponent("decocraft:ornament", { beforeOnPlayerPlace, onNeighborChanged });
+        // And this one too if it does something when it's clicked, or holds things that drop
+        blockComponentRegistry.registerCustomComponent("decocraft:prop", {
+            onPlayerInteract({ block, player, faceLocation }) {
+                const prop = PROPS[block.typeId];
+                if (prop && player) interact(prop, block, player, faceLocation);
+            },
+            onBreak: dropContents,
+        });
+    });
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack, faceLocation } = event;
         if (!itemStack || !ours(block.typeId)) return;
-        // The game doesn't always pass buckets on to the block, so the pot listens for them here. Sneaking waterlogs it instead
-        const fillsPot = block.typeId === POT && BUCKETS.has(itemStack.typeId) && !player.isSneaking;
-        if (!fillsPot && !places(itemStack.typeId)) return;
+        if (!places(itemStack.typeId)) return;
         event.cancel = true;
         const prop = PROPS[block.typeId];
         if (prop && event.isFirstEvent) clickLater(block, () => interact(prop, block, player, faceLocation));

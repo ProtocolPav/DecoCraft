@@ -1,5 +1,5 @@
 import { Block, Dimension, Player, system, world } from "@minecraft/server";
-import { pickSet, SETS, type SetName } from "./seasons";
+import { pickSet, SETS } from "./seasons";
 
 export const PEDDLER = "decocraft:peddler";
 
@@ -27,7 +27,8 @@ function standable(ground: Block | undefined): ground is Block {
 }
 
 /** Puts him on the surface somewhere around the player. False if there's no good place nearby. */
-export function visit(player: Player, dimension: Dimension = player.dimension, set: SetName = pickSet()) {
+export function visit(player: Player, dimension: Dimension = player.dimension, set = pickSet()) {
+    if (!set) return false;
     for (let attempt = 0; attempt < 10; attempt++) {
         const angle = Math.random() * Math.PI * 2;
         const distance = NEAR + Math.random() * (FAR - NEAR);
@@ -47,7 +48,8 @@ export function visit(player: Player, dimension: Dimension = player.dimension, s
 
 /** Runs once a minute, and only counts time while someone is playing. */
 export function checkForVisit() {
-    if (world.getAllPlayers().length === 0) return;
+    // He stays home while nothing is on sale
+    if (world.getAllPlayers().length === 0 || !pickSet()) return;
     const overworld = world.getDimension("overworld");
 
     if (!world.getDynamicProperty(DUE)) {
@@ -75,6 +77,7 @@ export default function registerPeddler() {
     system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {
         if (id !== PEDDLER || !(sourceEntity instanceof Player)) return;
         const set = message ? SETS.find((s) => s === message.trim()) : pickSet();
+        if (!set && !message) return sourceEntity.sendMessage(`The peddler has nothing on sale right now. Add a set to bring him anyway: ${SETS.join(" or ")}.`);
         if (!set) return sourceEntity.sendMessage(`The peddler doesn't have a set called "${message}". Try ${SETS.join(" or ")}.`);
         if (!visit(sourceEntity, sourceEntity.dimension, set))
             sourceEntity.sendMessage("The peddler couldn't find a good place to stand near you.");
