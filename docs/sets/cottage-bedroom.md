@@ -75,8 +75,9 @@ its candle works like one on its own.
 
 ### Slippers
 `decocraft:slippers`
-- **Click with** rabbit hide: turns them into bunny slippers. **Empty hand:** takes it off.
-- **States:** `bunny`, true or false
+- **Look:** a pair side by side, both facing the front. A round toe and heel, with a soft white rim around an opening you can see into, in the Pillow's light blue and white. As animals they're furry all over, in the exact tones of Minecraft's brown rabbit, with ears that lean back and a cotton tail, or of its cow, with a snout, horns and white patches.
+- **Click with** rabbit hide: turns them into bunny slippers. **Leather:** cow slippers. One swaps for the other. **Empty hand:** takes it off.
+- **States:** `animal`, which is empty, bunny or cow
 
 ### Peg Rail
 `decocraft:peg_rail`. It comes with everything on it.
@@ -129,8 +130,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
 | Quilt, Picture Book, Glow Squid Night Light, Silhouette | `cycle` | |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
-| Wash Basin, Little Trunk, Bed Warmer | `holder` | |
-| Slippers, Dream Charm | `decorate` | |
+| Slippers, Wash Basin, Little Trunk, Bed Warmer | `holder` | |
+| Dream Charm | `decorate` | |
 | Vanity Tray | `slots` | |
 | Peg Rail | `slots` | Done: `nearestSlots` also works on walls, where `block_face` says which way a block is turned |
 | Allay Music Box | `tune` | Done: a new kind, which plays a note and moves `turn` on by one, 16 times. It still needs its melody |
@@ -172,7 +173,7 @@ The quilt patterns, book pages, silhouettes and the allay need textures of their
 | Allay Music Box | Wind it up |
 | Wash Basin | Fill with a water bucket |
 | Vanity Tray | Click things to show or hide them |
-| Slippers | Add rabbit hide |
+| Slippers | Add rabbit hide or leather |
 | Peg Rail | Click things to show or hide them |
 | Little Trunk | Open it & add wool, a book or a poppy |
 | Dream Charm | Add a feather, membrane & amethyst |
