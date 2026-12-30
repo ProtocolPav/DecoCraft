@@ -86,7 +86,7 @@ its candle works like one on its own.
 ## Around the room
 ### Dream Charm
 `decocraft:dream_charm`. A hoop of woven string.
-- **Look:** a stick bent into a round, with string wound around it and a web in the middle. A feather hangs from each side, the phantom membrane from the bottom, and the amethyst shard sits in the web. All in the colours of Minecraft's own items. The web is see-through, so the block needs `alpha_test`.
+- **Look:** a stick bent into a round, with string wound around it and a web in the middle. A feather hangs from each side, the phantom membrane from the bottom, and the amethyst shard stands in the web. They're drawn like Minecraft's own items and in their colours, with solid pixels like an item you hold: the feathers have gaps in their barbs, and the membrane is torn at the bottom. The web is see-through, so the block needs `alpha_test`.
 - **Vibrant Visuals:** the wood, string and feathers are dull. The amethyst is smooth, and light shines through it and the membrane. Nothing glows, because it gives no light.
 - **Goes** under a block. You can walk through it.
 - **Click with** a feather, a phantom membrane and an amethyst shard. In any order, once each.
