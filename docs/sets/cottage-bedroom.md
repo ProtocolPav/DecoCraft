@@ -2,7 +2,7 @@
 **Goodnight:** the last ten minutes before you sleep. A set of 16 blocks for small bedrooms, from
 [the theme issue](https://github.com/ProtocolPav/DecoCraft/issues/16).
 
-> **This is a plan.** Only the Chamberstick works so far, and the Pillow and Counting Sheep have a model. The part up to **Before building** becomes the set's page in the block
+> **This is a plan.** Only the Chamberstick works so far. The Pillow, Counting Sheep, Slippers, Midnight Snack and Bedside Clock have a model. The part up to **Before building** becomes the set's page in the block
 > log, and the rest goes when the set is released. IDs and states can still change until then, but not afterwards.
 
 Unless it says otherwise, a block stands on top of any other block, faces you when you place it, and gives no light.
@@ -107,11 +107,12 @@ its candle works like one on its own.
 - **Light:** 3 with coal in it
 - **States:** `contents`, which is empty or coal
 
-### Silhouette
-`decocraft:silhouettes`. A small oval frame.
-- **Goes** on walls. You can walk through it.
-- **Empty hand:** goes through a villager, a witch, an iron golem and a cat.
-- **States:** `portrait`, which is villager, witch, iron_golem or cat
+### Bedside Clock
+`decocraft:bedside_clock`. Minecraft's clock as a real one, to see whether it's time for bed.
+- **Goes** on top of a block, where it stands on a flat base, or on a wall, where it hangs without it. You can walk through it on a wall.
+- **Look:** the clock item in its own colours, 12 pixels wide and 3 deep. The sun and moon turn behind its window, and the back has a keyhole to wind it up.
+- **Shows** the time in the world by itself. Clicking it does nothing.
+- **States:** `time` 0 to 15, where 0 is noon and 8 is midnight
 
 ## Before building
 **Test things on beds in the game first.** A bed is 9 pixels tall and nothing lowers our blocks, so one placed on a bed would
@@ -129,7 +130,8 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
 | Blocks | Kind | New code |
 |---|---|---|
 | Pillow, Counting Sheep, Midnight Snack | `counter` | |
-| Quilt, Picture Book, Glow Squid Night Light, Silhouette | `cycle` | |
+| Quilt, Picture Book, Glow Squid Night Light | `cycle` | |
+| Bedside Clock | none, it isn't clicked | A block tick that looks at the time in the world and turns the dial |
 | Chamberstick | `candlestick` | Done: a new kind, for any of Minecraft's candles |
 | Slippers, Wash Basin, Little Trunk, Bed Warmer | `holder` | |
 | Dream Charm | `decorate` | |
@@ -143,7 +145,7 @@ away has to be decided too: `standing` blocks stay, which would leave them sunk 
   unloads halfway can be wound up again.
 - **Candle flames** are particles, like Minecraft's own. Ours has the same picture and size, but doesn't last as long: the game's
   own could stay for 11 seconds after the candle is put out.
-- **Block permutations:** about 790 in total, or 930 with `on_bed`. The Chamberstick has 384 of them, for its candles. The limit in `bun run check` is 32,768.
+- **Block permutations:** about 1,150 in total, or 1,290 with `on_bed`. The Chamberstick has 384 of them, for its candles, and so does the Bedside Clock, for its times, walls and directions. The limit in `bun run check` is 32,768.
 
 ## Look
 It has to look like Minecraft made it, and you have to be able to tell what it is without its name:
@@ -159,7 +161,7 @@ It has to look like Minecraft made it, and you have to be able to tell what it i
   top and its duller middle on the sides, like on a whole block. Flat copper looks like clay.
 - **Straight, or tilted by 22.5 degrees** when something leans.
 
-The quilt patterns, book pages, silhouettes and the allay need textures of their own. Everything stays under one block tall.
+The quilt patterns, book pages and the allay need textures of their own. Everything stays under one block tall.
 
 ## Tooltips
 | Block | Tooltip |
@@ -179,7 +181,6 @@ The quilt patterns, book pages, silhouettes and the allay need textures of their
 | Little Trunk | Open it & add wool, a book or a poppy |
 | Dream Charm | Add a feather, membrane & amethyst |
 | Bed Warmer | Fill with coal |
-| Silhouette | Click to change the portrait |
 
 ## The Peddler
 **Outfit:** a nightshirt and nightcap, with a chamberstick in his hand.
@@ -189,13 +190,13 @@ A first go at the prices. He brings one small thing, two decorations, a showpiec
 | Slot | Price on top | What he sells, and what for |
 |---|---|---|
 | Small thing | 3-5 emeralds | 2 Pillows for 3 white wool · 2 Counting Sheep for 3 white wool · Slippers for 2 leather · Chamberstick for 2 copper ingots · Midnight Snack for a milk bucket · Picture Book for a book |
-| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Silhouette for a painting · Wash Basin for 6 clay balls · Vanity Tray for 4 glass · Bed Warmer for 4 copper ingots |
+| Decoration | 5-10 emeralds | Quilt for 4 white wool · Dream Charm for 4 string · Peg Rail for 4 spruce planks · Bedside Clock for 4 gold ingots · Wash Basin for 6 clay balls · Vanity Tray for 4 glass · Bed Warmer for 4 copper ingots |
 | Showpiece | 3-5 diamonds | Allay Music Box for 6 amethyst shards · Little Trunk for 8 spruce planks · Glow Squid Night Light for 6 glow ink sacs |
 | Bargain | nothing | 8 Pillows for 32 feathers, 4 phantom membranes or a cake · 8 Counting Sheep for 32 white wool, 16 mutton or 2 golden apples · 4 Quilts for 32 white wool, 4 phantom membranes or 8 honey bottles |
 
 ## Building order
 1. The bed test, and what it changes above.
-2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Silhouette.
+2. Simple ones, to settle the look: Pillow, Counting Sheep, Chamberstick, Slippers, Midnight Snack, Bedside Clock.
 3. The ones with more parts: Quilt, Picture Book, Wash Basin, Bed Warmer, Glow Squid Night Light, Dream Charm.
 4. The most work: Vanity Tray, Peg Rail, Little Trunk, Allay Music Box.
 5. The Peddler's outfit and prices.
