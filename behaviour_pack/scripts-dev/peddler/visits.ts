@@ -3,13 +3,8 @@ import { pickSet, SETS } from "./seasons";
 
 export const PEDDLER = "decocraft:peddler";
 
-/** Only true in the test builds of drop/fast-<name> branches: esbuild.js fills it in. */
-declare const FAST_VISITS: boolean | undefined;
-const FAST = typeof FAST_VISITS !== "undefined" && FAST_VISITS;
-
-/** How often he checks, and how long a Minecraft day is to him, in ticks. In a fast test build, every check is a new day. */
-const CHECK = FAST ? 200 : 1200;
-const DAY = FAST ? CHECK : 24000;
+const MINUTE = 1200;
+const DAY = 24000;
 /**
  * The chance of a visit each Minecraft day: the first day since his last one, the second, and every day after that.
  * The wandering trader's are 2.5%, 5% and 7.5%.
@@ -58,14 +53,14 @@ export function visit(player: Player, dimension: Dimension = player.dimension, s
     return false;
 }
 
-/** Runs once a minute (every CHECK), and only counts time while someone is playing. */
+/** Runs once a minute, and only counts time while someone is playing. */
 export function checkForVisit() {
     // He stays home while nothing is on sale
     if (world.getAllPlayers().length === 0 || !pickSet()) return;
     const overworld = world.getDimension("overworld");
 
     if (!world.getDynamicProperty(DUE)) {
-        const clock = read(CLOCK) + CHECK;
+        const clock = read(CLOCK) + MINUTE;
         world.setDynamicProperty(CLOCK, clock % DAY);
         if (clock < DAY) return;
         // One of him is enough
@@ -91,13 +86,12 @@ export function status() {
         return `The peddler is already here, at ${Math.floor(x)} ${Math.floor(y)} ${Math.floor(z)}. No other one comes until he's gone.`;
     }
     if (!world.gameRules.doMobSpawning) return "The peddler can't come, because the doMobSpawning game rule is off.";
-    const left = (DAY - read(CLOCK)) / 20;
-    const time = left < 60 ? `${left} seconds` : left < 120 ? "1 minute" : `${Math.floor(left / 60)} minutes`;
-    return `The peddler might come in ${time}, with a chance of ${+(chance() * 100).toFixed(1)}%. Time only counts while someone is playing.`;
+    const minutes = (DAY - read(CLOCK)) / MINUTE;
+    return `The peddler might come in ${minutes} minute${minutes === 1 ? "" : "s"}, with a chance of ${+(chance() * 100).toFixed(1)}%. Time only counts while someone is playing.`;
 }
 
 export default function registerPeddler() {
-    system.runInterval(checkForVisit, CHECK);
+    system.runInterval(checkForVisit, MINUTE);
 
     // For operators: /scriptevent decocraft:peddler, with the name of a set behind it to choose what he brings,
     // or "status" to hear when he might come by himself

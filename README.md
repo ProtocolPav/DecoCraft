@@ -25,8 +25,7 @@ Seasons go by the date on the computer that runs the world, and end by themselve
 
 Operators can use `/scriptevent decocraft:peddler status` to see when he might come next, or what keeps him away.
 
-To see him come by himself without waiting, use the test build of a branch called `drop/fast-<name>`: a day there takes ten
-seconds. To try him out in any build, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
+To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
 would. Put `winter_2026` behind it to bring him outside the season. He doesn't visit while the `doMobSpawning` game rule is off.
 
 ### Achievements

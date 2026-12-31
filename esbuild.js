@@ -22,8 +22,6 @@ esbuild.build({
     minify: false,
     format: "esm",
     external,
-    // Has the Peddler come within minutes, to try him out. Only the test build workflow sets it.
-    define: { FAST_VISITS: String(process.env.FAST_VISITS === "true") },
     keepNames: true,
     metafile: true,
 }).then((result) => {
