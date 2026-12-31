@@ -34,7 +34,7 @@ jobs:
       - name: Give the packs their test name and IDs
         run: node .github/scripts/make-test-pack.mjs "${GITHUB_REF_NAME#drop/}" "$GITHUB_RUN_NUMBER"
 
-      # On a branch called drop/fast-<name>, the Peddler comes within two minutes instead of hours
+      # On a branch called drop/fast-<name>, the Peddler comes within minutes instead of hours
       - name: Bundle the scripts and package the addon
         env:
           FAST_VISITS: ${{ startsWith(github.ref_name, 'drop/fast-') }}

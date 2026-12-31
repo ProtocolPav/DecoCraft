@@ -4,7 +4,7 @@ import { handlers, overworld, Player, properties, solid, timers, world } from ".
 
 // Loaded after the stand-in for the game's API is in place
 const { pickSet, SEASONS, SETS } = await import("../behaviour_pack/scripts-dev/peddler/seasons");
-const { checkForVisit, chance } = await import("../behaviour_pack/scripts-dev/peddler/visits");
+const { checkForVisit, CHANCES } = await import("../behaviour_pack/scripts-dev/peddler/visits");
 
 const day = () => { for (let i = 0; i < 20; i++) checkForVisit(); };
 const random = spyOn(Math, "random");
@@ -22,24 +22,18 @@ beforeEach(() => {
 
 describe("visits", () => {
     test("are decided once a day, and get likelier until he comes", () => {
-        random.mockReturnValue(0.25); // only the third day's chance is high enough
+        random.mockReturnValue(0.09); // only the third day's chance is high enough
         day(); day();
         expect(overworld.peddlers).toHaveLength(0);
         day();
         expect(overworld.peddlers).toHaveLength(1);
         expect(properties.get("decocraft:peddler_days")).toBe(0);
     });
-    test("come after three or four days on average, and always by the tenth", () => {
-        let average = 0, left = 1;
-        for (let d = 0; d < 10; d++) { average += left; left *= 1 - chance(d); }
-        expect(average).toBeCloseTo(3.66, 1);
-        expect(left).toBe(0);
-
-        random.mockReturnValue(0.999);
-        for (let d = 0; d < 9; d++) day();
-        expect(overworld.peddlers).toHaveLength(0);
-        day();
-        expect(overworld.peddlers).toHaveLength(1);
+    test("happen a little more often than the wandering trader's", () => {
+        const average = (c: number[]) => { let days = 0, left = 1; for (let d = 0; d < 2000; d++) { days += left; left *= 1 - c[Math.min(d, 2)]; } return days; };
+        const times = average([0.025, 0.05, 0.075]) / average(CHANCES);
+        expect(times).toBeGreaterThan(1.2);
+        expect(times).toBeLessThan(1.5);
     });
     test("start with two rings of a bell", () => {
         random.mockReturnValue(0);
@@ -69,6 +63,29 @@ describe("visits", () => {
         overworld.ground = () => solid();
         checkForVisit();
         expect(overworld.peddlers).toMatchObject([{ id: "decocraft:peddler", at: { x: 12.5, y: 65, z: 0.5 } }]);
+    });
+    test("tell operators when the next one might be, or what's in the way", () => {
+        const player = overworld.players[0];
+        const status = () => { handlers.command({ id: "decocraft:peddler", message: "status", sourceEntity: player }); return player.messages.at(-1); };
+        expect(status()).toContain("in 20 minutes, with a chance of 3.5%");
+        for (let i = 0; i < 8; i++) checkForVisit();
+        expect(status()).toContain("in 12 minutes, with a chance of 3.5%");
+        for (let i = 0; i < 12; i++) checkForVisit();
+        day();
+        expect(status()).toContain("in 20 minutes, with a chance of 10%");
+        world.gameRules.doMobSpawning = false;
+        expect(status()).toContain("doMobSpawning");
+        world.gameRules.doMobSpawning = true;
+        // Asking doesn't bring him or change anything
+        expect(overworld.peddlers).toHaveLength(0);
+
+        random.mockReturnValue(0);
+        overworld.ground = () => undefined;
+        day();
+        expect(status()).toContain("on his way");
+        overworld.ground = () => solid();
+        checkForVisit();
+        expect(status()).toContain("already here, at 12 65 0");
     });
     test("can be called up with /scriptevent", () => {
         handlers.command({ id: "decocraft:peddler", message: "", sourceEntity: overworld.players[0] });

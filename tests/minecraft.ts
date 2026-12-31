@@ -37,6 +37,8 @@ export class Player {
     id = "steve"; isSneaking = false; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
     items: (ItemStack | undefined)[] = Array(36).fill(undefined);
     constructor(readonly dimension: Dimension, public mode = "Survival") {}
+    messages: string[] = [];
+    sendMessage(m: string) { this.messages.push(m); }
     getGameMode() { return this.mode; }
     getComponent() {
         const items = this.items;
@@ -92,7 +94,7 @@ export const overworld = {
     getPlayers: () => overworld.players,
     getEntities: () => overworld.peddlers,
     getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
-    spawnEntity: (id: string, at: any, options?: any) => { overworld.peddlers.push({ id, at, event: options?.spawnEvent }); },
+    spawnEntity: (id: string, at: any, options?: any) => { overworld.peddlers.push({ id, at, location: at, event: options?.spawnEvent }); },
 };
 export const solid = (typeId = "minecraft:grass_block", more = {}) =>
     ({ typeId, y: 64, isAir: false, isLiquid: false, above: () => ({ isAir: true }), ...more });

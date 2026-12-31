@@ -15,13 +15,15 @@ What each block does is in the **[block log](docs/README.md)**. For now that's
 [Winter 2026](docs/sets/winter-2026.md), which is on sale until the end of February 2027.
 
 ### The Peddler
-A travelling merchant who turns up on his own. His chance is 10% after a Minecraft day of play, then 10% more every day until
-he comes, so he's never more than ten days away. Two rings of a bell tell players nearby that he's here. Each visit he brings five
+A travelling merchant who turns up on his own, a little more often than the wandering trader. Two rings of a bell tell players
+nearby that he's here. Each visit he brings five
 things from the set that's in season: a small thing, two decorations, a showpiece and a bargain. He wants what a thing is made
 of, plus some emeralds or diamonds, and what he asks for changes from visit to visit. Once he's sold out, or has stayed 40 to
 60 minutes, he leaves when nobody is within 24 blocks.
 
 Seasons go by the date on the computer that runs the world, and end by themselves. While nothing is on sale, he doesn't come.
+
+Operators can use `/scriptevent decocraft:peddler status` to see when he might come next, or what keeps him away.
 
 To see him come by himself without waiting, use the test build of a branch called `drop/fast-<name>`: a day there takes ten
 seconds. To try him out in any build, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
@@ -54,7 +56,7 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 - **What the Peddler sells and for how much** is in `behaviour_pack/trading-dev`, one file per set. Change it, then run
   `bun run trades`. What the fields mean is at the top of `tools/build-trades.mjs`.
 - **Which set is in season, and until when,** is in `behaviour_pack/scripts-dev/peddler/seasons.ts`.
-- **How often he visits** is `chance` in `behaviour_pack/scripts-dev/peddler/visits.ts`.
+- **How often he visits** is `CHANCES` in `behaviour_pack/scripts-dev/peddler/visits.ts`.
 - **Which part shows when** is `bone_visibility` in the block's file in `behaviour_pack/blocks`.
 
 ## Publishing
