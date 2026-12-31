@@ -3,16 +3,20 @@ import { pickSet, SETS } from "./seasons";
 
 export const PEDDLER = "decocraft:peddler";
 
-const MINUTE = 1200;
-const DAY = 24000;
-/**
- * The chance of a visit each Minecraft day: the first day since his last one, the second, and every day after that.
- * The wandering trader's are 2.5%, 5% and 7.5%.
- */
-export const CHANCES = [0.035, 0.07, 0.1];
+/** Only true in the test builds of drop/fast-<name> branches: esbuild.js fills it in. */
+declare const FAST_VISITS: boolean | undefined;
+const FAST = typeof FAST_VISITS !== "undefined" && FAST_VISITS;
+
+/** How often he checks, and how long a Minecraft day is to him, in ticks. In a fast test build, every check is a new day. */
+const CHECK = FAST ? 200 : 1200;
+const DAY = FAST ? CHECK : 24000;
+/** The chance of a visit, `days` full days after his last one. It grows by a tenth a day, so he always comes by the tenth. */
+export const chance = (days: number) => Math.min(1, (days + 1) / 10);
 /** How far from the player he turns up, in blocks. */
 const NEAR = 12;
 const FAR = 48;
+/** How loud his bell is. A sound carries 16 blocks for each 1, so everyone within FAR hears it. */
+const BELL = { volume: 4, pitch: 1.4 };
 
 const CLOCK = "decocraft:peddler_clock";
 const DAYS = "decocraft:peddler_days";
@@ -37,7 +41,11 @@ export function visit(player: Player, dimension: Dimension = player.dimension, s
         try {
             const ground = dimension.getTopmostBlock({ x, z });
             if (!standable(ground)) continue;
-            dimension.spawnEntity(PEDDLER, { x: x + 0.5, y: ground.y + 1, z: z + 0.5 }, { spawnEvent: `decocraft:set_${set}` });
+            const spot = { x: x + 0.5, y: ground.y + 1, z: z + 0.5 };
+            dimension.spawnEntity(PEDDLER, spot, { spawnEvent: `decocraft:set_${set}` });
+            // Two rings, so it isn't mistaken for a village bell
+            dimension.playSound("block.bell.hit", spot, BELL);
+            system.runTimeout(() => dimension.playSound("block.bell.hit", spot, BELL), 8);
             return true;
         } catch {
             // That spot isn't loaded, so try another
@@ -46,20 +54,20 @@ export function visit(player: Player, dimension: Dimension = player.dimension, s
     return false;
 }
 
-/** Runs once a minute, and only counts time while someone is playing. */
+/** Runs once a minute (every CHECK), and only counts time while someone is playing. */
 export function checkForVisit() {
     // He stays home while nothing is on sale
     if (world.getAllPlayers().length === 0 || !pickSet()) return;
     const overworld = world.getDimension("overworld");
 
     if (!world.getDynamicProperty(DUE)) {
-        const clock = read(CLOCK) + MINUTE;
+        const clock = read(CLOCK) + CHECK;
         world.setDynamicProperty(CLOCK, clock % DAY);
         if (clock < DAY) return;
         // One of him is enough
         if (!world.gameRules.doMobSpawning || overworld.getEntities({ type: PEDDLER }).length > 0) return;
         const days = read(DAYS);
-        if (Math.random() >= CHANCES[Math.min(days, CHANCES.length - 1)]) return world.setDynamicProperty(DAYS, days + 1);
+        if (Math.random() >= chance(days)) return world.setDynamicProperty(DAYS, days + 1);
         world.setDynamicProperty(DUE, true);
     }
 
@@ -71,7 +79,7 @@ export function checkForVisit() {
 }
 
 export default function registerPeddler() {
-    system.runInterval(checkForVisit, MINUTE);
+    system.runInterval(checkForVisit, CHECK);
 
     // For operators: /scriptevent decocraft:peddler, with the name of a set behind it to choose what he brings
     system.afterEvents.scriptEventReceive.subscribe(({ id, message, sourceEntity }) => {

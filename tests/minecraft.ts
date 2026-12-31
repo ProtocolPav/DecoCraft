@@ -86,7 +86,8 @@ const event = (name: string) => {
 export const properties = new Map<string, unknown>();
 /** The overworld as the peddler sees it: `ground` decides what's on the surface at each spot. */
 export const overworld = {
-    players: [] as Player[], peddlers: [] as any[],
+    players: [] as Player[], peddlers: [] as any[], sounds: [] as string[],
+    playSound: (s: string) => { overworld.sounds.push(s); },
     ground: (_: { x: number; z: number }): any => solid(),
     getPlayers: () => overworld.players,
     getEntities: () => overworld.peddlers,
