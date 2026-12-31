@@ -15,12 +15,15 @@ What each block does is in the **[block log](docs/README.md)**. For now that's
 [Winter 2026](docs/sets/winter-2026.md), which is on sale until the end of February 2027.
 
 ### The Peddler
-A travelling merchant who turns up on his own, a little more often than the wandering trader. Each visit he brings five
+A travelling merchant who turns up on his own, a little more often than the wandering trader. Two rings of a bell tell players
+nearby that he's here. Each visit he brings five
 things from the set that's in season: a small thing, two decorations, a showpiece and a bargain. He wants what a thing is made
 of, plus some emeralds or diamonds, and what he asks for changes from visit to visit. Once he's sold out, or has stayed 40 to
 60 minutes, he leaves when nobody is within 24 blocks.
 
 Seasons go by the date on the computer that runs the world, and end by themselves. While nothing is on sale, he doesn't come.
+
+Operators can use `/scriptevent decocraft:peddler status` to see when he might come next, or what keeps him away.
 
 To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
 would. Put `winter_2026` behind it to bring him outside the season. He doesn't visit while the `doMobSpawning` game rule is off.
