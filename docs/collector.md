@@ -2,7 +2,7 @@
 A limited offer for players who come from Minicraft: he takes its mini blocks and mob heads, and gives Tokens for them. Tokens buy
 DecoCraft blocks. Click him to open his menu, whatever you're holding.
 
-He's short and round, with a white beard, round glasses and a tray of mini blocks. He has a body of his own, so that nobody takes him for the
+He's an old man in a plum waistcoat, with a white beard, gold glasses and a tray of mini blocks. He has a body of his own, so that nobody takes him for the
 Peddler.
 
 | | |
