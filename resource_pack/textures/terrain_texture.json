@@ -38,7 +38,7 @@
 			"textures": "textures/blocks/winter_2026/presents"
 		},
 		"decocraft:glow_squid_night_light": {
-			"textures": "textures/blocks/cottage_bedroom/glow_squid_night_light"
+			"textures": "textures/blocks/sleepy_time/glow_squid_night_light"
 		},
 		"decocraft:allay": {
 			"textures": "textures/entity/allay/allay"
@@ -146,58 +146,58 @@
 			"textures": "textures/blocks/candles/pink_candle_lit"
 		},
 		"decocraft:pillow": {
-			"textures": "textures/blocks/cottage_bedroom/pillow"
+			"textures": "textures/blocks/sleepy_time/pillow"
 		},
 		"decocraft:counting_sheep": {
-			"textures": "textures/blocks/cottage_bedroom/counting_sheep"
+			"textures": "textures/blocks/sleepy_time/counting_sheep"
 		},
 		"decocraft:picture_book": {
-			"textures": "textures/blocks/cottage_bedroom/picture_book"
+			"textures": "textures/blocks/sleepy_time/picture_book"
 		},
 		"decocraft:cuddly_panda": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_panda"
+			"textures": "textures/blocks/sleepy_time/cuddly_panda"
 		},
 		"decocraft:cuddly_fox": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_fox"
+			"textures": "textures/blocks/sleepy_time/cuddly_fox"
 		},
 		"decocraft:cuddly_axolotl": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_axolotl"
+			"textures": "textures/blocks/sleepy_time/cuddly_axolotl"
 		},
 		"decocraft:cuddly_creeper": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_creeper"
+			"textures": "textures/blocks/sleepy_time/cuddly_creeper"
 		},
 		"decocraft:cuddly_bee": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_bee"
+			"textures": "textures/blocks/sleepy_time/cuddly_bee"
 		},
 		"decocraft:cuddly_warden": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_warden"
+			"textures": "textures/blocks/sleepy_time/cuddly_warden"
 		},
 		"decocraft:cuddly_cheeky_bugger": {
-			"textures": "textures/blocks/cottage_bedroom/cuddly_cheeky_bugger"
+			"textures": "textures/blocks/sleepy_time/cuddly_cheeky_bugger"
 		},
 		"decocraft:midnight_snack": {
-			"textures": "textures/blocks/cottage_bedroom/midnight_snack"
+			"textures": "textures/blocks/sleepy_time/midnight_snack"
 		},
 		"decocraft:slippers": {
-			"textures": "textures/blocks/cottage_bedroom/slippers"
+			"textures": "textures/blocks/sleepy_time/slippers"
 		},
 		"decocraft:dream_charm": {
-			"textures": "textures/blocks/cottage_bedroom/dream_charm"
+			"textures": "textures/blocks/sleepy_time/dream_charm"
 		},
 		"decocraft:bedside_clock": {
-			"textures": "textures/blocks/cottage_bedroom/bedside_clock"
+			"textures": "textures/blocks/sleepy_time/bedside_clock"
 		},
 		"decocraft:quilt_patchwork": {
-			"textures": "textures/blocks/cottage_bedroom/quilt_patchwork"
+			"textures": "textures/blocks/sleepy_time/quilt_patchwork"
 		},
 		"decocraft:quilt_stripes": {
-			"textures": "textures/blocks/cottage_bedroom/quilt_stripes"
+			"textures": "textures/blocks/sleepy_time/quilt_stripes"
 		},
 		"decocraft:quilt_stars": {
-			"textures": "textures/blocks/cottage_bedroom/quilt_stars"
+			"textures": "textures/blocks/sleepy_time/quilt_stars"
 		},
 		"decocraft:quilt_flowers": {
-			"textures": "textures/blocks/cottage_bedroom/quilt_flowers"
+			"textures": "textures/blocks/sleepy_time/quilt_flowers"
 		}
 	}
 }

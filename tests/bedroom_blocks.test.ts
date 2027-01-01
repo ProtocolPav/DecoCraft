@@ -68,7 +68,7 @@ describe("bedside clock", () => {
         const event = { permutationToPlace: BlockPermutation.resolve("decocraft:bedside_clock") };
         components["decocraft:shows_time"].beforeOnPlayerPlace(event, params);
         expect(event.permutationToPlace.getState("decocraft:time")).toBe(8);
-        const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/bedside_clock.json", "utf8"))["minecraft:block"];
+        const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/sleepy_time/bedside_clock.json", "utf8"))["minecraft:block"];
         expect([c["decocraft:prop"], c["decocraft:shows_time"]]).toEqual([undefined, params.params]);
     });
 });
@@ -104,7 +104,7 @@ describe("things on a bed", () => {
     });
     test("are the ones that belong there, 7 pixels lower whichever way they face", () => {
         for (const id of ON_BEDS) {
-            const { components: c, permutations } = JSON.parse(readFileSync(`behaviour_pack/blocks/cottage_bedroom/${id}.json`, "utf8"))["minecraft:block"];
+            const { components: c, permutations } = JSON.parse(readFileSync(`behaviour_pack/blocks/sleepy_time/${id}.json`, "utf8"))["minecraft:block"];
             expect([id, c["decocraft:ornament"]]).toEqual([id, { ...params.params, ...(id === "picture_book" && { on_lecterns: true }) }]);
             const turned = (on: boolean) => permutations.filter((p: any) => p.components["minecraft:transformation"] && p.condition.includes("on_bed") === on).map((p: any) => p.components["minecraft:transformation"]);
             expect(turned(true)).toEqual(turned(false).map((t: any) => ({ ...t, translation: [0, -7 / 16, 0] })));
@@ -143,8 +143,8 @@ describe("the picture book on a lectern", () => {
         expect(s.look()).toEqual([false, true, "east", "dragon"]);
     });
     test("shows the same parts as anywhere else, but tilted like the lectern's top", () => {
-        const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/cottage_bedroom/picture_book.json", "utf8"))["minecraft:block"];
-        const { bones } = JSON.parse(readFileSync("resource_pack/models/blocks/cottage_bedroom/picture_book.geo.json", "utf8"))["minecraft:geometry"][0];
+        const { components: c } = JSON.parse(readFileSync("behaviour_pack/blocks/sleepy_time/picture_book.json", "utf8"))["minecraft:block"];
+        const { bones } = JSON.parse(readFileSync("resource_pack/models/blocks/sleepy_time/picture_book.geo.json", "utf8"))["minecraft:geometry"][0];
         const cubes = (name: string) => bones.find((b: any) => b.name === name).cubes;
         for (const name of ["closed", "open", "creeper", "dragon", "end"]) {
             expect(c["minecraft:geometry"].bone_visibility[name].replace("&& !", "&& ")).toBe(c["minecraft:geometry"].bone_visibility[`lectern_${name}`]);

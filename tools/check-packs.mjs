@@ -211,7 +211,10 @@ for (const key of lang) {
 }
 for (const file of files(`${BP}/trading`))
     for (const { trades } of json(file).tiers.flatMap((t) => t.groups))
-        for (const { gives } of trades) for (const { item } of gives) need(ids.has(item), `${file}: sells ${item}, which doesn't exist`);
+        for (const { gives, wants } of trades) {
+            for (const { item } of gives) need(ids.has(item), `${file}: sells ${item}, which doesn't exist`);
+            for (const { item } of wants) if (item?.startsWith("decocraft:")) need(ids.has(item), `${file}: wants ${item}, which doesn't exist`);
+        }
 for (const file of files(`${BP}/entities`)) {
     const { description, component_groups } = json(file)["minecraft:entity"];
     const name = description.identifier.split(":")[1];

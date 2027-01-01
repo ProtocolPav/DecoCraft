@@ -23,7 +23,7 @@
 					{
 						"group_identifier": {
 							"icon": "decocraft:candlestick",
-							"name": "decocraft:itemGroup.name.cottage_bedroom"
+							"name": "decocraft:itemGroup.name.sleepy_time"
 						},
 						"items": [
 							"decocraft:quilt",

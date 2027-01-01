@@ -19,7 +19,7 @@ test("every stage is a block of its own, waxed and not, and only the ones that c
     for (const name of COPPER) for (const waxed of ["", "waxed_"]) for (const [i, stage] of STAGES.entries()) {
         const id = `decocraft:${waxed}${stage}${name}`;
         expect([id, blocks.has(id), copperOf(id)]).toEqual([id, true, { name, stage: i, waxed: !!waxed }]);
-        const { components: c } = JSON.parse(readFileSync(`behaviour_pack/blocks/cottage_bedroom/${waxed || stage ? "copper/" : ""}${waxed}${stage}${name}.json`, "utf8"))["minecraft:block"];
+        const { components: c } = JSON.parse(readFileSync(`behaviour_pack/blocks/sleepy_time/${waxed || stage ? "copper/" : ""}${waxed}${stage}${name}.json`, "utf8"))["minecraft:block"];
         expect([id, "decocraft:oxidizes" in c]).toEqual([id, !waxed && i < 3]);
     }
     expect(copperOf("decocraft:allay_music_box")).toBeUndefined();

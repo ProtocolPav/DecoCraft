@@ -74,13 +74,13 @@ test("the snow globe is rare: one showpiece in five, and only one of it", () => 
 
 describe("seasons", () => {
     const at = (date: string) => Date.parse(date);
-    test("it's the winter one on two visits out of three up to the end of February, and always Cottage Bedroom afterwards", () => {
+    test("it's the winter one on two visits out of three up to the end of February, and always Sleepy Time afterwards", () => {
         random.mockReturnValue(0.6);
         expect(pickSet(at("2027-02-28T23:59:59Z"))).toBe("winter_2026");
         expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("winter_2026");
-        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("cottage_bedroom");
+        expect(pickSet(at("2027-03-01T00:00:00Z"))).toBe("sleepy_time");
         random.mockReturnValue(0.7);
-        expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("cottage_bedroom");
+        expect(pickSet(at("2026-12-30T12:00:00Z"))).toBe("sleepy_time");
         // With no permanent sets, seasons are all there is
         expect(pickSet(at("2026-12-30T12:00:00Z"), [])).toBe("winter_2026");
         expect(pickSet(at("2027-03-01T00:00:00Z"), [])).toBeUndefined();
@@ -99,7 +99,7 @@ describe("seasons", () => {
     });
 });
 
-test.each([["winter_2026", [1, 2, 1, 1], 7], ["cottage_bedroom", [1, 1, 1, 1, 1], 18]] as const)("the %s prices make sense", (set, picks, size) => {
+test.each([["winter_2026", [1, 2, 1, 1], 7], ["sleepy_time", [1, 1, 1, 1, 1], 18]] as const)("the %s prices make sense", (set, picks, size) => {
     const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
     expect(groups.map((g: any) => g.num_to_select)).toEqual([...picks]);
     expect(picks.reduce((a, b) => a + b, 0)).toBe(5);
@@ -110,7 +110,7 @@ test.each([["winter_2026", [1, 2, 1, 1], 7], ["cottage_bedroom", [1, 1, 1, 1, 1]
 });
 
 test("the Cuddly Toys get rarer and dearer, and the Cheeky Bugger is the rarest showpiece", () => {
-    const { groups } = JSON.parse(readFileSync("behaviour_pack/trading/decocraft/cottage_bedroom.json", "utf8")).tiers[0];
+    const { groups } = JSON.parse(readFileSync("behaviour_pack/trading/decocraft/sleepy_time.json", "utf8")).tiers[0];
     const times = (slot: number, id: string) => groups[slot].trades.filter((t: any) => t.gives[0].item === `decocraft:${id}`);
     const toys = ["bee", "creeper", "panda", "fox", "axolotl", "warden"].map((t) => times(2, `cuddly_${t}`));
     expect(toys.map((t) => t.length)).toEqual([5, 5, 3, 3, 2, 1]);
@@ -119,11 +119,20 @@ test("the Cuddly Toys get rarer and dearer, and the Cheeky Bugger is the rarest 
     expect(times(3, "cuddly_cheeky_bugger")[0].wants).toEqual([{ item: "minecraft:tnt", quantity: 4 }, { item: "minecraft:diamond", quantity: { min: 14, max: 18 } }]);
 });
 
-test.each(["winter_2026", "cottage_bedroom"])("every section of %s has its own way of paying", (set) => {
+test.each(["winter_2026", "sleepy_time"])("every section of %s has its own way of paying", (set) => {
     const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
     const money = (t: any) => t.wants.map((w: any) => w.item).filter((i: string) => /:(emerald|diamond)$/.test(i));
     for (const t of groups[0].trades) expect([t.wants.length, money(t)]).toEqual([1, ["minecraft:emerald"]]);
     for (const g of groups.slice(1, -2)) for (const t of g.trades) expect([t.wants.length, money(t)]).toEqual([2, ["minecraft:emerald"]]);
     for (const t of groups.at(-2).trades) expect([t.wants.length, money(t)]).toEqual([2, ["minecraft:diamond"]]);
-    for (const t of groups.at(-1).trades) expect([t.wants.length, t.wants[0].choice.length, t.max_uses]).toEqual([1, 3, 1]);
+    for (const t of groups.at(-1).trades) expect([t.wants.length, money(t), t.max_uses]).toEqual([1, [], 1]);
+});
+
+test("Sleepy Time has 20 bargains, something hard to get pays double, and toys can be swapped", () => {
+    const { trades } = JSON.parse(readFileSync("behaviour_pack/trading/decocraft/sleepy_time.json", "utf8")).tiers[0].groups.at(-1);
+    const all = trades.map(({ wants: [w], gives: [g] }: any) => `${w.quantity} ${w.item} -> ${g.quantity} ${g.item}`.replaceAll(/minecraft:|decocraft:/g, ""));
+    expect(all).toHaveLength(20);
+    expect(new Set(all).size).toBe(20);
+    expect(all.slice(0, 3)).toEqual(["32 feather -> 8 pillow", "8 hay_block -> 8 pillow", "4 phantom_membrane -> 16 pillow"]);
+    expect(all.slice(-5)).toEqual(["32 bamboo -> 2 cuddly_panda", "1 cake -> 2 cuddly_panda", "16 slime_ball -> 4 cuddly_panda", "2 cuddly_bee -> 1 cuddly_fox", "2 cuddly_creeper -> 1 cuddly_panda"]);
 });

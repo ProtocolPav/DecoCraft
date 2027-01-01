@@ -1,0 +1,201 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:allay_music_box",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.sleepy_time"
+			},
+			"states": {
+				"decocraft:turn": [
+					0,
+					1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7
+				]
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					],
+					"y_rotation_offset": 180
+				}
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.allay_music_box",
+				"bone_visibility": {
+					"crank_0": "q.block_state('decocraft:turn') == 0 || q.block_state('decocraft:turn') == 4",
+					"crank_1": "q.block_state('decocraft:turn') == 1 || q.block_state('decocraft:turn') == 5",
+					"crank_2": "q.block_state('decocraft:turn') == 2 || q.block_state('decocraft:turn') == 6",
+					"crank_3": "q.block_state('decocraft:turn') == 3 || q.block_state('decocraft:turn') == 7",
+					"allay_0": "q.block_state('decocraft:turn') == 0",
+					"allay_1": "q.block_state('decocraft:turn') == 1",
+					"allay_2": "q.block_state('decocraft:turn') == 2",
+					"allay_3": "q.block_state('decocraft:turn') == 3",
+					"allay_4": "q.block_state('decocraft:turn') == 4",
+					"allay_5": "q.block_state('decocraft:turn') == 5",
+					"allay_6": "q.block_state('decocraft:turn') == 6",
+					"allay_7": "q.block_state('decocraft:turn') == 7"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "jukebox_side",
+					"render_method": "alpha_test"
+				},
+				"jukebox_side": {
+					"texture": "jukebox_side",
+					"render_method": "alpha_test"
+				},
+				"jukebox_top": {
+					"texture": "jukebox_top",
+					"render_method": "alpha_test"
+				},
+				"gold_block": {
+					"texture": "gold_block",
+					"render_method": "alpha_test"
+				},
+				"copper_block": {
+					"texture": "copper_block",
+					"render_method": "alpha_test"
+				},
+				"allay": {
+					"texture": "decocraft:allay",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					0,
+					-6
+				],
+				"size": [
+					14,
+					16,
+					12
+				]
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						2,
+						0,
+						2
+					],
+					"max": [
+						14,
+						5,
+						14
+					]
+				},
+				{
+					"min": [
+						5,
+						5,
+						5
+					],
+					"max": [
+						11,
+						16,
+						11
+					]
+				}
+			],
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.4
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "jukebox_side",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "no_reaction"
+					}
+				]
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"minecraft:chest_obstruction": {
+				"obstruction_rule": "never"
+			},
+			"decocraft:ornament": {
+				"goes": "standing"
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			}
+		]
+	}
+}

@@ -3,13 +3,13 @@
 	"texture_name": "atlas.items",
 	"texture_data": {
 		"decocraft:quilt": {
-			"textures": "textures/items/cottage_bedroom/quilt"
+			"textures": "textures/items/sleepy_time/quilt"
 		},
 		"decocraft:pillow": {
-			"textures": "textures/items/cottage_bedroom/pillow"
+			"textures": "textures/items/sleepy_time/pillow"
 		},
 		"decocraft:picture_book": {
-			"textures": "textures/items/cottage_bedroom/picture_book"
+			"textures": "textures/items/sleepy_time/picture_book"
 		}
 	}
 }

@@ -101,7 +101,7 @@ Players see a block here before they ever place it, so this is as much a part of
 | Item frame | 11 pixels | 0, 0, 0, so that it faces out |
 
 - **Most blocks show their model.** Give one a **flat icon** only if Minecraft does that for the same kind of thing, like its cushions,
-  beds, books and paintings. It doesn't have to look exactly like the block. Don't overdo it: in Cottage Bedroom it's 3 out of 18.
+  beds, books and paintings. It doesn't have to look exactly like the block. Don't overdo it: in Sleepy Time it's 3 out of 18.
 - **To make a flat icon,** draw it 16 by 16 with a dark outline, light from the top left, in the tones of the block. In the block's
   Blockbench model it's called `<block>_icon.png`, with its maps in `<block>_icon_mer.png` and `<block>_icon_subsurface.png`. Then add
   an item with the same ID as the block in `behaviour_pack/items`, with `replace_block_item`, and its name as `item.<ID>` in `en_US.lang`.
@@ -159,12 +159,25 @@ Most things are cheap, and the rare ones cost a lot more. A price list only says
 - To change what a rarity costs, change `RARITIES` in `tools/build-trades.mjs`. That changes it for every set.
 
 ### Bargains
-- **He craves one of three things,** and all three fit the block: lots of something common, something that belongs to it, and something
-  hard to get. For Pillows, that's 32 feathers, 8 hay bales for a straw pillow, or 4 phantom membranes from not sleeping.
-- **They're different in every set,** so that nobody keeps a chest full of them.
-- **You get** four times what he normally sells at once, or two of a Cuddly Toy.
+He brings one bargain each visit, and you can buy it once. Everyone on a server shares it. There are two kinds, and every line in the
+tables of a set is equally likely.
+
+**He craves something.** Each block in the bargains has three things he might want, and all three fit the block:
+
+| What he wants | You get | For Pillows |
+|---|---|---|
+| Lots of something common | 4 times what he normally sells at once | 32 feathers for 8 |
+| Something that belongs to it | 4 times | 8 hay bales for 8, because of straw pillows |
+| Something hard to get | **8 times** | 4 phantom membranes for 16, because they come from not sleeping |
+
+For a Cuddly Toy or anything else you collect, it's 2, 2 and 4.
+
+**He swaps.** In sets with things to collect, he takes two of a common one back for one uncommon one, so that doubles are good for
+something.
+
 - **Nothing rare,** and no showpieces.
-- Winter 2026 is older than these rules, and keeps the cravings it came out with.
+- **The cravings are different in every set,** so that nobody keeps a chest full of them.
+- Winter 2026 is older than these rules. It keeps the cravings it came out with until all of its trades are reworked.
 
 ## So that the game loads it
 - **A model has at most 34 parts in `bone_visibility`.** With too many, the game throws out the whole block, like it did with the first

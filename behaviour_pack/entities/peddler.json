@@ -369,7 +369,7 @@
 					"table": "trading/decocraft/winter_2026.json"
 				}
 			},
-			"decocraft:set_cottage_bedroom": {
+			"decocraft:set_sleepy_time": {
 				"minecraft:variant": {
 					"value": 3
 				},
@@ -377,7 +377,7 @@
 					"display_name": "entity.decocraft:peddler.name",
 					"new_screen": true,
 					"persist_trades": true,
-					"table": "trading/decocraft/cottage_bedroom.json"
+					"table": "trading/decocraft/sleepy_time.json"
 				}
 			}
 		},
@@ -396,7 +396,7 @@
 						"weight": 1,
 						"add": {
 							"component_groups": [
-								"decocraft:set_cottage_bedroom"
+								"decocraft:set_sleepy_time"
 							]
 						}
 					}
@@ -409,10 +409,10 @@
 					]
 				}
 			},
-			"decocraft:set_cottage_bedroom": {
+			"decocraft:set_sleepy_time": {
 				"add": {
 					"component_groups": [
-						"decocraft:set_cottage_bedroom"
+						"decocraft:set_sleepy_time"
 					]
 				}
 			},
