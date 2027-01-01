@@ -50,8 +50,8 @@
 				{ "sells": "2 cuddly_bee", "for": ["32 dandelion", "16 honeycomb"], "hard": "1 bee_nest" },
 				{ "sells": "2 cuddly_creeper", "for": ["32 gunpowder", "16 cod"], "hard": "1 music_disc_cat" },
 				{ "sells": "2 cuddly_panda", "for": ["32 bamboo", "1 cake"], "hard": "16 slime_ball" },
-				{ "sells": "1 cuddly_fox", "swap": "2 cuddly_bee" },
-				{ "sells": "1 cuddly_panda", "swap": "2 cuddly_creeper" }
+				{ "sells": "1 cuddly_fox", "for": "2 decocraft:cuddly_bee" },
+				{ "sells": "1 cuddly_panda", "for": "2 decocraft:cuddly_creeper" }
 			]
 		}
 	]

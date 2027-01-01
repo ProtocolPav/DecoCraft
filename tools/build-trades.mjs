@@ -9,7 +9,7 @@
 // A bargain costs nothing else, and is one of these:
 //   for, hard   two things he might crave, like ["32 bamboo", "1 cake"], and one that's hard to get, like "16 slime_ball", which gets
 //               you double. Each of the three is a trade of its own, and as likely as the others
-//   swap        how many of which DecoCraft block he takes back for it, e.g. "2 cuddly_bee"
+//   for         one of our own blocks that he takes back, like "2 decocraft:cuddly_bee"
 //   for         a list of three without "hard", all for the same amount. Only for Winter 2026, until its trades are reworked
 // What each of them is for is in docs/rules.md, "What the Peddler asks for".
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -31,11 +31,11 @@ const RARITIES = {
 };
 
 function item(text, namespace, where) {
-    const [, min, max, id] = text.match(/^(\d+)(?:-(\d+))? ([a-z0-9_]+)$/) ?? [];
+    const [, min, max, id] = text.match(/^(\d+)(?:-(\d+))? ((?:decocraft:)?[a-z0-9_]+)$/) ?? [];
     if (!id) throw new Error(`${where}: "${text}" should look like "4 mugs" or "3-5 emerald"`);
     if (max && +max < +min) throw new Error(`${where}: "${text}" goes from high to low`);
     if (Math.max(min, max ?? 0) > 64) throw new Error(`${where}: "${text}" is more than one stack`);
-    return { item: `${namespace}:${id}`, quantity: max ? { min: +min, max: +max } : +min };
+    return { item: id.includes(":") ? id : `${namespace}:${id}`, quantity: max ? { min: +min, max: +max } : +min };
 }
 
 const wanted = (text, where) =>
@@ -45,10 +45,7 @@ const double = (text) => text.replace(/^\d+/, (n) => n * 2);
 
 /** A bargain with something hard to get is three trades, so that one can pay double */
 function bargains(trade, where) {
-    if ("swap" in trade) {
-        if (trade.for || trade.hard) throw new Error(`${where}: a swap only takes blocks back`);
-        return [trade];
-    }
+    if (/^\d+ decocraft:/.test(trade.for) && !trade.hard) return [trade];
     if (!Array.isArray(trade.for)) throw new Error(`${where}: a bargain has a list of things he craves`);
     if (trade.for.length !== (trade.hard ? 2 : 3)) throw new Error(`${where}: a bargain has three things he craves, with the hard one on its own`);
     if (!trade.hard) return [trade];
@@ -72,8 +69,8 @@ for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
             const rarity = trade.rarity ?? slot.rarity;
             if (!Object.hasOwn(RARITIES, rarity)) throw new Error(`${where}: the rarity has to be one of ${Object.keys(RARITIES).join(", ")}`);
             for (const own of ["price", "stock", "odds"]) if (own in trade || own in slot) throw new Error(`${where}: the ${own} comes from its rarity`);
-            if (rarity === "small" ? trade.for : !trade.for && !trade.swap) throw new Error(`${where}: ${rarity === "small" ? "small things only cost emeralds" : `needs something he wants ("for")`}`);
-            if (rarity !== "bargain" && (Array.isArray(trade.for) || trade.hard || trade.swap)) throw new Error(`${where}: only bargains have cravings and swaps`);
+            if (rarity === "small" ? trade.for : !trade.for) throw new Error(`${where}: ${rarity === "small" ? "small things only cost emeralds" : `needs something he wants ("for")`}`);
+            if (rarity !== "bargain" && (Array.isArray(trade.for) || trade.hard)) throw new Error(`${where}: only bargains have cravings`);
             Object.assign(trade, RARITIES[rarity]);
             if (trade.special) special.add(trade.sells.split(" ")[1]);
         }
@@ -90,7 +87,7 @@ for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
         trades: slot.trades.flatMap((trade) => {
             const where = `${file}, ${slot.name}`;
             const row = {
-                wants: [...(trade.for ? [wanted(trade.for, where)] : []), ...(trade.swap ? [item(trade.swap, "decocraft", where)] : []), ...(trade.price ? [item(trade.price, "minecraft", where)] : [])],
+                wants: [...(trade.for ? [wanted(trade.for, where)] : []), ...(trade.price ? [item(trade.price, "minecraft", where)] : [])],
                 gives: [item(trade.sells, "decocraft", where)],
                 max_uses: trade.stock,
                 trader_exp: 0,
