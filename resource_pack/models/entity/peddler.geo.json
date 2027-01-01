@@ -22,6 +22,13 @@
 						0,
 						0
 					],
+					"locators": {
+						"lead_hold": [
+							0,
+							40,
+							-5
+						]
+					},
 					"cubes": [
 						{
 							"origin": [
@@ -420,6 +427,20 @@
 							],
 							"mirror": true
 						}
+					]
+				},
+				{
+					"name": "rightItem",
+					"parent": "arms",
+					"pivot": [
+						0,
+						19,
+						0.5
+					],
+					"rotation": [
+						23,
+						0,
+						0
 					]
 				},
 				{

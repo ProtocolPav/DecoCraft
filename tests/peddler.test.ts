@@ -170,10 +170,21 @@ describe("visits", () => {
         overworld.players = [someone];
         expect(status()).toContain("1.5 hours of play ago");
     });
+    test("have him show what he'd give you for the item in your hand", () => {
+        const { components } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
+        expect(components["minecraft:behavior.trade_interest"]).toBeDefined();
+        const { bones } = JSON.parse(readFileSync("resource_pack/models/entity/peddler.geo.json", "utf8"))["minecraft:geometry"][0];
+        // Villagers have a "held_item" for this, but nothing showed up in it for him. Custom mobs use "rightItem"
+        expect(bones.find((b: any) => b.name === "rightItem").parent).toBe("arms");
+        expect(bones.find((b: any) => b.name === "held_item")).toBeUndefined();
+    });
     test("bring one grown-up donkey on a lead, who leaves with him", () => {
         const { components } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
         expect(components["minecraft:spawn_entity"].entities).toMatchObject([{ spawn_entity: "minecraft:donkey", spawn_event: "minecraft:spawn_adult", num_to_spawn: 1, should_leash: true, single_use: true }]);
         expect(components["minecraft:despawn"].remove_child_entities).toBe(true);
+        // He holds the lead in his hands. Minecraft measures this 24 pixels too high on a bone without a parent, so it's really at 16
+        const { bones } = JSON.parse(readFileSync("resource_pack/models/entity/peddler.geo.json", "utf8"))["minecraft:geometry"][0];
+        expect(bones.find((b: any) => b.name === "body").locators).toEqual({ lead_hold: [0, 40, -5] });
         // The scripts go by the same distance
         expect(JSON.stringify(components["minecraft:despawn"].filters)).toContain('"test":"distance_to_nearest_player","value":24');
     });
@@ -226,6 +237,8 @@ test.each([["winter_2026", [1, 2, 1, 1], 7], ["sleepy_time", [1, 1, 1, 1, 1], 18
     expect(picks.reduce((a, b) => a + b, 0)).toBe(5);
     // The game has room for two kinds of item
     for (const g of groups) for (const t of g.trades) expect(t.wants.length).toBeLessThanOrEqual(2);
+    // He only shows a thing to players who hold the first item of its price, so money comes first
+    for (const g of groups.slice(0, -1)) for (const t of g.trades) expect(t.wants[0].item).toMatch(/^minecraft:(emerald|diamond)$/);
     // Between them, the slots sell everything in the set
     expect(new Set(groups.flatMap((g: any) => g.trades.map((t: any) => t.gives[0].item))).size).toBe(size);
 });
@@ -235,9 +248,9 @@ test("the Cuddly Toys get rarer and dearer, and the Cheeky Bugger is the rarest 
     const times = (slot: number, id: string) => groups[slot].trades.filter((t: any) => t.gives[0].item === `decocraft:${id}`);
     const toys = ["bee", "creeper", "panda", "fox", "axolotl", "warden"].map((t) => times(2, `cuddly_${t}`));
     expect(toys.map((t) => t.length)).toEqual([5, 5, 3, 3, 2, 1]);
-    expect(toys.map((t) => t[0].wants[1].quantity.min)).toEqual([5, 5, 8, 8, 14, 24]);
+    expect(toys.map((t) => t[0].wants[0].quantity.min)).toEqual([5, 5, 8, 8, 14, 24]);
     expect([times(3, "cuddly_cheeky_bugger").length, groups[3].trades.length]).toEqual([1, 9]);
-    expect(times(3, "cuddly_cheeky_bugger")[0].wants).toEqual([{ item: "minecraft:tnt", quantity: 4 }, { item: "minecraft:diamond", quantity: { min: 14, max: 18 } }]);
+    expect(times(3, "cuddly_cheeky_bugger")[0].wants).toEqual([{ item: "minecraft:diamond", quantity: { min: 14, max: 18 } }, { item: "minecraft:tnt", quantity: 4 }]);
 });
 
 test.each(["winter_2026", "sleepy_time"])("every section of %s has its own way of paying", (set) => {

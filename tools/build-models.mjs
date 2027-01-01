@@ -123,7 +123,10 @@ function convertMob(name, model) {
         const { name, origin, rotation = [0, 0, 0] } = groups.get(node.uuid);
         const bone = { name, ...(parent && { parent }), pivot: vec(-origin[0], origin[1], origin[2]) };
         if (rotation.some((r) => r)) bone.rotation = vec(-rotation[0], -rotation[1], rotation[2]);
-        const cubes = node.children.filter((c) => typeof c === "string").map((id) => convertCube(elements.get(id)));
+        const inside = node.children.filter((c) => typeof c === "string").map((id) => elements.get(id));
+        const locators = inside.filter((e) => e.type === "locator");
+        if (locators.length) bone.locators = Object.fromEntries(locators.map(({ name, position: [x, y, z] }) => [name, vec(-x, y, z)]));
+        const cubes = inside.filter((e) => e.type !== "locator").map((c) => convertCube(c));
         bones.push(cubes.length ? { ...bone, cubes } : bone);
         for (const child of node.children) if (typeof child !== "string") walk(child, name);
     };

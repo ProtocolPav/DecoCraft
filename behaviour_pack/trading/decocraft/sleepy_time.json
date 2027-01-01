@@ -134,15 +134,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:white_wool",
-									"quantity": 4
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:white_wool",
+									"quantity": 4
 								}
 							],
 							"gives": [
@@ -158,15 +158,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:string",
-									"quantity": 4
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:string",
+									"quantity": 4
 								}
 							],
 							"gives": [
@@ -182,15 +182,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:gold_ingot",
-									"quantity": 4
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:gold_ingot",
+									"quantity": 4
 								}
 							],
 							"gives": [
@@ -211,15 +211,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:yellow_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -235,15 +235,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:yellow_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -259,15 +259,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:yellow_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -283,15 +283,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:yellow_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -307,15 +307,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:yellow_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -331,15 +331,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:lime_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -355,15 +355,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:lime_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -379,15 +379,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:lime_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -403,15 +403,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:lime_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -427,15 +427,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:lime_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -450,16 +450,16 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:black_wool",
-									"quantity": 3
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -475,15 +475,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:black_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -499,15 +499,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:black_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -523,15 +523,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:orange_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -547,15 +547,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:orange_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -571,15 +571,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:orange_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 8,
 										"max": 12
 									}
+								},
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -594,16 +594,16 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:pink_wool",
-									"quantity": 3
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 14,
 										"max": 18
 									}
+								},
+								{
+									"item": "minecraft:pink_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -619,15 +619,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:pink_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 14,
 										"max": 18
 									}
+								},
+								{
+									"item": "minecraft:pink_wool",
+									"quantity": 3
 								}
 							],
 							"gives": [
@@ -642,16 +642,16 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:echo_shard",
-									"quantity": 1
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 24,
 										"max": 32
 									}
+								},
+								{
+									"item": "minecraft:echo_shard",
+									"quantity": 1
 								}
 							],
 							"gives": [
@@ -672,15 +672,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:amethyst_shard",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -696,15 +696,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:amethyst_shard",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -720,15 +720,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:amethyst_shard",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -744,15 +744,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:amethyst_shard",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -768,15 +768,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_ink_sac",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -792,15 +792,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_ink_sac",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -816,15 +816,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_ink_sac",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -840,15 +840,15 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:glow_ink_sac",
-									"quantity": 6
-								},
-								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 6,
 										"max": 8
 									}
+								},
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
 								}
 							],
 							"gives": [
@@ -863,16 +863,16 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:tnt",
-									"quantity": 4
-								},
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
 										"min": 14,
 										"max": 18
 									}
+								},
+								{
+									"item": "minecraft:tnt",
+									"quantity": 4
 								}
 							],
 							"gives": [

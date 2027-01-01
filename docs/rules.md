@@ -139,6 +139,9 @@ and a bargain.
 
 Apart from the bargains, what he wants for a thing never changes. Only the number of emeralds or diamonds does.
 
+He holds up what he'd sell you for the item in your hand. Minecraft only looks at the first item of a price for that, so the script puts
+the emeralds or diamonds first.
+
 ### Writing a price list
 Each set has one in `behaviour_pack/trading-dev`. It says what he sells, and `tools/prices.json` says what that costs. `bun run trades`
 puts the two together into the trades Minecraft reads.

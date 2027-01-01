@@ -83,7 +83,8 @@ function table(file) {
             return {
                 weight,
                 row: {
-                    wants: [...(trade.for ? [stack(trade.for, "minecraft")] : []), ...(price ? [money(price, `${PRICES}, ${type}`)] : [])],
+                    // Money first, like in Minecraft's own trades: he only shows a thing to players who hold the first item of its price
+                    wants: [...(price ? [money(price, `${PRICES}, ${type}`)] : []), ...(trade.for ? [stack(trade.for, "minecraft")] : [])],
                     gives: [stack(trade.item, "decocraft")],
                     max_uses: stock,
                     trader_exp: 0,
