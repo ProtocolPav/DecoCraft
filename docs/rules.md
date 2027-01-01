@@ -205,7 +205,6 @@ something.
 
 - **Nothing rare,** and no showpieces: nothing that costs diamonds, or that he only has one of.
 - **The cravings are different in every set,** so that nobody keeps a chest full of them.
-- Winter 2026 is older than these rules. It keeps the cravings it came out with until all of its trades are reworked.
 
 ## So that the game loads it
 - **A model has at most 34 parts in `bone_visibility`.** With too many, the game throws out the whole block, like it did with the first

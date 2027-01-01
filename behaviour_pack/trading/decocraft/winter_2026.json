@@ -132,7 +132,7 @@
 							"wants": [
 								{
 									"item": "minecraft:cookie",
-									"quantity": 8
+									"quantity": 16
 								},
 								{
 									"item": "minecraft:diamond",
@@ -156,7 +156,7 @@
 							"wants": [
 								{
 									"item": "minecraft:cookie",
-									"quantity": 8
+									"quantity": 16
 								},
 								{
 									"item": "minecraft:diamond",
@@ -180,7 +180,7 @@
 							"wants": [
 								{
 									"item": "minecraft:cookie",
-									"quantity": 8
+									"quantity": 16
 								},
 								{
 									"item": "minecraft:diamond",
@@ -204,7 +204,7 @@
 							"wants": [
 								{
 									"item": "minecraft:cookie",
-									"quantity": 8
+									"quantity": 16
 								},
 								{
 									"item": "minecraft:diamond",
@@ -256,14 +256,48 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:cake",
+									"item": "minecraft:paper",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:presents",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:red_dye",
+									"quantity": 16
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:presents",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:diamond_horse_armor",
 									"quantity": 1
 								}
 							],
 							"gives": [
 								{
 									"item": "decocraft:presents",
-									"quantity": 16
+									"quantity": 32
 								}
 							],
 							"max_uses": 1,
@@ -273,42 +307,8 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:slime_ball",
-									"quantity": 16
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:presents",
-									"quantity": 16
-								}
-							],
-							"max_uses": 1,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:ghast_tear",
-									"quantity": 4
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:presents",
-									"quantity": 16
-								}
-							],
-							"max_uses": 1,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:blaze_powder",
-									"quantity": 16
+									"item": "minecraft:redstone",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -341,65 +341,14 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:nether_star",
-									"quantity": 1
+									"item": "minecraft:ochre_froglight",
+									"quantity": 4
 								}
 							],
 							"gives": [
 								{
 									"item": "decocraft:fairy_lights",
-									"quantity": 16
-								}
-							],
-							"max_uses": 1,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:sweet_berries",
 									"quantity": 32
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:little_spruce",
-									"quantity": 4
-								}
-							],
-							"max_uses": 1,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:pumpkin_pie",
-									"quantity": 8
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:little_spruce",
-									"quantity": 4
-								}
-							],
-							"max_uses": 1,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:golden_apple",
-									"quantity": 2
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:little_spruce",
-									"quantity": 4
 								}
 							],
 							"max_uses": 1,
@@ -410,6 +359,23 @@
 							"wants": [
 								{
 									"item": "minecraft:coal",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:stocking",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:cookie",
 									"quantity": 16
 								}
 							],
@@ -433,6 +399,23 @@
 							"gives": [
 								{
 									"item": "decocraft:stocking",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:stick",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:wreath",
 									"quantity": 4
 								}
 							],
@@ -443,14 +426,82 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:honey_bottle",
-									"quantity": 8
+									"item": "minecraft:sweet_berries",
+									"quantity": 32
 								}
 							],
 							"gives": [
 								{
-									"item": "decocraft:stocking",
+									"item": "decocraft:wreath",
 									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:bell",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:wreath",
+									"quantity": 8
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:spruce_log",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:little_spruce",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:gold_nugget",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:little_spruce",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:golden_apple",
+									"quantity": 2
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:little_spruce",
+									"quantity": 8
 								}
 							],
 							"max_uses": 1,

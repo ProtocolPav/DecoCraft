@@ -22,7 +22,7 @@
 			"type": "showpiece",
 			"pick": 1,
 			"trades": [
-				{ "item": "1 gingerbread_castle", "for": "8 cookie", "rarity": "common" },
+				{ "item": "1 gingerbread_castle", "for": "16 cookie", "rarity": "common" },
 				{ "item": "1 snow_globe_2026", "for": "4 snow", "rarity": "rare" }
 			]
 		},
@@ -30,18 +30,21 @@
 			"type": "bargain",
 			"pick": 1,
 			"trades": [
-				{ "item": "16 presents", "for": "1 cake" },
-				{ "item": "16 presents", "for": "16 slime_ball" },
-				{ "item": "16 presents", "for": "4 ghast_tear" },
-				{ "item": "16 fairy_lights", "for": "16 blaze_powder" },
+				{ "item": "16 presents", "for": "32 paper" },
+				{ "item": "16 presents", "for": "16 red_dye" },
+				{ "item": "32 presents", "for": "1 diamond_horse_armor" },
+				{ "item": "16 fairy_lights", "for": "32 redstone" },
 				{ "item": "16 fairy_lights", "for": "32 glow_berries" },
-				{ "item": "16 fairy_lights", "for": "1 nether_star" },
-				{ "item": "4 little_spruce", "for": "32 sweet_berries" },
-				{ "item": "4 little_spruce", "for": "8 pumpkin_pie" },
-				{ "item": "4 little_spruce", "for": "2 golden_apple" },
-				{ "item": "4 stocking", "for": "16 coal" },
-				{ "item": "4 stocking", "for": "2 poisonous_potato" },
-				{ "item": "4 stocking", "for": "8 honey_bottle" }
+				{ "item": "32 fairy_lights", "for": "4 ochre_froglight" },
+				{ "item": "4 stocking", "for": "32 coal" },
+				{ "item": "4 stocking", "for": "16 cookie" },
+				{ "item": "8 stocking", "for": "2 poisonous_potato" },
+				{ "item": "4 wreath", "for": "32 stick" },
+				{ "item": "4 wreath", "for": "32 sweet_berries" },
+				{ "item": "8 wreath", "for": "1 bell" },
+				{ "item": "4 little_spruce", "for": "32 spruce_log" },
+				{ "item": "4 little_spruce", "for": "32 gold_nugget" },
+				{ "item": "8 little_spruce", "for": "2 golden_apple" }
 			]
 		}
 	]

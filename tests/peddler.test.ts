@@ -147,3 +147,24 @@ test("the price table in the rules matches tools/prices.json", () => {
     expect(table).toEqual(Object.entries<any>(prices).flatMap(([type, p]) =>
         p.rarities ? Object.entries(p.rarities).map(([r, c], i) => row(i ? "" : type, r, c)) : [row(type, "", p)]));
 });
+
+test("bargains pay four times the usual amount, or twice for a toy, and double for something hard to get", () => {
+    const wanted: string[] = [];
+    for (const [set, blocks] of [["winter_2026", 5], ["sleepy_time", 6]] as const) {
+        const { groups } = JSON.parse(readFileSync(`behaviour_pack/trading/decocraft/${set}.json`, "utf8")).tiers[0];
+        const usual = (id: string) => groups.slice(0, -1).flatMap((g: any) => g.trades).find((t: any) => t.gives[0].item === id).gives[0].quantity;
+        const pays: Record<string, number[]> = {};
+        for (const { wants: [w], gives: [g] } of groups.at(-1).trades) {
+            if (w.item.startsWith("decocraft:")) continue; // a swap
+            (pays[g.item] ??= []).push(g.quantity);
+            wanted.push(w.item);
+        }
+        expect(Object.keys(pays)).toHaveLength(blocks);
+        for (const [id, amounts] of Object.entries(pays)) {
+            const n = usual(id) * (id.includes("cuddly") ? 2 : 4);
+            expect([id, amounts]).toEqual([id, [n, n, n * 2]]);
+        }
+    }
+    // Nobody can keep one chest of things for every set
+    expect(new Set(wanted).size).toBe(wanted.length);
+});
