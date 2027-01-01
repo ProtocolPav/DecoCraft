@@ -43,6 +43,8 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 ## Cuddly Toys
 Seven blocks, one for each toy, so that you can collect them and put them next to each other. They belong on the bed too.
 - **Clicking** does nothing, so they have no tooltip.
+- **Rarity:** the bee and creeper are common, the panda and fox uncommon, the axolotl rare and the warden very rare. The Peddler brings
+  one of these six each visit. The Cheeky Bugger is a rare showpiece.
 - **On a bed:** they sit on the mattress, 7 pixels lower. When the bed is taken away, they stay and move back up.
 - **Look:** they face you with a big head and their feet out, in the exact colours of Minecraft's own. Each one has a tiny label sewn
   in at the side: flat, one pixel wide and two tall, purple over yellow like Minecraft's wool. It's the same on all of
@@ -149,4 +151,4 @@ its candle works like one on its own.
 - **States:** `time` 0 to 15, where 0 is noon and 8 is midnight
 
 ## History
-- **v2.1.0:** added all 18 blocks, and the Peddler sells them all year.
+- **v2.2.0:** added all 18 blocks, and the Peddler sells them all year.

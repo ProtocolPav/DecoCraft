@@ -9,10 +9,6 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 3,
@@ -32,34 +28,6 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:pillow",
-									"quantity": 2
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
@@ -81,34 +49,6 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:counting_sheep",
-									"quantity": 2
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:leather",
-									"quantity": 2
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 3,
@@ -128,34 +68,6 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:leather",
-									"quantity": 2
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:slippers",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:gold_ingot",
-									"quantity": 2
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
@@ -177,34 +89,6 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:gold_ingot",
-									"quantity": 2
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:candlestick",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:milk_bucket",
-									"quantity": 1
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 3,
@@ -225,34 +109,6 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:milk_bucket",
-									"quantity": 1
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:midnight_snack",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:book",
-									"quantity": 1
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 3,
@@ -263,198 +119,6 @@
 							"gives": [
 								{
 									"item": "decocraft:picture_book",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:book",
-									"quantity": 1
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:picture_book",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_panda",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_fox",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_axolotl",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_creeper",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_bee",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_warden",
-									"quantity": 1
-								}
-							],
-							"max_uses": 4,
-							"trader_exp": 0,
-							"reward_exp": true
-						},
-						{
-							"wants": [
-								{
-									"item": "minecraft:white_wool",
-									"quantity": 3
-								},
-								{
-									"item": "minecraft:emerald",
-									"quantity": {
-										"min": 3,
-										"max": 5
-									}
-								}
-							],
-							"gives": [
-								{
-									"item": "decocraft:cuddly_cheeky_bugger",
 									"quantity": 1
 								}
 							],
@@ -465,7 +129,7 @@
 					]
 				},
 				{
-					"num_to_select": 2,
+					"num_to_select": 1,
 					"trades": [
 						{
 							"wants": [
@@ -477,7 +141,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -501,7 +165,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -525,7 +189,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -547,14 +211,547 @@
 						{
 							"wants": [
 								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:yellow_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:lime_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 5,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 1
+								}
+							],
+							"max_uses": 3,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_panda",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_panda",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:black_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_panda",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_fox",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_fox",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:orange_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 8,
+										"max": 12
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_fox",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:pink_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 14,
+										"max": 18
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_axolotl",
+									"quantity": 1
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:pink_wool",
+									"quantity": 3
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 14,
+										"max": 18
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_axolotl",
+									"quantity": 1
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:echo_shard",
+									"quantity": 1
+								},
+								{
+									"item": "minecraft:emerald",
+									"quantity": {
+										"min": 24,
+										"max": 32
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_warden",
+									"quantity": 1
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						}
+					]
+				},
+				{
+					"num_to_select": 1,
+					"trades": [
+						{
+							"wants": [
+								{
 									"item": "minecraft:amethyst_shard",
 									"quantity": 6
 								},
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:allay_music_box",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:allay_music_box",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:allay_music_box",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:amethyst_shard",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -577,8 +774,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -589,6 +786,102 @@
 								}
 							],
 							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:glow_squid_night_light",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:glow_squid_night_light",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:glow_ink_sac",
+									"quantity": 6
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 6,
+										"max": 8
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:glow_squid_night_light",
+									"quantity": 1
+								}
+							],
+							"max_uses": 2,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:tnt",
+									"quantity": 4
+								},
+								{
+									"item": "minecraft:diamond",
+									"quantity": {
+										"min": 14,
+										"max": 18
+									}
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_cheeky_bugger",
+									"quantity": 1
+								}
+							],
+							"max_uses": 1,
 							"trader_exp": 0,
 							"reward_exp": true
 						}
@@ -606,12 +899,12 @@
 											"quantity": 32
 										},
 										{
-											"item": "minecraft:phantom_membrane",
-											"quantity": 4
+											"item": "minecraft:hay_block",
+											"quantity": 8
 										},
 										{
-											"item": "minecraft:cake",
-											"quantity": 1
+											"item": "minecraft:phantom_membrane",
+											"quantity": 4
 										}
 									]
 								}
@@ -639,8 +932,8 @@
 											"quantity": 16
 										},
 										{
-											"item": "minecraft:golden_apple",
-											"quantity": 2
+											"item": "minecraft:name_tag",
+											"quantity": 1
 										}
 									]
 								}
@@ -660,16 +953,16 @@
 								{
 									"choice": [
 										{
-											"item": "minecraft:white_wool",
+											"item": "minecraft:string",
 											"quantity": 32
 										},
 										{
-											"item": "minecraft:phantom_membrane",
-											"quantity": 4
+											"item": "minecraft:pink_dye",
+											"quantity": 16
 										},
 										{
-											"item": "minecraft:honey_bottle",
-											"quantity": 8
+											"item": "minecraft:creeper_banner_pattern",
+											"quantity": 1
 										}
 									]
 								}
@@ -678,6 +971,93 @@
 								{
 									"item": "decocraft:quilt",
 									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"choice": [
+										{
+											"item": "minecraft:dandelion",
+											"quantity": 32
+										},
+										{
+											"item": "minecraft:honeycomb",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:bee_nest",
+											"quantity": 1
+										}
+									]
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_bee",
+									"quantity": 2
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"choice": [
+										{
+											"item": "minecraft:gunpowder",
+											"quantity": 32
+										},
+										{
+											"item": "minecraft:cod",
+											"quantity": 16
+										},
+										{
+											"item": "minecraft:music_disc_cat",
+											"quantity": 1
+										}
+									]
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_creeper",
+									"quantity": 2
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"choice": [
+										{
+											"item": "minecraft:bamboo",
+											"quantity": 32
+										},
+										{
+											"item": "minecraft:cake",
+											"quantity": 1
+										},
+										{
+											"item": "minecraft:slime_ball",
+											"quantity": 16
+										}
+									]
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:cuddly_panda",
+									"quantity": 2
 								}
 							],
 							"max_uses": 1,

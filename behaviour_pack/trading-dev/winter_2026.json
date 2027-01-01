@@ -2,18 +2,16 @@
 	"slots": [
 		{
 			"name": "Small thing",
-			"stock": 4,
-			"price": "3-5 emerald",
+			"rarity": "small",
 			"trades": [
-				{ "sells": "4 presents", "for": "4 paper" },
-				{ "sells": "4 fairy_lights", "for": "4 glowstone_dust" }
+				{ "sells": "4 presents" },
+				{ "sells": "4 fairy_lights" }
 			]
 		},
 		{
 			"name": "Decoration",
 			"pick": 2,
-			"stock": 3,
-			"price": "5-10 emerald",
+			"rarity": "common",
 			"trades": [
 				{ "sells": "1 stocking", "for": "3 red_wool" },
 				{ "sells": "1 wreath", "for": "8 spruce_leaves" },
@@ -23,13 +21,13 @@
 		{
 			"name": "Showpiece",
 			"trades": [
-				{ "sells": "1 gingerbread_castle", "for": "8 cookie", "price": "3-5 diamond", "stock": 2, "odds": 4 },
-				{ "sells": "1 snow_globe_2026", "for": "4 snow", "price": "6-8 diamond", "stock": 1, "odds": 1 }
+				{ "sells": "1 gingerbread_castle", "for": "8 cookie", "rarity": "showpiece" },
+				{ "sells": "1 snow_globe_2026", "for": "4 snow", "rarity": "rare_showpiece" }
 			]
 		},
 		{
 			"name": "Bargain",
-			"stock": 1,
+			"rarity": "bargain",
 			"trades": [
 				{ "sells": "16 presents", "for": ["1 cake", "16 slime_ball", "4 ghast_tear"] },
 				{ "sells": "16 fairy_lights", "for": ["16 blaze_powder", "32 glow_berries", "1 nether_star"] },

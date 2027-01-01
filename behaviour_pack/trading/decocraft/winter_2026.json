@@ -9,10 +9,6 @@
 						{
 							"wants": [
 								{
-									"item": "minecraft:paper",
-									"quantity": 4
-								},
-								{
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 3,
@@ -32,10 +28,6 @@
 						},
 						{
 							"wants": [
-								{
-									"item": "minecraft:glowstone_dust",
-									"quantity": 4
-								},
 								{
 									"item": "minecraft:emerald",
 									"quantity": {
@@ -69,7 +61,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -93,7 +85,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -117,7 +109,7 @@
 									"item": "minecraft:emerald",
 									"quantity": {
 										"min": 5,
-										"max": 10
+										"max": 8
 									}
 								}
 							],
@@ -145,8 +137,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -169,8 +161,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -193,8 +185,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -217,8 +209,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 3,
-										"max": 5
+										"min": 6,
+										"max": 8
 									}
 								}
 							],
@@ -241,8 +233,8 @@
 								{
 									"item": "minecraft:diamond",
 									"quantity": {
-										"min": 6,
-										"max": 8
+										"min": 14,
+										"max": 18
 									}
 								}
 							],

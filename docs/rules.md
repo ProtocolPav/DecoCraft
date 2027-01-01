@@ -126,6 +126,46 @@ Box, don't count.
 - **To make one,** give the normal block `decocraft:oxidizes`, add it to `COPPER` in `scripts-dev/ornaments/stages.ts` and run
   `bun run copper`, which writes the other seven.
 
+## What the Peddler asks for
+Each section of his shop has its own way of paying, the same in every set. He brings a small thing, two decorations, a showpiece
+and a bargain.
+
+| Section | What he wants | The idea |
+|---|---|---|
+| **Small thing** | Only emeralds | A quick buy that you don't have to prepare for |
+| **Decoration** | Emeralds, and what it's made of | Easy to guess: a Quilt takes wool |
+| **Showpiece** | Diamonds, and something special | Worth preparing for |
+| **Bargain** | Something odd, and no money | A surprise, and you get a lot for it |
+
+Apart from the bargains, what he wants for a thing never changes. Only the number of emeralds or diamonds does.
+
+### Prices
+Most things are cheap, and the rare ones cost a lot more. A price list only says how rare a thing is, and the rest follows from that:
+
+| `rarity` | Price | Stock | Weight |
+|---|---|---|---|
+| `small` | 3-5 emeralds | 4 | all the same |
+| `common` | 5-8 emeralds | 3 | 5 |
+| `uncommon` | 8-12 emeralds | 2 | 3 |
+| `rare` | 14-18 emeralds | 1 | 2 |
+| `very_rare` | 24-32 emeralds | 1 | 1 |
+| `showpiece` | 6-8 diamonds | 2 | 4 |
+| `rare_showpiece` | 14-18 diamonds | 1 | 1 |
+
+- **The weight** is how likely a thing is compared with the others in its section. A Cuddly Bee turns up five times as often as the
+  Cuddly Warden.
+- **Decorations of different rarity** need a section of their own that he picks one from, like the Cuddly Toys. He can only pick two from
+  a section if everything in it is equally rare.
+- To change what a rarity costs, change `RARITIES` in `tools/build-trades.mjs`. That changes it for every set.
+
+### Bargains
+- **He craves one of three things,** and all three fit the block: lots of something common, something that belongs to it, and something
+  hard to get. For Pillows, that's 32 feathers, 8 hay bales for a straw pillow, or 4 phantom membranes from not sleeping.
+- **They're different in every set,** so that nobody keeps a chest full of them.
+- **You get** four times what he normally sells at once, or two of a Cuddly Toy.
+- **Nothing rare,** and no showpieces.
+- Winter 2026 is older than these rules, and keeps the cravings it came out with.
+
 ## So that the game loads it
 - **A model has at most 34 parts in `bone_visibility`.** With too many, the game throws out the whole block, like it did with the first
   Quilt and its 69. Give some of its states a model of their own instead, like the Quilt has one for each pattern.

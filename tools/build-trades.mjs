@@ -2,18 +2,30 @@
 // Run it after changing a price: `bun run trades`. With --check it only reports files that are out of date (used by CI).
 //
 // Each slot shows one of its trades per visit, picked at random, or as many as its "pick" says:
-//   sells   how many of which DecoCraft block or item, e.g. "2 mugs"
-//   for     the material he wants, e.g. "4 clay_ball", or "4-6 clay_ball" to have him pick a number each visit.
-//           A list like ["1 cake", "16 slime_ball"] has him crave one of them each visit, all equally likely
-//   price   what it costs on top, for the whole slot or for one trade
-//   stock   how often it can be bought per visit, for the whole slot or for one trade
-//   odds    how likely it is compared with the rest of its slot (1 if left out)
+//   sells    how many of which DecoCraft block or item, e.g. "2 mugs"
+//   rarity   one of the RARITIES below, for the whole slot or for one trade. It decides the price, the stock and how likely it is
+//            compared with the rest of its slot, so that the same kind of thing costs the same in every set
+//   for      the material he wants on top, e.g. "4 clay_ball". Small things only cost emeralds, so they have none.
+//            In a bargain, it's a list of three like ["32 bamboo", "1 cake", "16 slime_ball"]. He craves one of them each visit,
+//            all equally likely, and wants nothing else
+// What each of them is for is in docs/rules.md, "What the Peddler asks for".
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 const SOURCE = "behaviour_pack/trading-dev";
 const TABLES = "behaviour_pack/trading/decocraft";
 const check = process.argv.includes("--check");
+
+const RARITIES = {
+    small: { price: "3-5 emerald", stock: 4, odds: 1 },
+    common: { price: "5-8 emerald", stock: 3, odds: 5 },
+    uncommon: { price: "8-12 emerald", stock: 2, odds: 3 },
+    rare: { price: "14-18 emerald", stock: 1, odds: 2, special: true },
+    very_rare: { price: "24-32 emerald", stock: 1, odds: 1, special: true },
+    showpiece: { price: "6-8 diamond", stock: 2, odds: 4, special: true },
+    rare_showpiece: { price: "14-18 diamond", stock: 1, odds: 1, special: true },
+    bargain: { stock: 1, odds: 1 },
+};
 
 function item(text, namespace, where) {
     const [, min, max, id] = text.match(/^(\d+)(?:-(\d+))? ([a-z0-9_]+)$/) ?? [];
@@ -26,30 +38,48 @@ function item(text, namespace, where) {
 const wanted = (text, where) =>
     Array.isArray(text) ? { choice: text.map((t) => item(t, "minecraft", where)) } : item(text, "minecraft", where);
 
+const divisor = (a, b) => (b ? divisor(b, a % b) : a);
+
 let stale = 0;
 for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
     const set = basename(file, ".json");
     const { slots } = JSON.parse(readFileSync(join(SOURCE, file), "utf8"));
-    for (const { name, pick, trades } of slots) {
+    const special = new Set();
+    for (const slot of slots) {
+        const { name, pick, trades } = slot;
         if (pick > trades.length) throw new Error(`${file}, ${name}: can't pick ${pick} out of ${trades.length}`);
+        for (const trade of trades) {
+            const where = `${file}, ${name}, "${trade.sells}"`;
+            const rarity = trade.rarity ?? slot.rarity;
+            if (!Object.hasOwn(RARITIES, rarity)) throw new Error(`${where}: the rarity has to be one of ${Object.keys(RARITIES).join(", ")}`);
+            for (const own of ["price", "stock", "odds"]) if (own in trade || own in slot) throw new Error(`${where}: the ${own} comes from its rarity`);
+            if (rarity === "small" ? trade.for : !trade.for) throw new Error(`${where}: ${rarity === "small" ? "small things only cost emeralds" : `needs something he wants ("for")`}`);
+            if ((rarity === "bargain") !== Array.isArray(trade.for)) throw new Error(`${where}: bargains, and only bargains, have a list of things he craves`);
+            if (rarity === "bargain" && trade.for.length !== 3) throw new Error(`${where}: a bargain has three things he craves`);
+            Object.assign(trade, RARITIES[rarity]);
+            if (trade.special) special.add(trade.sells.split(" ")[1]);
+        }
+        // Only how likely they are compared with each other matters, so a slot where all are the same lists each of them once
+        const shared = trades.map((t) => t.odds).reduce(divisor);
+        for (const trade of trades) trade.odds /= shared;
         // Likelier trades are listed twice, so he could pick the same one twice
-        if (pick > 1 && trades.some((t) => t.odds > 1)) throw new Error(`${file}, ${name}: "pick" and "odds" don't go together`);
+        if (pick > 1 && trades.some((t) => t.odds > 1)) throw new Error(`${file}, ${name}: he can only pick ${pick} if they're all equally rare`);
     }
+    for (const { trades } of slots) for (const { sells, price } of trades)
+        if (!price && special.has(sells.split(" ")[1])) throw new Error(`${file}: "${sells}" is too rare for a bargain`);
     const groups = slots.map((slot) => ({
         num_to_select: slot.pick ?? 1,
         trades: slot.trades.flatMap((trade) => {
             const where = `${file}, ${slot.name}`;
-            const price = trade.price ?? slot.price;
             const row = {
-                wants: [wanted(trade.for, where), ...(price ? [item(price, "minecraft", where)] : [])],
+                wants: [...(trade.for ? [wanted(trade.for, where)] : []), ...(trade.price ? [item(trade.price, "minecraft", where)] : [])],
                 gives: [item(trade.sells, "decocraft", where)],
-                max_uses: trade.stock ?? slot.stock,
+                max_uses: trade.stock,
                 trader_exp: 0,
                 reward_exp: true,
             };
-            if (!(row.max_uses > 0)) throw new Error(`${where}: "${trade.sells}" needs a stock`);
             // Trade tables have no weights, so likelier trades are simply listed more than once
-            return Array.from({ length: trade.odds ?? 1 }, () => row);
+            return Array.from({ length: trade.odds }, () => row);
         }),
     }));
     const path = join(TABLES, `${set}.json`);

@@ -16,8 +16,9 @@ What each block does is in the **[block log](docs/README.md)**. For now that's
 
 ### The Peddler
 A travelling merchant who turns up on his own, a little more often than the wandering trader. Each visit he brings five
-things from one set: a small thing, two decorations, a showpiece and a bargain. He wants what a thing is made
-of, plus some emeralds or diamonds, and what he asks for changes from visit to visit. Once he's sold out, or has stayed 40 to
+things from one set: a small thing, two decorations, a showpiece and a bargain. He wants emeralds for the small things, and what
+it's made of on top for the decorations. Showpieces take diamonds and something special, and for a bargain he wants something odd
+that changes from visit to visit. Once he's sold out, or has stayed 40 to
 60 minutes, he leaves when nobody is within 24 blocks.
 
 Most sets are only on sale for a season. Seasons go by the date on the computer that runs the world, and end by themselves. Sets that are
