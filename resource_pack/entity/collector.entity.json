@@ -1,0 +1,33 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "decocraft:collector",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/collector/collector"
+			},
+			"geometry": {
+				"default": "geometry.decocraft.collector"
+			},
+			"scripts": {
+				"scale": "0.9375",
+				"animate": [
+					"look_at_target"
+				]
+			},
+			"animations": {
+				"look_at_target": "animation.common.look_at_target"
+			},
+			"render_controllers": [
+				"controller.render.decocraft.collector"
+			],
+			"spawn_egg": {
+				"base_color": "#472a61",
+				"overlay_color": "#e9b115"
+			}
+		}
+	}
+}

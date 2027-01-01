@@ -169,19 +169,20 @@ puts the two together into the trades Minecraft reads.
 ### Prices
 Most things are cheap, and the rare ones cost a lot more. To change what something costs in every set, change `tools/prices.json`.
 
-| `type` | `rarity` | Price | Stock | Weight |
-|---|---|---|---|---|
-| `small_thing` | | 3-5 emeralds | 4 | |
-| `decoration` | `common` | 5-8 emeralds | 3 | 5 |
-| | `uncommon` | 8-12 emeralds | 2 | 3 |
-| | `rare` | 14-18 emeralds | 1 | 2 |
-| | `very_rare` | 24-32 emeralds | 1 | 1 |
-| `showpiece` | `common` | 6-8 diamonds | 2 | 4 |
-| | `rare` | 14-18 diamonds | 1 | 1 |
-| `bargain` | | nothing | 1 | |
+| `type` | `rarity` | Price | Stock | Weight | Tokens |
+|---|---|---|---|---|---|
+| `small_thing` | | 3-5 emeralds | 4 | | 1 |
+| `decoration` | `common` | 5-8 emeralds | 3 | 5 | 2 |
+| | `uncommon` | 8-12 emeralds | 2 | 3 | 3 |
+| | `rare` | 14-18 emeralds | 1 | 2 | 5 |
+| | `very_rare` | 24-32 emeralds | 1 | 1 | 8 |
+| `showpiece` | `common` | 6-8 diamonds | 2 | 4 | 10 |
+| | `rare` | 14-18 diamonds | 1 | 1 | |
+| `bargain` | | nothing | 1 | | |
 
 - **The weight** is how likely a thing is compared with the others in its section. A Cuddly Bee turns up five times as often as the
   Cuddly Warden. Without one, they're all equally likely.
+- **Tokens** are what it costs at [the Collector](collector.md). Without a number, he doesn't sell it: rare showpieces stay special.
 - **Decorations of different rarity** need a section of their own that he picks one from, like the Cuddly Toys. He can only pick two from
   a section if everything in it is equally rare.
 - **A new rarity or type** only needs a line in `tools/prices.json`. `wants_item` says whether a type has a `for`. Add it to this table too.

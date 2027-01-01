@@ -1,0 +1,33 @@
+# The Collector
+A limited offer for players who come from Minicraft: he takes its mini blocks and mob heads, and gives Tokens for them. Tokens buy
+DecoCraft blocks. Click him to open his menu, whatever you're holding.
+
+He's short and round, with a white beard, round glasses and a tray of mini blocks. He has a body of his own, so that nobody takes him for the
+Peddler.
+
+| | |
+|---|---|
+| **Handing in** | Any 16 mini blocks and mob heads make 1 Token, mixed however you like. What's in your hand goes first |
+| **Until when** | He takes old blocks until 31 March 2027, and Tokens until 30 April 2027 |
+| **What he sells** | Every set that's on sale that day, except rare showpieces. Winter 2026 leaves his shop when its season ends |
+
+What things cost is in [the rules](rules.md#prices), under Tokens. The Token can't be crafted, and the Peddler doesn't take it.
+
+## Placing him
+Only operators can, and he stays where he is. Nothing hurts or moves him.
+
+- `/scriptevent decocraft:collector` puts him where you stand, facing the way you do.
+- `/scriptevent decocraft:collector remove` takes the nearest one within 8 blocks away.
+
+## Keeping it fair
+- **Minicraft has to stay in the world until the offer ends.** Without it, the game doesn't know its items any more, and nobody can hand them in.
+- **Nothing new from Minicraft should be for sale before he arrives.** Its Lumberjack sells 8 mini blocks for an emerald and a log, practically
+  without limit, so players could buy them just for the Tokens. That goes for its other trades and the heads that mobs drop too.
+- **Blocks that are placed** have to be picked up first, because he only takes what players carry.
+
+## How it works
+- **His shop is a menu, not a trade table.** A mob keeps the trades it spawned with, so he'd never sell a set from a later update. The menu is made
+  from `collector/shop.json` each time he's clicked, and `bun run trades` writes that from every set's price list.
+- **Minicraft's things are entities,** so what players carry is their spawn eggs. He takes every item called `fmb:…_spawn_egg` or
+  `fmh:…_spawn_egg`, all 587 of them, without a list.
+- **The dates** and the 16 are in `behaviour_pack/scripts-dev/collector/offer.ts`.

@@ -76,7 +76,7 @@
 											"$ref": "#/definitions/item"
 										}
 									},
-									"description": "Every small_thing: 3-5 emerald, 4 in stock."
+									"description": "Every small_thing: 3-5 emerald, 4 in stock, 1 Token."
 								}
 							}
 						}
@@ -118,7 +118,7 @@
 												"rare",
 												"very_rare"
 											],
-											"description": "How rare it is, which decides what it costs. common: 5-8 emerald, 3 in stock, weight 5. uncommon: 8-12 emerald, 2 in stock, weight 3. rare: 14-18 emerald, 1 in stock, weight 2. very_rare: 24-32 emerald, 1 in stock, weight 1."
+											"description": "How rare it is, which decides what it costs. common: 5-8 emerald, 3 in stock, weight 5, 2 Tokens. uncommon: 8-12 emerald, 2 in stock, weight 3, 3 Tokens. rare: 14-18 emerald, 1 in stock, weight 2, 5 Tokens. very_rare: 24-32 emerald, 1 in stock, weight 1, 8 Tokens."
 										}
 									}
 								}
@@ -160,7 +160,7 @@
 												"common",
 												"rare"
 											],
-											"description": "How rare it is, which decides what it costs. common: 6-8 diamond, 2 in stock, weight 4. rare: 14-18 diamond, 1 in stock, weight 1."
+											"description": "How rare it is, which decides what it costs. common: 6-8 diamond, 2 in stock, weight 4, 10 Tokens. rare: 14-18 diamond, 1 in stock, weight 1."
 										}
 									}
 								}
