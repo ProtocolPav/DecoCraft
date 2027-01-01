@@ -5,7 +5,7 @@ import { burn } from "./candles";
 import { showsTime } from "./clock";
 import { oxidize } from "./copper";
 import { dropContents } from "./drops";
-import { interact } from "./interact";
+import { interact, isForWater } from "./interact";
 import { joins } from "./joins";
 
 // Everything DecoCraft adds is an ornament: something to look at, that the rest of the world doesn't build on. Most of that
@@ -128,9 +128,11 @@ export default function registerOrnaments() {
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack, faceLocation } = event;
         if (!itemStack || !ours(block.typeId)) return;
-        if (!places(itemStack.typeId)) return;
-        event.cancel = true;
+        // Nothing can be placed on our blocks. And on one that's for clicking, the click is all that happens, like with a door:
+        // a pearl isn't thrown, food isn't eaten, and holding the button down doesn't click again
         const prop = PROPS[block.typeId];
+        if (!places(itemStack.typeId) && (!prop || isForWater(prop, itemStack.typeId))) return;
+        event.cancel = true;
         if (prop && event.isFirstEvent) clickLater(block, () => interact(prop, block, player, faceLocation));
     });
 }

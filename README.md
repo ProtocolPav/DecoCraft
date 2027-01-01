@@ -9,7 +9,8 @@ Download the `.mcaddon` from the [latest release](https://github.com/ProtocolPav
 then add DecoCraft to your world under **Behaviour Packs**. The blocks are in the Creative menu under **Construction**, in
 a *DecoCraft* group for each set, or you can buy them from the Peddler. There are no crafting recipes yet.
 
-**Click with an item to add it. Click with an empty hand to take it back, or to open, close and switch things.**
+**Click with an item to add it. Click with an empty hand, or anything the block doesn't use, to take it back, or to open, close and
+switch things.**
 
 What each block does is in the **[block log](docs/README.md)**. For now that's
 [Winter 2026](docs/sets/winter-2026.md), which is on sale until the end of February 2027, and [Sleepy Time](docs/sets/sleepy-time.md),

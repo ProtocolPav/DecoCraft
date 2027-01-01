@@ -17,7 +17,9 @@ These are about clicking. How blocks behave in the world, and where they can go,
 - **Click with an empty hand** to take the last thing back. If a block has something to open, close or switch, an empty hand
   does that instead, and you **sneak** to take things out.
 - **Breaking a block** drops everything that was in or on it.
-- **Items a block doesn't use** do nothing to it.
+- **Items a block doesn't use** count as an empty hand, so you don't have to put them away first. The sets' pages only say "empty hand".
+  The item isn't used: a pearl isn't thrown, and food isn't eaten. Only buckets for water are left to the game.
+- **Items a block does use** do nothing if it has no room for them. A fifth pillow doesn't take one off.
 - **Tooltips** are only for what you wouldn't find out by yourself. [More about them](rules.md#tooltips).
 - **Light** goes from 0 to 15. A torch is 14.
 

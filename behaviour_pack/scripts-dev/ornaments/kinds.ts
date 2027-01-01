@@ -1,4 +1,5 @@
 // The kinds of ornament there are, by what a click does to them. Each set has a props.ts that says which kind its blocks are.
+// Where it says "an empty hand", anything the block doesn't use works too.
 
 import type { Moment } from "./score";
 
@@ -106,5 +107,20 @@ export const COLOURS = ["white", "light_gray", "gray", "black", "brown", "red", 
 /** Every candle there is. */
 export const CANDLES = ["minecraft:candle", ...COLOURS.map((c) => `minecraft:${c}_candle`)];
 export const LIGHTERS = ["minecraft:flint_and_steel", "minecraft:fire_charge"];
+
+/** Whether a block does something of its own with an item, even if it can't right now: a full pile of pillows still uses pillows. */
+export function uses(prop: Prop, item: string): boolean {
+    switch (prop.kind) {
+        case "counter":
+        case "slots": return prop.item === item;
+        case "holder": return prop.contents.some((c) => c.item === item || c.leaves === item) || item in (prop.dyes?.colours ?? {});
+        case "decorate": return prop.parts.some((p) => p.item === item);
+        case "build": return prop.steps.includes(item);
+        case "candlestick": return CANDLES.includes(item) || LIGHTERS.includes(item);
+        case "cycle":
+        case "shake":
+        case "tune": return false;
+    }
+}
 
 export const EMPTY = "empty";

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { COLOURS } from "../behaviour_pack/scripts-dev/ornaments/kinds";
 import { PROPS } from "../behaviour_pack/scripts-dev/props";
-import { blocks, components, setup } from "./minecraft";
+import { blocks, components, handlers, setup } from "./minecraft";
 
 const { places } = await import("../behaviour_pack/scripts-dev/ornaments");
 
@@ -29,12 +29,22 @@ describe("nothing can be placed on them", () => {
         presents.click();
         expect([presents.state("count"), presents.player.count("decocraft:presents")]).toEqual([2, 4]);
     });
-    test("food, tools and water are left to the game", () => {
-        for (const item of ["minecraft:apple", "minecraft:diamond_axe", "minecraft:water_bucket", "minecraft:bucket"]) {
-            const s = setup("decocraft:snow_globe_2026");
-            s.player.hold(item);
-            expect(s.click().cancel).toBe(false);
-        }
+    test("water is left to the game", () => {
+        for (const id of blocks.keys())
+            for (const item of ["minecraft:water_bucket", "minecraft:bucket", "minecraft:axolotl_bucket"]) {
+                const s = setup(id), before = s.block.permutation;
+                s.player.hold(item);
+                expect(s.click().cancel).toBe(false);
+                expect(s.block.permutation).toBe(before);
+            }
+    });
+    test("other items only click on blocks that are for clicking", () => {
+        for (const item of ["minecraft:apple", "minecraft:ender_pearl", "minecraft:diamond_sword"])
+            for (const [id, clicks] of [["decocraft:snow_globe_2026", true], ["decocraft:cuddly_fox", false]] as const) {
+                const s = setup(id);
+                s.player.hold(item);
+                expect(s.click().cancel).toBe(clicks);
+            }
         expect(places("minecraft:sweet_berries")).toBe(false);
     });
     test("other blocks are left alone", () => {
@@ -118,14 +128,45 @@ describe("every prop", () => {
             if (prop.kind === "slots") for (const s of prop.slots) expect(states[s.state]).toHaveLength(2);
         }
     });
-    test("ignores unrelated items", () => {
+    test("does the same for an item it doesn't use as for an empty hand", () => {
+        let changed = 0;
         for (const id of Object.keys(PROPS)) {
-            const s = setup(id);
-            const before = s.block.permutation;
-            s.player.hold("minecraft:dirt", 5);
-            s.click();
-            expect(s.block.permutation).toBe(before);
-            expect(s.player.count("minecraft:dirt")).toBe(5);
+            const states = blocks.get(id)!;
+            // Every value of each of its states, with the others full
+            const full = Object.fromEntries(Object.entries(states).map(([k, v]) => [k, v.at(-1)!]));
+            for (const [name, values] of Object.entries(states)) for (const value of values) for (const sneaking of [false, true]) {
+                const result = (item?: string) => {
+                    const s = setup(id, { ...full, [name]: value });
+                    const before = s.block.permutation;
+                    s.player.isSneaking = sneaking;
+                    s.player.hold(item, 5);
+                    s.click();
+                    if (item) expect([s.player.items[0]?.typeId, s.player.items[0]?.amount]).toEqual([item, 5]);
+                    if (s.block.permutation !== before) changed++;
+                    return [s.block.permutation.getAllStates(), s.player.items.slice(1).map((i) => i && [i.typeId, i.amount]), s.dimension.sounds];
+                };
+                const empty = result();
+                for (const item of ["minecraft:dirt", "minecraft:apple", "minecraft:emerald", "minecraft:iron_pickaxe"]) expect(result(item)).toEqual(empty);
+            }
         }
+        expect(changed).toBeGreaterThan(100);
+    });
+    test("doesn't give anything back for an item it uses, but has no room for", () => {
+        for (const [id, item, states] of [
+            ["pillow", "decocraft:pillow", { "decocraft:count": 4 }], ["slippers", "minecraft:leather", { "decocraft:animal": "cow" }],
+            ["dream_charm", "minecraft:feather", { "decocraft:feathers": true }], ["gingerbread_castle", "minecraft:cookie", { "decocraft:stage": 6 }],
+        ] as const) {
+            const s = setup(`decocraft:${id}`, states), before = s.block.permutation;
+            s.player.hold(item, 3);
+            s.click();
+            expect([s.block.permutation, s.player.count(item)]).toEqual([before, 3]);
+        }
+    });
+    test("counts holding the button down as one click", () => {
+        const s = setup("decocraft:picture_book"), before = s.block.permutation;
+        s.player.hold("minecraft:apple");
+        const event = { block: s.block, player: s.player, itemStack: s.player.items[0], isFirstEvent: false, cancel: false };
+        handlers.interact(event);
+        expect([event.cancel, s.block.permutation]).toEqual([true, before]);
     });
 });

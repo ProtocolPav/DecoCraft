@@ -1,7 +1,7 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune } from "./kinds";
+import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune, uses } from "./kinds";
 import { candlestick } from "./candles";
 import { waxOrScrape } from "./copper";
 import { changeAll, joining } from "./joins";
@@ -28,10 +28,16 @@ function tooSoon(player: Player) {
     return false;
 }
 
+/** They put water in a block or take it out, which the game does by itself. */
+const WATER = /^minecraft:((water|cod|salmon|pufferfish|tropical_fish|axolotl|tadpole)_)?bucket$/;
+export const isForWater = (prop: Prop, item: string) => WATER.test(item) && !uses(prop, item);
+
 export function interact(prop: Prop, block: Block, player: Player, at?: Vector3) {
     if (tooSoon(player)) return;
-    const held = heldItem(player)?.typeId;
-    if (held && waxOrScrape(block, player, held)) return;
+    const item = heldItem(player)?.typeId;
+    if (item && (isForWater(prop, item) || waxOrScrape(block, player, item))) return;
+    // Something the block doesn't use is the same as an empty hand, so you don't have to put it away first
+    const held = item && uses(prop, item) ? item : undefined;
     switch (prop.kind) {
         case "counter": return counter(prop, block, player, held);
         case "holder": return holder(prop, block, player, held);

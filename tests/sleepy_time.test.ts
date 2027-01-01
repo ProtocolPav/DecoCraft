@@ -96,10 +96,6 @@ describe("allay music box", () => {
     });
     test("an empty hand winds it up, and it faces you again when the tune is over", () => {
         const s = setup("decocraft:allay_music_box");
-        s.player.hold("minecraft:apple");
-        s.click();
-        expect(s.dimension.sounds).toHaveLength(0);
-        s.player.hold();
         s.click();
         const seen = new Set([s.state("turn")]);
         for (const _ of LULLABY) { tick(); seen.add(s.state("turn")); }
@@ -113,9 +109,6 @@ test("glow squid night light: an empty hand goes through dim, bright and off, an
     const { description, permutations } = JSON.parse(readFileSync("behaviour_pack/blocks/sleepy_time/glow_squid_night_light.json", "utf8"))["minecraft:block"];
     const s = setup(ID, { "decocraft:mode": description.states["decocraft:mode"][0] });
     const seen = [s.state("mode")];
-    s.player.hold("minecraft:apple"); s.click();
-    expect(s.state("mode")).toBe("dim"); // only an empty hand
-    s.player.hold();
     for (let i = 0; i < 3; i++) { s.click(); seen.push(s.state("mode")); }
     expect(seen).toEqual(["dim", "bright", "off", "dim"]);
     const light = (mode: string) => permutations.find((p: any) => p.condition.endsWith(`== '${mode}'`))?.components["minecraft:light_emission"] ?? 0;
