@@ -29,5 +29,5 @@ Only operators can, and he stays where he is. Nothing hurts or moves him.
 - **His shop is a menu, not a trade table.** A mob keeps the trades it spawned with, so he'd never sell a set from a later update. The menu is made
   from `collector/shop.json` each time he's clicked, and `bun run trades` writes that from every set's price list.
 - **Minicraft's things are entities,** so what players carry is their spawn eggs. He takes every item called `fmb:…_spawn_egg` or
-  `fmh:…_spawn_egg`, all 587 of them, without a list.
+  `fmh:…_spawn_egg`, 324 mini blocks and 261 heads, without a list. Only the eggs of its two traders, the Lumberjack and Frosty, don't count.
 - **The dates** and the 16 are in `behaviour_pack/scripts-dev/collector/offer.ts`.

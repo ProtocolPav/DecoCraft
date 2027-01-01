@@ -31,11 +31,11 @@ beforeEach(async () => {
 });
 
 test("16 old blocks make a Token, with mini blocks and mob heads mixed", () => {
-    carry([GRASS, 10], [COW, 9], ["minecraft:cow_spawn_egg", 5]);
+    carry([GRASS, 10], [COW, 9], ["minecraft:cow_spawn_egg", 5], ["fmb:lumberjack_spawn_egg", 16]);
     talk();
     forms[0].press("Hand in 16 for");
     expect([player.count(GRASS), player.count(COW), player.count(TOKEN)]).toEqual([0, 3, 1]);
-    expect(player.count("minecraft:cow_spawn_egg")).toBe(5);
+    expect([player.count("minecraft:cow_spawn_egg"), player.count("fmb:lumberjack_spawn_egg")]).toEqual([5, 16]);
     // Not enough for another one
     forms[0].press("Hand in 16 for");
     expect([player.count(COW), player.count(TOKEN)]).toEqual([3, 1]);

@@ -6,8 +6,8 @@ export const SPEND_UNTIL = "2027-04-30";
 export const OLD_PER_TOKEN = 16;
 export const TOKEN = "decocraft:token";
 
-/** Minicraft's mini blocks (fmb) and mob heads (fmh) are entities, so what players carry is their spawn eggs. */
-export const isOld = (typeId: string) => /^fm[bh]:\w+_spawn_egg$/.test(typeId);
+/** Minicraft's mini blocks (fmb) and mob heads (fmh) are entities, so what players carry is their spawn eggs. Its two traders are fmb too. */
+export const isOld = (typeId: string) => /^fm[bh]:(?!(?:lumberjack|frosty)_)\w+_spawn_egg$/.test(typeId);
 export const isToken = (typeId: string) => typeId === TOKEN;
 
 const DAY = 24 * 60 * 60 * 1000;
