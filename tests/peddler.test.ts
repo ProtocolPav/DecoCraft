@@ -174,7 +174,7 @@ test("the price table in the rules matches tools/prices.json", () => {
         .filter((l) => l.startsWith("|") && l.includes("`")).slice(1)
         .map((l) => l.replaceAll("`", "").split("|").slice(1, -1).map((c) => c.trim()));
     const prices = JSON.parse(readFileSync("tools/prices.json", "utf8"));
-    const row = (type: string, rarity: string, c: any) => [type, rarity, c.price ? `${c.price}s` : "nothing", `${c.stock}`, `${c.weight ?? ""}`];
+    const row = (type: string, rarity: string, c: any) => [type, rarity, c.price ? `${c.price}s` : "nothing", `${c.stock}`, `${c.weight ?? ""}`, `${c.tokens ?? ""}`];
     expect(table).toEqual(Object.entries<any>(prices).flatMap(([type, p]) =>
         p.rarities ? Object.entries(p.rarities).map(([r, c], i) => row(i ? "" : type, r, c)) : [row(type, "", p)]));
 });

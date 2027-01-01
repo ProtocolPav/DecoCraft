@@ -1,0 +1,121 @@
+{
+	"sleepy_time": [
+		{
+			"item": "decocraft:pillow",
+			"amount": 2,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:counting_sheep",
+			"amount": 2,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:slippers",
+			"amount": 1,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:candlestick",
+			"amount": 1,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:midnight_snack",
+			"amount": 1,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:picture_book",
+			"amount": 1,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:quilt",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:dream_charm",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:bedside_clock",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:cuddly_bee",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:cuddly_creeper",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:cuddly_panda",
+			"amount": 1,
+			"tokens": 3
+		},
+		{
+			"item": "decocraft:cuddly_fox",
+			"amount": 1,
+			"tokens": 3
+		},
+		{
+			"item": "decocraft:cuddly_axolotl",
+			"amount": 1,
+			"tokens": 5
+		},
+		{
+			"item": "decocraft:cuddly_warden",
+			"amount": 1,
+			"tokens": 8
+		},
+		{
+			"item": "decocraft:allay_music_box",
+			"amount": 1,
+			"tokens": 10
+		},
+		{
+			"item": "decocraft:glow_squid_night_light",
+			"amount": 1,
+			"tokens": 10
+		}
+	],
+	"winter_2026": [
+		{
+			"item": "decocraft:presents",
+			"amount": 4,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:fairy_lights",
+			"amount": 4,
+			"tokens": 1
+		},
+		{
+			"item": "decocraft:stocking",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:wreath",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:little_spruce",
+			"amount": 1,
+			"tokens": 2
+		},
+		{
+			"item": "decocraft:gingerbread_castle",
+			"amount": 1,
+			"tokens": 10
+		}
+	]
+}

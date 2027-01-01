@@ -32,6 +32,11 @@ Operators can use `/scriptevent decocraft:peddler status` to see when he might c
 To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
 would. Put `winter_2026` or `sleepy_time` behind it to choose what he brings. He doesn't visit while the `doMobSpawning` game rule is off.
 
+### The Collector
+Trades old blocks for new ones, for players who come from Minicraft. Any 16 of its mini blocks and mob heads make a **Token**, and Tokens buy
+DecoCraft blocks. He takes old blocks until 1 February 2027, and Tokens until 1 August 2027. He doesn't turn up by himself: operators place him
+with `/scriptevent decocraft:collector`. [Everything about him](docs/collector.md)
+
 ### Achievements
 Since 26.50, Minecraft turns achievements off in any world with a behaviour pack from outside the Marketplace
 ([MCPE-242529](https://bugs.mojang.com/browse/MCPE/issues/MCPE-242529), "Works As Intended"). DecoCraft is marked as an
@@ -44,7 +49,8 @@ You need [Bun](https://bun.sh) and Node.
 bun install
 bun run bundle   # behaviour_pack/scripts-dev -> behaviour_pack/scripts/main.js
 bun run models   # Blockbench models -> geometry and textures
-bun run trades   # the Peddler's price lists -> trade tables, and their schema
+bun run trades   # the Peddler's price lists -> trade tables, their schema and the Collector's shop
+bun run icons    # the pictures in the Collector's menu, after changing a model or a price list
 bun run check    # types, models, packs and interactions
 bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 ```
@@ -61,6 +67,8 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
   the [block log](docs/README.md) too, which `bun run check` compares with the code.
 - **What the Peddler sells** is in `behaviour_pack/trading-dev`, one file per set, and what it costs is in `tools/prices.json`. Change
   them, then run `bun run trades`. [The rules](docs/rules.md#what-the-peddler-asks-for) explain both.
+- **What the Collector sells** comes from the same price lists. His dates and how many old blocks make a Token are in
+  `behaviour_pack/scripts-dev/collector/offer.ts`.
 - **Which set is in season, and until when,** is in `behaviour_pack/scripts-dev/peddler/seasons.ts`.
 - **How often he visits** is `CHANCES` in `behaviour_pack/scripts-dev/peddler/visits.ts`.
 - **Which part shows when** is `bone_visibility` in the block's file in `behaviour_pack/blocks`.

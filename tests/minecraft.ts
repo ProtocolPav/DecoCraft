@@ -36,22 +36,28 @@ class ItemStack {
     getComponent(name: string) { return name === "minecraft:durability" && /flint_and_steel|_axe$/.test(this.typeId) ? this.wear : undefined; }
 }
 export class Player {
-    id = "steve"; isSneaking = false; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
+    id = "steve"; isSneaking = false; isValid = true; selectedSlotIndex = 0; location = { x: 0, y: 0, z: 0 };
     items: (ItemStack | undefined)[] = Array(36).fill(undefined);
     constructor(readonly dimension: Dimension, public mode = "Survival") {}
     messages: string[] = [];
     sendMessage(m: string) { this.messages.push(m); }
     getGameMode() { return this.mode; }
+    getRotation() { return { x: 0, y: 90 }; }
     getComponent() {
         const items = this.items;
         return { container: {
+            size: items.length,
             getSlot: (i: number) => ({
                 hasItem: () => !!items[i], getItem: () => items[i], setItem: (s?: ItemStack) => { items[i] = s; },
                 get amount() { return items[i]!.amount; }, set amount(n) { items[i]!.amount = n; },
             }),
             addItem: (s: ItemStack) => {
-                const same = items.find((o) => o?.typeId === s.typeId && o.amount < o.maxAmount);
-                if (same) { same.amount++; return; }
+                for (const same of items.filter((o) => o?.typeId === s.typeId && o.amount < o.maxAmount)) {
+                    const fits = Math.min(s.amount, same!.maxAmount - same!.amount);
+                    same!.amount += fits;
+                    s.amount -= fits;
+                    if (!s.amount) return;
+                }
                 const free = items.findIndex((o, i) => !o && i > 0); // keep the hand empty, for clearer tests
                 if (free < 0) return s;
                 items[free] = s;
@@ -111,9 +117,12 @@ export const overworld = {
     playSound: (s: string) => { overworld.sounds.push(s); },
     ground: (_: { x: number; z: number }): any => solid(),
     getPlayers: () => overworld.players,
-    getEntities: () => overworld.peddlers,
+    getEntities: (q?: { type?: string }) => overworld.peddlers.filter((p) => !p.id || !q?.type || p.id === q.type),
     getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
-    spawnEntity: (id: string, at: any, options?: any) => { overworld.peddlers.push({ id, at, location: at, event: options?.spawnEvent }); },
+    spawnEntity: (id: string, at: any, options?: any) => { 
+        const mob = { id, at, location: at, event: options?.spawnEvent, turned: options?.initialRotation, typeId: id, kill: () => { mob.remove(); return true; }, remove: () => { overworld.peddlers.splice(overworld.peddlers.indexOf(mob), 1); } };
+        overworld.peddlers.push(mob);
+    },
 };
 export const solid = (typeId = "minecraft:grass_block", more = {}) =>
     ({ typeId, y: 64, isAir: false, isLiquid: false, above: () => ({ isAir: true }), ...more });
@@ -127,7 +136,7 @@ export const system = {
 export const clock = { time: 0 };
 export const world = { getTimeOfDay: () => clock.time, gameRules: { doTileDrops: true, doMobSpawning: true },
     getDynamicProperty: (k: string) => properties.get(k), setDynamicProperty: (k: string, v: unknown) => { v === undefined ? properties.delete(k) : properties.set(k, v); },
-    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact") }, afterEvents: { playerPlaceBlock: event("placed") } };
+    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact"), playerInteractWithEntity: event("talk") }, afterEvents: { playerPlaceBlock: event("placed"), entityHitEntity: event("hit") } };
 
 mock.module("@minecraft/server", () => ({
     BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
@@ -136,6 +145,34 @@ mock.module("@minecraft/server", () => ({
     EntityComponentTypes: { Inventory: "minecraft:inventory" },
     ItemComponentTypes: { Durability: "minecraft:durability", Enchantable: "minecraft:enchantable" },
 }));
+
+// The menus, as far as DecoCraft uses them: what was added to a form, with what it says right now
+class Observable { constructor(private data: any) {} getData() { return this.data; } setData(data: any) { this.data = data; } }
+const now = (v: any) => v instanceof Observable ? v.getData() : v;
+const shown = (x: { options: any }) => now(x.options.visible) !== false;
+const plain = (v: any): string => { const t = now(v); return typeof t === "string" ? t : (t.rawtext ?? [t]).map((r: any) => r.text ?? r.translate).join(""); };
+export class Form {
+    texts: { text: any; options: any }[] = []; buttons: { label: any; click: () => void; options: any }[] = [];
+    close!: () => void;
+    constructor(readonly player: Player, readonly title: any) {}
+    label(text: any, options: any = {}) { this.texts.push({ text, options }); return this; }
+    header(text: any, options: any = {}) { return this.label(text, options); }
+    spacer() { return this; }
+    divider() { return this; }
+    closeButton() { return this; }
+    button(label: any, click: () => void, options: any = {}) { this.buttons.push({ label, click, options }); return this; }
+    show() { forms.push(this); return new Promise<void>((done) => { this.close = done; }); }
+    /** The texts you can see, without their colours. */
+    get says() { return this.coloured.map((t) => t.replace(/§./g, "")); }
+    get coloured() { return this.texts.filter(shown).map((t) => plain(t.text)); }
+    /** The buttons you can see, and whether they can be pressed. */
+    get offers() { return Object.fromEntries(this.buttons.filter(shown).map((b) => [plain(b.label), now(b.options.disabled) !== true])); }
+    /** Presses a button like a slow player would: even if it has been turned off in the meantime. */
+    press(start: string) { const named = this.buttons.filter((x) => plain(x.label).startsWith(start)), b = named.find(shown) ?? named[0]; if (!b) throw new Error(`no button "${start}"`); b.click(); }
+}
+/** Every menu that was opened. */
+export const forms: Form[] = [];
+mock.module("@minecraft/server-ui", () => ({ CustomForm: Form, ObservableString: Observable, ObservableBoolean: Observable }));
 await import("../behaviour_pack/scripts-dev/main");
 handlers.startup({ blockComponentRegistry: { registerCustomComponent: (name: string, c: any) => { components[name] = c; } } });
 

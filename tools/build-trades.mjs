@@ -2,6 +2,7 @@
 // Run it after changing a price: `bun run trades`. With --check it only reports files that are out of date (used by CI).
 //
 // A price list says what he sells, tools/prices.json says what that costs, and docs/rules.md, "What the Peddler asks for", explains both.
+// The Collector's shop comes from the same lists: everything that has a number of Tokens in tools/prices.json.
 // This also writes tools/price-list.schema.json, which editors use to suggest words and underline mistakes in a price list.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -11,6 +12,7 @@ const LISTS = "behaviour_pack/trading-dev";
 const TABLES = "behaviour_pack/trading/decocraft";
 const PRICES = "tools/prices.json";
 const SCHEMA = "tools/price-list.schema.json";
+const SHOP = "behaviour_pack/scripts-dev/collector/shop.json";
 const check = process.argv.includes("--check");
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -20,7 +22,8 @@ const fail = (where, problem) => { throw new Error(`${where}: ${problem}`); };
 const ours = ["blocks", "items"]
     .flatMap((folder) => readdirSync(`behaviour_pack/${folder}`, { recursive: true }).map((f) => `behaviour_pack/${folder}/${f}`))
     .filter((f) => f.endsWith(".json"))
-    .map((f) => Object.values(json(f)).find((v) => v.description).description.identifier.replace("decocraft:", ""));
+    .map((f) => Object.values(json(f)).find((v) => v.description).description.identifier.replace("decocraft:", ""))
+    .filter((id) => id !== "token"); // only the Collector deals in those
 const names = (ids) => [...new Set(ids)].sort().join("|");
 const AMOUNT = "(?:[1-9]|[1-5][0-9]|6[0-4])";
 const OURS = names(ours);
@@ -97,8 +100,19 @@ function table(file) {
     return { tiers: [{ total_exp_required: 0, groups }] };
 }
 
+// --- The Collector's shop: every set, with what each thing costs in Tokens
+function tokenShop(file) {
+    return json(join(LISTS, file)).sections.flatMap(({ type, trades }) => trades.flatMap(({ item, rarity }) => {
+        const { tokens } = cost(type, rarity, file);
+        if (!tokens) return [];
+        const [amount, id] = item.split(" ");
+        return [{ item: `decocraft:${id}`, amount: +amount, tokens }];
+    }));
+}
+
 // --- The schema
-const costs = ({ price, stock, weight }) => [price ?? "no money", `${stock} in stock`, ...(weight ? [`weight ${weight}`] : [])].join(", ");
+const costs = ({ price, stock, weight, tokens }) =>
+    [price ?? "no money", `${stock} in stock`, ...(weight ? [`weight ${weight}`] : []), ...(tokens ? [`${tokens} Token${tokens === 1 ? "" : "s"}`] : [])].join(", ");
 const schema = {
     $schema: "http://json-schema.org/draft-07/schema#",
     $comment: "Written by `bun run trades` from tools/prices.json and the packs. Don't change it by hand.",
@@ -157,7 +171,9 @@ const schema = {
 };
 
 // --- Write them, or only compare
-const files = [[SCHEMA, schema], ...readdirSync(LISTS).filter((f) => f.endsWith(".json")).map((f) => [join(TABLES, basename(f)), table(f)])];
+const lists = readdirSync(LISTS).filter((f) => f.endsWith(".json")).sort();
+const files = [[SCHEMA, schema], ...lists.map((f) => [join(TABLES, f), table(f)]),
+    [SHOP, Object.fromEntries(lists.map((f) => [basename(f, ".json"), tokenShop(f)]))]];
 let stale = 0;
 for (const [path, content] of files) {
     const text = JSON.stringify(content, null, "\t") + "\n";

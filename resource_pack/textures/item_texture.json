@@ -10,6 +10,9 @@
 		},
 		"decocraft:picture_book": {
 			"textures": "textures/items/sleepy_time/picture_book"
+		},
+		"decocraft:token": {
+			"textures": "textures/items/token"
 		}
 	}
 }
