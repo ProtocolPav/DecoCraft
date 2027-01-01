@@ -281,7 +281,8 @@
 							"value": 24
 						}
 					]
-				}
+				},
+				"remove_child_entities": true
 			},
 			"minecraft:health": {
 				"max": 20,
@@ -323,6 +324,19 @@
 			"minecraft:pushable": {
 				"is_pushable": true,
 				"is_pushable_by_piston": true
+			},
+			"minecraft:spawn_entity": {
+				"entities": [
+					{
+						"max_wait_time": 0,
+						"min_wait_time": 0,
+						"num_to_spawn": 1,
+						"single_use": true,
+						"should_leash": true,
+						"spawn_entity": "minecraft:donkey",
+						"spawn_event": "minecraft:spawn_adult"
+					}
+				]
 			},
 			"minecraft:timer": {
 				"looping": false,

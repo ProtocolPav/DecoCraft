@@ -137,7 +137,7 @@ test("one click opens one menu, without using what's in the hand, and others are
 test("operators place him where they stand, and take him away again", () => {
     const say = (message: string) => handlers.command({ id: "decocraft:collector", message, sourceEntity: player });
     say("");
-    expect(overworld.peddlers).toMatchObject([{ id: "decocraft:collector", at: player.location, turned: 90 }]);
+    expect(overworld.peddlers).toMatchObject([{ typeId: "decocraft:collector", at: player.location, turned: 90 }]);
     say("romove");
     expect(overworld.peddlers).toHaveLength(1);
     say("remove");

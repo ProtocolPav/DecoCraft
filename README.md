@@ -16,18 +16,22 @@ What each block does is in the **[block log](docs/README.md)**. For now that's
 which is always on sale.
 
 ### The Peddler
-A travelling merchant who turns up on his own, a little more often than the wandering trader. Two rings of a bell tell players
-nearby that he's here. Each visit he brings five
+A travelling merchant who turns up on his own with a donkey, 24 blocks from a random player in the Overworld. Every 20 minutes of play
+he has a chance to come: 5%, then 10%, then 20% until he does, which makes it about every two hours. If nobody is in the Overworld when he would come, that visit is lost and the
+chances start over. Each visit he brings five
 things from one set: a small thing, two decorations, a showpiece and a bargain. He wants emeralds for the small things, and what
 it's made of on top for the decorations. Showpieces take diamonds and something special, and for a bargain he wants something odd
 that changes from visit to visit. Once he's sold out, or has stayed 40 to
-60 minutes, he leaves when nobody is within 24 blocks.
+60 minutes, he leaves when nobody is within 24 blocks, and takes the donkey with him. If the next visit is due before that, it waits until
+nobody is close to him, and then replaces him.
 
-Most sets are only on sale for a season. Seasons go by the date on the computer that runs the world, and end by themselves. Sets that are
-always on sale take turns with the season's: until the end of February 2027 he brings Winter 2026 on two visits out of three, and
-[Sleepy Time](docs/sets/sleepy-time.md) on the others.
+Most sets are permanent, like [Sleepy Time](docs/sets/sleepy-time.md): he sells them all year. Only a few are on sale for a season, like
+[Winter 2026](docs/sets/winter-2026.md). While a season is on, he brings its set on some visits and a permanent one on the others. For
+Winter 2026 that's two visits out of three, until the end of February 2027. Seasons go by the date on the computer that runs the world,
+and end by themselves.
 
-Operators can use `/scriptevent decocraft:peddler status` to see when he might come next, or what keeps him away.
+Operators can use `/scriptevent decocraft:peddler status` to see when he might come next or what keeps him away, and how often he has come
+so far. Visits that operators start themselves don't count, and don't get in the way of his own.
 
 To try him out, use `/summon decocraft:peddler`, or `/scriptevent decocraft:peddler` to have him arrive like he normally
 would. Put `winter_2026` or `sleepy_time` behind it to choose what he brings. He doesn't visit while the `doMobSpawning` game rule is off.

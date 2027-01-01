@@ -14,6 +14,8 @@ beforeEach(() => {
     overworld.players = [new Player(overworld as any)];
     overworld.peddlers = [];
     overworld.sounds = [];
+    overworld.unloaded.clear();
+    overworld.elsewhere = [];
     timers.length = 0;
     overworld.ground = () => solid();
     world.gameRules.doMobSpawning = true;
@@ -21,37 +23,105 @@ beforeEach(() => {
 });
 
 describe("visits", () => {
+    const player = () => overworld.players[0];
+    const status = () => { handlers.command({ id: "decocraft:peddler", message: "status", sourceEntity: player() }); return player().messages.at(-1)!; };
+    /** Walks away from wherever he is. */
+    const wander = (x = 1000) => { player().location = { x, y: 64, z: 0 }; };
+
     test("are decided once a day, and get likelier until he comes", () => {
-        random.mockReturnValue(0.09); // only the third day's chance is high enough
+        random.mockReturnValue(0.19); // only the third day's chance is high enough
         day(); day();
         expect(overworld.peddlers).toHaveLength(0);
         day();
         expect(overworld.peddlers).toHaveLength(1);
         expect(properties.get("decocraft:peddler_days")).toBe(0);
     });
-    test("happen a little more often than the wandering trader's", () => {
-        const average = (c: number[]) => { let days = 0, left = 1; for (let d = 0; d < 2000; d++) { days += left; left *= 1 - c[Math.min(d, 2)]; } return days; };
-        const times = average([0.025, 0.05, 0.075]) / average(CHANCES);
-        expect(times).toBeGreaterThan(1.2);
-        expect(times).toBeLessThan(1.5);
+    test("happen about every two hours of play", () => {
+        let days = 0, left = 1;
+        for (let d = 0; d < 2000; d++) { days += left; left *= 1 - CHANCES[Math.min(d, 2)]; }
+        expect(days * 20 / 60).toBeCloseTo(2.1, 1);
     });
-    test("start with two rings of a bell", () => {
-        random.mockReturnValue(0);
-        day();
-        timers.forEach((run) => run());
-        expect(overworld.sounds).toEqual(["block.bell.hit", "block.bell.hit"]);
+    test("are quiet, and 24 blocks away from a player", () => {
+        for (const turn of [0, 0.25, 0.4, 0.7, 0.99]) {
+            overworld.peddlers = [];
+            properties.set("decocraft:peddler_due", true);
+            random.mockReturnValue(turn);
+            checkForVisit();
+            const { x, z } = overworld.peddlers[0].at;
+            expect(Math.abs(Math.hypot(x, z) - 24)).toBeLessThan(1.5);
+        }
+        expect([overworld.sounds, timers]).toEqual([[], []]);
     });
-    test("don't overlap, and stop when mob spawning is off or nobody's on", () => {
+    test("stop when mob spawning is off or nobody's on", () => {
         random.mockReturnValue(0);
-        day(); day(); day();
-        expect(overworld.peddlers).toHaveLength(1);
-        overworld.peddlers = [];
         world.gameRules.doMobSpawning = false;
         day();
         world.gameRules.doMobSpawning = true;
         overworld.players = [];
         day();
         expect(overworld.peddlers).toHaveLength(0);
+    });
+    test("are lost if nobody is in the Overworld when he'd come, and the chances start over", () => {
+        random.mockReturnValue(0.99);
+        day(); day();
+        expect(status()).toContain("with a chance of 20%");
+        overworld.elsewhere = overworld.players.splice(0);
+        random.mockReturnValue(0);
+        day();
+        overworld.players = overworld.elsewhere.splice(0);
+        expect(status()).toContain("in 20 minutes, with a chance of 5%");
+        checkForVisit();
+        expect(overworld.peddlers).toHaveLength(0);
+        // An unlucky roll still makes the next one likelier, wherever everyone is
+        overworld.elsewhere = overworld.players.splice(0);
+        random.mockReturnValue(0.99);
+        day();
+        overworld.players = overworld.elsewhere.splice(0);
+        expect(status()).toContain("with a chance of 10%");
+    });
+    test("replace the last one, but not while a player is close to him", () => {
+        random.mockReturnValue(0);
+        day();
+        const [first] = overworld.peddlers;
+        player().location = { x: 10, y: 65, z: 0 };
+        day(); day();
+        expect(overworld.peddlers).toEqual([first]);
+        expect(status()).toContain("until nobody is within 24 blocks of the last one");
+        // It wasn't lost: he comes as soon as the player has walked away
+        wander();
+        checkForVisit();
+        expect(overworld.peddlers).toHaveLength(1);
+        expect(overworld.peddlers[0]).not.toBe(first);
+    });
+    test("don't wait for one in chunks that aren't loaded, who leaves once someone has come back and gone", () => {
+        random.mockReturnValue(0);
+        day();
+        const [first] = overworld.peddlers;
+        wander();
+        overworld.unloaded.add(first);
+        day();
+        expect(overworld.peddlers).toHaveLength(2);
+        // Back to where he was left behind: you can still trade with him
+        random.mockReturnValue(0.99);
+        player().location = { x: 10, y: 65, z: 0 };
+        overworld.unloaded.clear();
+        checkForVisit();
+        expect(overworld.peddlers).toContain(first);
+        player().location = { x: 500, y: 65, z: 0 };
+        checkForVisit();
+        expect(overworld.peddlers).not.toContain(first);
+        expect(overworld.peddlers).toHaveLength(1);
+    });
+    test("leave the ones alone that operators bring", () => {
+        handlers.command({ id: "decocraft:peddler", message: "", sourceEntity: player() });
+        const [brought] = overworld.peddlers;
+        random.mockReturnValue(0);
+        day(); // the player is right next to him, and still a visit comes
+        expect(overworld.peddlers).toHaveLength(2);
+        wander();
+        day();
+        expect(overworld.peddlers).toContain(brought);
+        expect(status()).toContain("come 2 times by himself");
     });
     test("wait for a good spot: not water, leaves or an unloaded chunk", () => {
         random.mockReturnValue(0);
@@ -62,17 +132,15 @@ describe("visits", () => {
         expect(overworld.peddlers).toHaveLength(0);
         overworld.ground = () => solid();
         checkForVisit();
-        expect(overworld.peddlers).toMatchObject([{ id: "decocraft:peddler", at: { x: 12.5, y: 65, z: 0.5 } }]);
+        expect(overworld.peddlers).toMatchObject([{ typeId: "decocraft:peddler", at: { x: 24.5, y: 65, z: 0.5 } }]);
     });
     test("tell operators when the next one might be, or what's in the way", () => {
-        const player = overworld.players[0];
-        const status = () => { handlers.command({ id: "decocraft:peddler", message: "status", sourceEntity: player }); return player.messages.at(-1); };
-        expect(status()).toContain("in 20 minutes, with a chance of 3.5%");
+        expect(status()).toContain("in 20 minutes, with a chance of 5%");
         for (let i = 0; i < 8; i++) checkForVisit();
-        expect(status()).toContain("in 12 minutes, with a chance of 3.5%");
+        expect(status()).toContain("in 12 minutes, with a chance of 5%");
         for (let i = 0; i < 12; i++) checkForVisit();
         day();
-        expect(status()).toContain("in 20 minutes, with a chance of 10%");
+        expect(status()).toContain("in 20 minutes, with a chance of 20%");
         world.gameRules.doMobSpawning = false;
         expect(status()).toContain("doMobSpawning");
         world.gameRules.doMobSpawning = true;
@@ -82,10 +150,32 @@ describe("visits", () => {
         random.mockReturnValue(0);
         overworld.ground = () => undefined;
         day();
-        expect(status()).toContain("on his way");
-        overworld.ground = () => solid();
+        expect(status()).toContain("looking for a good place");
+    });
+    test("are counted, with when and where the last one was", () => {
+        expect(status()).toContain("He hasn't come by himself");
+        random.mockReturnValue(0);
+        day();
+        random.mockReturnValue(0.99);
+        expect(status()).toContain("He has come 1 time by himself. The last time was 0 minutes of play ago, at 24 65 0. Right now he's at 24 65 0.");
         checkForVisit();
-        expect(status()).toContain("already here, at 12 65 0");
+        expect(status()).toContain("1 minute of play ago");
+        overworld.peddlers = [];
+        for (let i = 0; i < 89; i++) checkForVisit();
+        expect(status()).toContain("1.5 hours of play ago, at 24 65 0.");
+        expect(status()).not.toContain("Right now");
+        // Time only counts while someone is playing
+        const [someone] = overworld.players.splice(0);
+        day();
+        overworld.players = [someone];
+        expect(status()).toContain("1.5 hours of play ago");
+    });
+    test("bring one grown-up donkey on a lead, who leaves with him", () => {
+        const { components } = JSON.parse(readFileSync("behaviour_pack/entities/peddler.json", "utf8"))["minecraft:entity"];
+        expect(components["minecraft:spawn_entity"].entities).toMatchObject([{ spawn_entity: "minecraft:donkey", spawn_event: "minecraft:spawn_adult", num_to_spawn: 1, should_leash: true, single_use: true }]);
+        expect(components["minecraft:despawn"].remove_child_entities).toBe(true);
+        // The scripts go by the same distance
+        expect(JSON.stringify(components["minecraft:despawn"].filters)).toContain('"test":"distance_to_nearest_player","value":24');
     });
     test("can be called up with /scriptevent", () => {
         handlers.command({ id: "decocraft:peddler", message: "", sourceEntity: overworld.players[0] });

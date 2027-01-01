@@ -112,16 +112,28 @@ const event = (name: string) => {
 };
 export const properties = new Map<string, unknown>();
 /** The overworld as the peddler sees it: `ground` decides what's on the surface at each spot. */
+const apart = (a: any, b: any) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+let spawned = 0;
 export const overworld = {
-    players: [] as Player[], peddlers: [] as any[], sounds: [] as string[],
+    players: [] as Player[], /** Who is in the Nether or the End. */ elsewhere: [] as Player[], peddlers: [] as any[], sounds: [] as string[],
+    /** Mobs in chunks that aren't loaded: still there, but out of reach. */
+    unloaded: new Set<any>(),
     playSound: (s: string) => { overworld.sounds.push(s); },
     ground: (_: { x: number; z: number }): any => solid(),
-    getPlayers: () => overworld.players,
-    getEntities: (q?: { type?: string }) => overworld.peddlers.filter((p) => !p.id || !q?.type || p.id === q.type),
+    getPlayers: (q?: any) => overworld.players.filter((p) => !q || apart(p.location, q.location) <= q.maxDistance),
+    getEntities: (q: any = {}) => overworld.peddlers.filter((p) => !overworld.unloaded.has(p) && (!p.typeId || !q.type || p.typeId === q.type) && (q.tags ?? []).every((t: string) => p.tags.includes(t))),
     getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
-    spawnEntity: (id: string, at: any, options?: any) => { 
-        const mob = { id, at, location: at, event: options?.spawnEvent, turned: options?.initialRotation, typeId: id, kill: () => { mob.remove(); return true; }, remove: () => { overworld.peddlers.splice(overworld.peddlers.indexOf(mob), 1); } };
+    spawnEntity: (typeId: string, at: any, options?: any) => {
+        const mob = {
+            id: `${++spawned}`, typeId, at, location: at, dimension: overworld, event: options?.spawnEvent, turned: options?.initialRotation, tags: [] as string[],
+            addTag: (t: string) => { mob.tags.push(t); },
+            kill: () => { mob.remove(); return true; },
+            remove: () => { overworld.peddlers.splice(overworld.peddlers.indexOf(mob), 1); },
+            // What peddler.json does: once he's told to leave, he's gone as soon as nobody is within 24 blocks
+            triggerEvent: (e: string) => { if (e === "decocraft:leave" && !overworld.getPlayers({ location: mob.location, maxDistance: 24 }).length) mob.remove(); },
+        };
         overworld.peddlers.push(mob);
+        return mob;
     },
 };
 export const solid = (typeId = "minecraft:grass_block", more = {}) =>
@@ -134,9 +146,9 @@ export const system = {
 };
 /** The time of day in the world. */
 export const clock = { time: 0 };
-export const world = { getTimeOfDay: () => clock.time, gameRules: { doTileDrops: true, doMobSpawning: true },
+export const world = { getEntity: (id: string) => overworld.peddlers.find((p) => p.id === id && !overworld.unloaded.has(p)), getTimeOfDay: () => clock.time, gameRules: { doTileDrops: true, doMobSpawning: true },
     getDynamicProperty: (k: string) => properties.get(k), setDynamicProperty: (k: string, v: unknown) => { v === undefined ? properties.delete(k) : properties.set(k, v); },
-    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact"), playerInteractWithEntity: event("talk") }, afterEvents: { playerPlaceBlock: event("placed"), entityHitEntity: event("hit") } };
+    getAllPlayers: () => [...overworld.players, ...overworld.elsewhere], getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact"), playerInteractWithEntity: event("talk") }, afterEvents: { playerPlaceBlock: event("placed"), entityHitEntity: event("hit") } };
 
 mock.module("@minecraft/server", () => ({
     BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
