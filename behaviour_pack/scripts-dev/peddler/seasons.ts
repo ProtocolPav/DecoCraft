@@ -24,6 +24,9 @@ const running = ({ until }: Season, now: number) => now < Date.parse(`${until}T0
 export const setsOnSale = (now = Date.now()) =>
     SETS.filter((set) => PERMANENT.includes(set) || SEASONS.some((s) => s.set === set && running(s, now))).reverse();
 
+/** The last day a set is on sale, or undefined if it always is. */
+export const lastDay = (set: SetName) => PERMANENT.includes(set) ? undefined : SEASONS.find((s) => s.set === set)?.until;
+
 /** What he brings on this visit, or undefined if nothing is on sale. */
 export function pickSet(now = Date.now(), permanent = PERMANENT): SetName | undefined {
     const season = SEASONS.find((s) => running(s, now));

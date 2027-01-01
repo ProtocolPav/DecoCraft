@@ -34,7 +34,7 @@ would. Put `winter_2026` or `sleepy_time` behind it to choose what he brings. He
 
 ### The Collector
 Trades old blocks for new ones, for players who come from Minicraft. Any 16 of its mini blocks and mob heads make a **Token**, and Tokens buy
-DecoCraft blocks. He takes old blocks until 31 March 2027, and Tokens until 30 April. He doesn't turn up by himself: operators place him
+DecoCraft blocks. He takes old blocks until 1 February 2027, and Tokens until 1 August 2027. He doesn't turn up by himself: operators place him
 with `/scriptevent decocraft:collector`. [Everything about him](docs/collector.md)
 
 ### Achievements
@@ -50,6 +50,7 @@ bun install
 bun run bundle   # behaviour_pack/scripts-dev -> behaviour_pack/scripts/main.js
 bun run models   # Blockbench models -> geometry and textures
 bun run trades   # the Peddler's price lists -> trade tables, their schema and the Collector's shop
+bun run icons    # the pictures in the Collector's menu, after changing a model or a price list
 bun run check    # types, models, packs and interactions
 bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 ```

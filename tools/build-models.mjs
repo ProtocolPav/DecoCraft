@@ -2,7 +2,7 @@
 // Run it after changing a model: `bun run models`. With --check it only reports files that are out of date (used by CI).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { inflateSync } from "node:zlib";
+import { pixels } from "./png.mjs";
 
 const SOURCE = "behaviour_pack/blockbench";
 const GEOMETRY = "resource_pack/models";
@@ -18,26 +18,6 @@ const vec = (...v) => v.map(round);
 // A texture called "minecraft:snow" in Blockbench is only there to be looked at: in the game, those faces use the block's
 // material called "snow". That's how blocks use Minecraft's own textures, or an animated one, next to their own.
 const sharedTexture = (texture) => texture?.name.match(/^[a-z]+:([a-z0-9_]+)$/)?.[1];
-
-/** The pixels of a PNG like Blockbench saves them, as rows of RGBA: 8 bits for each channel, and not interlaced. */
-function pixels(png) {
-    const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
-    if (png[24] !== 8 || png[25] !== 6 || png[28] !== 0) throw new Error("expected a PNG with 8 bits for each of red, green, blue and alpha");
-    const parts = [];
-    for (let i = 8; i < png.length; i += png.readUInt32BE(i) + 12)
-        if (png.toString("latin1", i + 4, i + 8) === "IDAT") parts.push(png.subarray(i + 8, i + 8 + png.readUInt32BE(i)));
-    const raw = inflateSync(Buffer.concat(parts)), row = width * 4, out = Buffer.alloc(row * height);
-    for (let y = 0; y < height; y++) {
-        const filter = raw[y * (row + 1)];
-        for (let x = 0; x < row; x++) {
-            const left = x < 4 ? 0 : out[y * row + x - 4], up = y ? out[(y - 1) * row + x] : 0, corner = x < 4 || !y ? 0 : out[(y - 1) * row + x - 4];
-            const [a, b, c] = [left, up, corner].map((n) => Math.abs(left + up - corner - n));
-            const guess = [0, left, up, (left + up) >> 1, a <= b && a <= c ? left : b <= c ? up : corner][filter];
-            out[y * row + x] = raw[y * (row + 1) + 1 + x] + guess;
-        }
-    }
-    return { width, height, data: out };
-}
 
 /**
  * The map Vibrant Visuals uses: red is metal, green is glow, blue is roughness and alpha is how much light shines through.

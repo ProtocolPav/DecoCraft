@@ -120,7 +120,7 @@ export const overworld = {
     getEntities: (q?: { type?: string }) => overworld.peddlers.filter((p) => !p.id || !q?.type || p.id === q.type),
     getTopmostBlock: (at: { x: number; z: number }) => overworld.ground(at),
     spawnEntity: (id: string, at: any, options?: any) => { 
-        const mob = { id, at, location: at, event: options?.spawnEvent, turned: options?.initialRotation, remove: () => { overworld.peddlers.splice(overworld.peddlers.indexOf(mob), 1); } };
+        const mob = { id, at, location: at, event: options?.spawnEvent, turned: options?.initialRotation, typeId: id, kill: () => { mob.remove(); return true; }, remove: () => { overworld.peddlers.splice(overworld.peddlers.indexOf(mob), 1); } };
         overworld.peddlers.push(mob);
     },
 };
@@ -136,7 +136,7 @@ export const system = {
 export const clock = { time: 0 };
 export const world = { getTimeOfDay: () => clock.time, gameRules: { doTileDrops: true, doMobSpawning: true },
     getDynamicProperty: (k: string) => properties.get(k), setDynamicProperty: (k: string, v: unknown) => { v === undefined ? properties.delete(k) : properties.set(k, v); },
-    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact"), playerInteractWithEntity: event("talk") }, afterEvents: { playerPlaceBlock: event("placed") } };
+    getAllPlayers: () => overworld.players, getDimension: () => overworld, beforeEvents: { playerInteractWithBlock: event("interact"), playerInteractWithEntity: event("talk") }, afterEvents: { playerPlaceBlock: event("placed"), entityHitEntity: event("hit") } };
 
 mock.module("@minecraft/server", () => ({
     BlockTypes: { get: (id: string) => VANILLA_BLOCKS.has(id) || blocks.has(id) ? { id } : undefined },
@@ -149,22 +149,26 @@ mock.module("@minecraft/server", () => ({
 // The menus, as far as DecoCraft uses them: what was added to a form, with what it says right now
 class Observable { constructor(private data: any) {} getData() { return this.data; } setData(data: any) { this.data = data; } }
 const now = (v: any) => v instanceof Observable ? v.getData() : v;
+const shown = (x: { options: any }) => now(x.options.visible) !== false;
 const plain = (v: any): string => { const t = now(v); return typeof t === "string" ? t : (t.rawtext ?? [t]).map((r: any) => r.text ?? r.translate).join(""); };
 export class Form {
-    texts: any[] = []; buttons: { label: any; click: () => void; options: any }[] = [];
+    texts: { text: any; options: any }[] = []; buttons: { label: any; click: () => void; options: any }[] = [];
     close!: () => void;
     constructor(readonly player: Player, readonly title: any) {}
-    label(t: any) { this.texts.push(t); return this; }
-    header(t: any) { this.texts.push(t); return this; }
+    label(text: any, options: any = {}) { this.texts.push({ text, options }); return this; }
+    header(text: any, options: any = {}) { return this.label(text, options); }
+    spacer() { return this; }
     divider() { return this; }
     closeButton() { return this; }
     button(label: any, click: () => void, options: any = {}) { this.buttons.push({ label, click, options }); return this; }
     show() { forms.push(this); return new Promise<void>((done) => { this.close = done; }); }
-    get says() { return this.texts.map(plain); }
+    /** The texts you can see, without their colours. */
+    get says() { return this.coloured.map((t) => t.replace(/§./g, "")); }
+    get coloured() { return this.texts.filter(shown).map((t) => plain(t.text)); }
     /** The buttons you can see, and whether they can be pressed. */
-    get offers() { return Object.fromEntries(this.buttons.filter((b) => now(b.options.visible) !== false).map((b) => [plain(b.label), now(b.options.disabled) !== true])); }
+    get offers() { return Object.fromEntries(this.buttons.filter(shown).map((b) => [plain(b.label), now(b.options.disabled) !== true])); }
     /** Presses a button like a slow player would: even if it has been turned off in the meantime. */
-    press(start: string) { const b = this.buttons.find((x) => plain(x.label).startsWith(start)); if (!b) throw new Error(`no button "${start}"`); b.click(); }
+    press(start: string) { const named = this.buttons.filter((x) => plain(x.label).startsWith(start)), b = named.find(shown) ?? named[0]; if (!b) throw new Error(`no button "${start}"`); b.click(); }
 }
 /** Every menu that was opened. */
 export const forms: Form[] = [];

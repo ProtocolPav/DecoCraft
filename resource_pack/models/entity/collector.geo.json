@@ -138,14 +138,14 @@
 					"name": "leg_right",
 					"parent": "body",
 					"pivot": [
-						-2.75,
+						-2,
 						10,
 						0
 					],
 					"cubes": [
 						{
 							"origin": [
-								-4.75,
+								-4,
 								0,
 								-2
 							],
@@ -165,14 +165,14 @@
 					"name": "leg_left",
 					"parent": "body",
 					"pivot": [
-						2.75,
+						2,
 						10,
 						0
 					],
 					"cubes": [
 						{
 							"origin": [
-								0.75,
+								0,
 								0,
 								-2
 							],

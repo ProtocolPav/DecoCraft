@@ -1,4 +1,4 @@
-import { Player, system, world } from "@minecraft/server";
+import { GameMode, Player, system, world } from "@minecraft/server";
 import { openMenu } from "./menu";
 
 export const COLLECTOR = "decocraft:collector";
@@ -12,6 +12,12 @@ export default function registerCollector() {
         event.cancel = true;
         const { player } = event;
         system.run(() => openMenu(player));
+    });
+
+    // Nothing hurts him, but like an NPC he's gone with one hit from a player in Creative
+    world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
+        if (hitEntity.typeId !== COLLECTOR || !(damagingEntity instanceof Player) || damagingEntity.getGameMode() !== GameMode.Creative) return;
+        if (!hitEntity.kill()) hitEntity.remove();
     });
 
     // For operators: /scriptevent decocraft:collector puts him where you stand, facing the way you do, and "remove" takes him away
