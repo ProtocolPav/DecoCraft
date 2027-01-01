@@ -1,4 +1,7 @@
 // The kinds of ornament there are, by what a click does to them. Each set has a props.ts that says which kind its blocks are.
+// Where it says "an empty hand", anything the block doesn't use works too.
+
+import type { Moment } from "./score";
 
 type Sound = string;
 
@@ -40,6 +43,9 @@ export interface Cycle {
     state: string;
     values: (string | number | boolean)[];
     sound?: Sound;
+    /** For ones that join into one big one with those next to them: the state that says on which sides. A click changes all of
+     *  them, and only this one when you sneak. See joins.ts. */
+    joins?: string;
 }
 
 /** Separate places that are each full or empty. The one closest to where the player clicks is used. */
@@ -66,6 +72,17 @@ export interface Shake {
     ticks: number;
 }
 
+/** Wind it up, and it plays a tune while it turns around: one step for each beat, and facing forwards again at the end. */
+export interface Tune {
+    kind: "tune";
+    /** Which way it's turned, from 0. */
+    state: string;
+    /** How many steps there are in a full turn. */
+    steps: number;
+    /** Written music, turned into sounds by `compose`. */
+    tune: Moment[];
+}
+
 /** Built up one step at a time, each with its own item. An empty hand takes the last step apart again. */
 export interface Build {
     kind: "build";
@@ -73,6 +90,37 @@ export interface Build {
     steps: string[];
 }
 
-export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Build;
+/** Holds any of Minecraft's candles, which work like they do on their own: flint and steel lights it, an empty hand puts it out. */
+export interface Candlestick {
+    kind: "candlestick";
+    /** What's in it: "empty", "candle" for the plain one, or "dyed_candle". A state can't have a value for all 17 candles. */
+    state: string;
+    /** Which dyed candle it is. */
+    colour: string;
+    lit: string;
+}
+
+export type Prop = Counter | Holder | Cycle | Slots | Decorate | Shake | Tune | Build | Candlestick;
+
+export const COLOURS = ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue",
+    "blue", "purple", "magenta", "pink"];
+/** Every candle there is. */
+export const CANDLES = ["minecraft:candle", ...COLOURS.map((c) => `minecraft:${c}_candle`)];
+export const LIGHTERS = ["minecraft:flint_and_steel", "minecraft:fire_charge"];
+
+/** Whether a block does something of its own with an item, even if it can't right now: a full pile of pillows still uses pillows. */
+export function uses(prop: Prop, item: string): boolean {
+    switch (prop.kind) {
+        case "counter":
+        case "slots": return prop.item === item;
+        case "holder": return prop.contents.some((c) => c.item === item || c.leaves === item) || item in (prop.dyes?.colours ?? {});
+        case "decorate": return prop.parts.some((p) => p.item === item);
+        case "build": return prop.steps.includes(item);
+        case "candlestick": return CANDLES.includes(item) || LIGHTERS.includes(item);
+        case "cycle":
+        case "shake":
+        case "tune": return false;
+    }
+}
 
 export const EMPTY = "empty";

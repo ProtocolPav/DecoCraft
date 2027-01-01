@@ -1,0 +1,1024 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:candlestick",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.sleepy_time"
+			},
+			"states": {
+				"decocraft:holds": [
+					"empty",
+					"candle",
+					"dyed_candle"
+				],
+				"decocraft:colour": [
+					"white",
+					"light_gray",
+					"gray",
+					"black",
+					"brown",
+					"red",
+					"orange",
+					"yellow",
+					"lime",
+					"green",
+					"cyan",
+					"light_blue",
+					"blue",
+					"purple",
+					"magenta",
+					"pink"
+				],
+				"decocraft:lit": [
+					false,
+					true
+				]
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					],
+					"y_rotation_offset": 180
+				}
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.candlestick",
+				"bone_visibility": {
+					"candle": "q.block_state('decocraft:holds') != 'empty'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "gold_block",
+					"render_method": "alpha_test"
+				},
+				"gold_block": {
+					"texture": "gold_block",
+					"render_method": "alpha_test"
+				},
+				"candle": {
+					"texture": "decocraft:candle",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					0,
+					-4
+				],
+				"size": [
+					12,
+					10,
+					8
+				]
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						4,
+						0,
+						4
+					],
+					"max": [
+						12,
+						3,
+						12
+					]
+				}
+			],
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.4
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "gold_block",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {},
+			"minecraft:tick": {
+				"interval_range": [
+					10,
+					10
+				],
+				"looping": true
+			},
+			"decocraft:candle_flame": {
+				"height": 11
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "no_reaction"
+					}
+				]
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"minecraft:chest_obstruction": {
+				"obstruction_rule": "never"
+			},
+			"decocraft:ornament": {
+				"goes": "standing"
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'white' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:white_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_gray' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:light_gray_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'gray' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:gray_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'black' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:black_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'brown' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:brown_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'red' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:red_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'orange' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:orange_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'yellow' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:yellow_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'lime' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:lime_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'green' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:green_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'cyan' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:cyan_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_blue' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:light_blue_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'blue' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:blue_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'purple' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:purple_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'magenta' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:magenta_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'pink' && !q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:pink_candle",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'candle' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'white' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:white_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_gray' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:light_gray_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'gray' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:gray_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'black' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:black_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'brown' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:brown_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'red' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:red_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'orange' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:orange_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'yellow' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:yellow_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'lime' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:lime_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'green' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:green_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'cyan' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:cyan_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'light_blue' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:light_blue_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'blue' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:blue_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'purple' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:purple_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'magenta' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:magenta_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:holds') == 'dyed_candle' && q.block_state('decocraft:colour') == 'pink' && q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.decocraft.candlestick",
+						"bone_visibility": {
+							"candle": "q.block_state('decocraft:holds') != 'empty'"
+						}
+					},
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"gold_block": {
+							"texture": "gold_block",
+							"render_method": "alpha_test"
+						},
+						"candle": {
+							"texture": "decocraft:pink_candle_lit",
+							"render_method": "alpha_test"
+						}
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:lit')",
+				"components": {
+					"minecraft:light_emission": 3
+				}
+			}
+		]
+	}
+}

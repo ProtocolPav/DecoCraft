@@ -1,0 +1,73 @@
+{
+	"$schema": "../../tools/price-list.schema.json",
+	"sections": [
+		{
+			"type": "small_thing",
+			"pick": 1,
+			"trades": [
+				{ "item": "2 pillow" },
+				{ "item": "2 counting_sheep" },
+				{ "item": "1 slippers" },
+				{ "item": "1 candlestick" },
+				{ "item": "1 midnight_snack" },
+				{ "item": "1 picture_book" }
+			]
+		},
+		{
+			"type": "decoration",
+			"pick": 1,
+			"trades": [
+				{ "item": "1 quilt", "for": "4 white_wool", "rarity": "common" },
+				{ "item": "1 dream_charm", "for": "4 string", "rarity": "common" },
+				{ "item": "1 bedside_clock", "for": "4 gold_ingot", "rarity": "common" }
+			]
+		},
+		{
+			"type": "decoration",
+			"pick": 1,
+			"trades": [
+				{ "item": "1 cuddly_bee", "for": "3 yellow_wool", "rarity": "common" },
+				{ "item": "1 cuddly_creeper", "for": "3 lime_wool", "rarity": "common" },
+				{ "item": "1 cuddly_panda", "for": "3 black_wool", "rarity": "uncommon" },
+				{ "item": "1 cuddly_fox", "for": "3 orange_wool", "rarity": "uncommon" },
+				{ "item": "1 cuddly_axolotl", "for": "3 pink_wool", "rarity": "rare" },
+				{ "item": "1 cuddly_warden", "for": "1 echo_shard", "rarity": "very_rare" }
+			]
+		},
+		{
+			"type": "showpiece",
+			"pick": 1,
+			"trades": [
+				{ "item": "1 allay_music_box", "for": "6 amethyst_shard", "rarity": "common" },
+				{ "item": "1 glow_squid_night_light", "for": "6 glow_ink_sac", "rarity": "common" },
+				{ "item": "1 cuddly_cheeky_bugger", "for": "4 tnt", "rarity": "rare" }
+			]
+		},
+		{
+			"type": "bargain",
+			"pick": 1,
+			"trades": [
+				{ "item": "8 pillow", "for": "32 feather" },
+				{ "item": "8 pillow", "for": "8 hay_block" },
+				{ "item": "16 pillow", "for": "4 phantom_membrane" },
+				{ "item": "8 counting_sheep", "for": "32 white_wool" },
+				{ "item": "8 counting_sheep", "for": "16 mutton" },
+				{ "item": "16 counting_sheep", "for": "1 name_tag" },
+				{ "item": "4 quilt", "for": "32 string" },
+				{ "item": "4 quilt", "for": "16 pink_dye" },
+				{ "item": "8 quilt", "for": "1 creeper_banner_pattern" },
+				{ "item": "2 cuddly_bee", "for": "32 dandelion" },
+				{ "item": "2 cuddly_bee", "for": "16 honeycomb" },
+				{ "item": "4 cuddly_bee", "for": "1 bee_nest" },
+				{ "item": "2 cuddly_creeper", "for": "32 gunpowder" },
+				{ "item": "2 cuddly_creeper", "for": "16 cod" },
+				{ "item": "4 cuddly_creeper", "for": "1 music_disc_cat" },
+				{ "item": "2 cuddly_panda", "for": "32 bamboo" },
+				{ "item": "2 cuddly_panda", "for": "1 cake" },
+				{ "item": "4 cuddly_panda", "for": "16 slime_ball" },
+				{ "item": "1 cuddly_fox", "for": "2 decocraft:cuddly_bee" },
+				{ "item": "1 cuddly_panda", "for": "2 decocraft:cuddly_creeper" }
+			]
+		}
+	]
+}

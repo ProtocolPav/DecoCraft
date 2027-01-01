@@ -1,0 +1,37 @@
+{
+	"format_version": "1.21.120",
+	"minecraft:local_light_settings": {
+		"decocraft:glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:exposed_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:weathered_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:oxidized_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:waxed_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:waxed_exposed_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:waxed_weathered_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		},
+		"decocraft:waxed_oxidized_glow_squid_night_light": {
+			"light_color": "#71E5D6",
+			"light_type": "static_light"
+		}
+	}
+}

@@ -19,6 +19,39 @@
 							"decocraft:gingerbread_castle",
 							"decocraft:fairy_lights"
 						]
+					},
+					{
+						"group_identifier": {
+							"icon": "decocraft:candlestick",
+							"name": "decocraft:itemGroup.name.sleepy_time"
+						},
+						"items": [
+							"decocraft:quilt",
+							"decocraft:pillow",
+							"decocraft:counting_sheep",
+							"decocraft:picture_book",
+							"decocraft:cuddly_panda",
+							"decocraft:cuddly_fox",
+							"decocraft:cuddly_axolotl",
+							"decocraft:cuddly_creeper",
+							"decocraft:cuddly_bee",
+							"decocraft:cuddly_warden",
+							"decocraft:cuddly_cheeky_bugger",
+							"decocraft:candlestick",
+							"decocraft:glow_squid_night_light",
+							"decocraft:exposed_glow_squid_night_light",
+							"decocraft:weathered_glow_squid_night_light",
+							"decocraft:oxidized_glow_squid_night_light",
+							"decocraft:waxed_glow_squid_night_light",
+							"decocraft:waxed_exposed_glow_squid_night_light",
+							"decocraft:waxed_weathered_glow_squid_night_light",
+							"decocraft:waxed_oxidized_glow_squid_night_light",
+							"decocraft:midnight_snack",
+							"decocraft:allay_music_box",
+							"decocraft:slippers",
+							"decocraft:dream_charm",
+							"decocraft:bedside_clock"
+						]
 					}
 				]
 			}

@@ -1,14 +1,17 @@
 import { Block, Player, system, Vector3 } from "@minecraft/server";
 import { getState, withState } from "../utils/states";
 import { giveBack, heldItem, useHeld } from "../utils/inventory";
-import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots } from "./kinds";
+import { Build, Counter, Cycle, Decorate, EMPTY, Holder, Prop, Shake, Slots, Tune, uses } from "./kinds";
+import { candlestick } from "./candles";
+import { waxOrScrape } from "./copper";
+import { changeAll, joining } from "./joins";
 import { nearestSlots } from "./slots";
 
 const ADD = "block.itemframe.add_item";
 const TAKE = "block.itemframe.remove_item";
 
-export const play = (block: Block, sound: string, pitch = 1) =>
-    block.dimension.playSound(sound, block.center(), { pitch });
+export const play = (block: Block, sound: string, pitch = 1, volume = 1) =>
+    block.dimension.playSound(sound, block.center(), { pitch, volume });
 
 const set = (block: Block, state: string, value: string | number | boolean) =>
     block.setPermutation(withState(block.permutation, state, value));
@@ -25,17 +28,26 @@ function tooSoon(player: Player) {
     return false;
 }
 
+/** They put water in a block or take it out, which the game does by itself. */
+const WATER = /^minecraft:((water|cod|salmon|pufferfish|tropical_fish|axolotl|tadpole)_)?bucket$/;
+export const isForWater = (prop: Prop, item: string) => WATER.test(item) && !uses(prop, item);
+
 export function interact(prop: Prop, block: Block, player: Player, at?: Vector3) {
     if (tooSoon(player)) return;
-    const held = heldItem(player)?.typeId;
+    const item = heldItem(player)?.typeId;
+    if (item && (isForWater(prop, item) || waxOrScrape(block, player, item))) return;
+    // Something the block doesn't use is the same as an empty hand, so you don't have to put it away first
+    const held = item && uses(prop, item) ? item : undefined;
     switch (prop.kind) {
         case "counter": return counter(prop, block, player, held);
         case "holder": return holder(prop, block, player, held);
-        case "cycle": return cycle(prop, block, held);
+        case "cycle": return cycle(prop, block, player, held);
         case "slots": return slots(prop, block, player, held, at);
         case "decorate": return decorate(prop, block, player, held);
         case "build": return build(prop, block, player, held);
         case "shake": return shake(prop, block, held);
+        case "tune": return tune(prop, block, held);
+        case "candlestick": return candlestick(prop, block, player, held);
     }
 }
 
@@ -93,11 +105,13 @@ function holder(prop: Holder, block: Block, player: Player, held?: string) {
     play(block, added.value === "water" ? "bucket.empty_water" : prop.sound ?? ADD);
 }
 
-function cycle(prop: Cycle, block: Block, held?: string) {
+function cycle(prop: Cycle, block: Block, player: Player, held?: string) {
     if (held) return;
     const now = prop.values.indexOf(getState(block.permutation, prop.state)!);
     const next = prop.values[(now + 1) % prop.values.length];
-    set(block, prop.state, next);
+    const big = joining(block.typeId);
+    if (big) changeAll(big, block, next, player.isSneaking);
+    else set(block, prop.state, next);
     if (prop.state === "decocraft:lit") play(block, next ? "fire.ignite" : "random.fizz", 1.2);
     else play(block, prop.sound ?? "random.pop");
 }
@@ -161,6 +175,35 @@ function shake({ state, ticks }: Shake, block: Block, held?: string) {
         // The block may be broken or out of reach by now
         if (block.isValid && block.typeId === typeId) set(block, state, false);
     }, ticks);
+}
+
+// Kept here and not in a state, so that one whose chunk was unloaded halfway can be wound up again
+const playing = new Set<string>();
+
+function tune({ state, steps, tune }: Tune, block: Block, held?: string) {
+    const { typeId, x, y, z } = block;
+    const key = `${block.dimension.id} ${x} ${y} ${z}`;
+    if (held || playing.has(key)) return;
+    playing.add(key);
+    let beats = 0;
+    const next = (i: number) => {
+        // The block may be broken or out of reach by now
+        if (!block.isValid || block.typeId !== typeId) {
+            playing.delete(key);
+            return;
+        }
+        if (i === tune.length) {
+            playing.delete(key);
+            set(block, state, 0);
+            return;
+        }
+        const { notes, turns, wait } = tune[i];
+        for (const { sound, pitch, volume } of notes) play(block, sound, pitch, volume);
+        // It faces forwards on the first beat, and starts to turn on the second
+        if (turns) set(block, state, beats++ % steps);
+        system.runTimeout(() => next(i + 1), wait);
+    };
+    next(0);
 }
 
 function build({ state, steps }: Build, block: Block, player: Player, held?: string) {

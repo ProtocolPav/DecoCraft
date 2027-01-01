@@ -8,7 +8,8 @@
 			},
 			"textures": {
 				"default": "textures/entity/peddler/peddler",
-				"winter_2026": "textures/entity/peddler/peddler_winter_2026"
+				"winter_2026": "textures/entity/peddler/peddler_winter_2026",
+				"sleepy_time": "textures/entity/peddler/peddler_sleepy_time"
 			},
 			"geometry": {
 				"default": "geometry.decocraft.peddler"

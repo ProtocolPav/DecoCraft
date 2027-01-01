@@ -1,7 +1,7 @@
 // Keeps the block log in docs/ true: see docs/README.md
 import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
-import type { Prop } from "../behaviour_pack/scripts-dev/ornaments/kinds";
+import { CANDLES, LIGHTERS, type Prop } from "../behaviour_pack/scripts-dev/ornaments/kinds";
 import { PROPS } from "../behaviour_pack/scripts-dev/props";
 
 const pages = (readdirSync("docs/sets") as string[]).map((f) => [f, readFileSync(`docs/sets/${f}`, "utf8")] as const);
@@ -18,6 +18,7 @@ function itemsFor(prop: Prop): string[] {
         case "slots": return prop.item ? [prop.item] : [];
         case "decorate": return prop.parts.map((p) => p.item);
         case "build": return prop.steps;
+        case "candlestick": return [...CANDLES, ...LIGHTERS];
         default: return [];
     }
 }

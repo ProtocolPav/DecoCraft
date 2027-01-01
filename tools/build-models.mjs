@@ -2,6 +2,7 @@
 // Run it after changing a model: `bun run models`. With --check it only reports files that are out of date (used by CI).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { pixels } from "./png.mjs";
 
 const SOURCE = "behaviour_pack/blockbench";
 const GEOMETRY = "resource_pack/models";
@@ -17,6 +18,30 @@ const vec = (...v) => v.map(round);
 // A texture called "minecraft:snow" in Blockbench is only there to be looked at: in the game, those faces use the block's
 // material called "snow". That's how blocks use Minecraft's own textures, or an animated one, next to their own.
 const sharedTexture = (texture) => texture?.name.match(/^[a-z]+:([a-z0-9_]+)$/)?.[1];
+
+/**
+ * The map Vibrant Visuals uses: red is metal, green is glow, blue is roughness and alpha is how much light shines through.
+ * It's a TGA like Minecraft's own, because a PNG editor throws away the colour of pixels with an alpha of 0. That's also why
+ * the model keeps the last one in a picture of its own.
+ */
+function materialMap(name, colour, mer, subsurface) {
+    const [c, m, s] = [colour, mer, subsurface].map((png) => png && pixels(png));
+    for (const p of [m, s]) if (p && (p.width !== c.width || p.height !== c.height)) throw new Error(`${name}: its maps have to be as big as its texture`);
+    const header = Buffer.alloc(18);
+    header[2] = 2;
+    header.writeUInt16LE(m.width, 12);
+    header.writeUInt16LE(m.height, 14);
+    header[16] = 32;
+    header[17] = 0x28; // 8 bits of alpha, starting at the top
+    const data = Buffer.alloc(m.data.length);
+    for (let i = 0; i < data.length; i += 4) {
+        data[i] = m.data[i + 2];
+        data[i + 1] = m.data[i + 1];
+        data[i + 2] = m.data[i];
+        data[i + 3] = s ? s.data[i] : 0;
+    }
+    return Buffer.concat([header, data]);
+}
 
 function convertCube(cube, textures = []) {
     const { from, to, origin = [0, 0, 0], rotation = [0, 0, 0] } = cube;
@@ -42,6 +67,9 @@ function convertCube(cube, textures = []) {
         const shared = sharedTexture(textures[texture]);
         if (shared) out.uv[face].material_instance = shared;
     }
+    // The game shows each side of a part from behind as well, so two sides in the same place would flicker
+    for (const [axis, side, other] of [[0, "east", "west"], [1, "up", "down"], [2, "north", "south"]])
+        if (out.size[axis] === 0 && out.uv[side] && out.uv[other]) delete out.uv[other];
     return out;
 }
 
@@ -73,8 +101,17 @@ function convert(name, model) {
                 visible_bounds_offset: [0, 0.5, 0],
             },
             bones,
+            ...(Object.keys(model.display ?? {}).length && { item_display_transforms: display(model.display) }),
         }],
     };
+}
+
+/** How it looks as an item, from Blockbench's Display mode: in the inventory, in each hand, on the ground and in an item frame. */
+function display(slots) {
+    const out = {};
+    for (const [slot, { rotation = [0, 0, 0], translation = [0, 0, 0], scale = [1, 1, 1], fit_to_frame }] of Object.entries(slots))
+        out[slot === "on_shelf" ? "shelf" : slot] = { rotation: vec(...rotation), translation: vec(...translation), scale: vec(...scale), ...(slot === "gui" && { fit_to_frame: fit_to_frame ?? true }) };
+    return out;
 }
 
 /** Mobs have bones inside bones, which blocks don't need. */
@@ -86,7 +123,10 @@ function convertMob(name, model) {
         const { name, origin, rotation = [0, 0, 0] } = groups.get(node.uuid);
         const bone = { name, ...(parent && { parent }), pivot: vec(-origin[0], origin[1], origin[2]) };
         if (rotation.some((r) => r)) bone.rotation = vec(-rotation[0], -rotation[1], rotation[2]);
-        const cubes = node.children.filter((c) => typeof c === "string").map((id) => convertCube(elements.get(id)));
+        const inside = node.children.filter((c) => typeof c === "string").map((id) => elements.get(id));
+        const locators = inside.filter((e) => e.type === "locator");
+        if (locators.length) bone.locators = Object.fromEntries(locators.map(({ name, position: [x, y, z] }) => [name, vec(-x, y, z)]));
+        const cubes = inside.filter((e) => e.type !== "locator").map((c) => convertCube(c));
         bones.push(cubes.length ? { ...bone, cubes } : bone);
         for (const child of node.children) if (typeof child !== "string") walk(child, name);
     };
@@ -106,6 +146,11 @@ function convertMob(name, model) {
         }],
     };
 }
+
+const textureSet = (name) => JSON.stringify({
+    format_version: "1.21.30",
+    "minecraft:texture_set": { color: name, metalness_emissive_roughness_subsurface: `${name}_mers` },
+}, null, "\t") + "\n";
 
 let stale = 0;
 function output(path, content) {
@@ -129,10 +174,26 @@ for (const file of readdirSync(SOURCE, { recursive: true }).filter((f) => f.ends
         for (const t of model.textures) output(join(TEXTURES, set, name, t.name), decode(t));
         continue;
     }
-    const own = model.textures.filter((t) => !sharedTexture(t));
+    // Pictures called <block>_icon are flat icons for the inventory, and have maps of their own
+    for (const icon of model.textures.filter((t) => t.name.endsWith("_icon.png"))) {
+        const block = icon.name.slice(0, -"_icon.png".length), at = (end) => join(TEXTURES, "items", set, block + end);
+        const [mer, subsurface] = ["mer", "subsurface"].map((kind) => model.textures.find((t) => t.name === `${block}_icon_${kind}.png`));
+        if (!mer) throw new Error(`${name}: ${icon.name} has no map called ${block}_icon_mer.png`);
+        output(at(".png"), decode(icon));
+        output(at("_mers.tga"), materialMap(block, decode(icon), decode(mer), subsurface && decode(subsurface)));
+        output(at(".texture_set.json"), textureSet(block));
+    }
+    // Pictures called <name>_mer and <name>_subsurface aren't on the model, they say what its texture is made of
+    const map = (kind) => model.textures.find((t) => t.name === `${name}_${kind}.png`);
+    const mer = map("mer"), subsurface = map("subsurface");
+    const own = model.textures.filter((t) => !sharedTexture(t) && t !== mer && t !== subsurface && !/_icon(_mer|_subsurface)?\.png$/.test(t.name));
     if (own.length > 1) throw new Error(`${name}: expected at most one texture of its own`);
     output(join(GEOMETRY, "blocks", set, `${name}.geo.json`), JSON.stringify(convert(name, model), null, "\t") + "\n");
     if (own.length) output(join(TEXTURES, "blocks", set, `${name}.png`), decode(own[0]));
+    if (own.length && mer) {
+        output(join(TEXTURES, "blocks", set, `${name}_mers.tga`), materialMap(name, decode(own[0]), decode(mer), subsurface && decode(subsurface)));
+        output(join(TEXTURES, "blocks", set, `${name}.texture_set.json`), textureSet(name));
+    }
 }
 
 if (check && stale) {

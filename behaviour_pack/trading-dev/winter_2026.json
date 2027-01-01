@@ -1,40 +1,50 @@
 {
-	"slots": [
+	"$schema": "../../tools/price-list.schema.json",
+	"sections": [
 		{
-			"name": "Small thing",
-			"stock": 4,
-			"price": "3-5 emerald",
+			"type": "small_thing",
+			"pick": 1,
 			"trades": [
-				{ "sells": "4 presents", "for": "4 paper" },
-				{ "sells": "4 fairy_lights", "for": "4 glowstone_dust" }
+				{ "item": "4 presents" },
+				{ "item": "4 fairy_lights" }
 			]
 		},
 		{
-			"name": "Decoration",
+			"type": "decoration",
 			"pick": 2,
-			"stock": 3,
-			"price": "5-10 emerald",
 			"trades": [
-				{ "sells": "1 stocking", "for": "3 red_wool" },
-				{ "sells": "1 wreath", "for": "8 spruce_leaves" },
-				{ "sells": "1 little_spruce", "for": "2 spruce_sapling" }
+				{ "item": "1 stocking", "for": "3 red_wool", "rarity": "common" },
+				{ "item": "1 wreath", "for": "8 spruce_leaves", "rarity": "common" },
+				{ "item": "1 little_spruce", "for": "2 spruce_sapling", "rarity": "common" }
 			]
 		},
 		{
-			"name": "Showpiece",
+			"type": "showpiece",
+			"pick": 1,
 			"trades": [
-				{ "sells": "1 gingerbread_castle", "for": "8 cookie", "price": "3-5 diamond", "stock": 2, "odds": 4 },
-				{ "sells": "1 snow_globe_2026", "for": "4 snow", "price": "6-8 diamond", "stock": 1, "odds": 1 }
+				{ "item": "1 gingerbread_castle", "for": "16 cookie", "rarity": "common" },
+				{ "item": "1 snow_globe_2026", "for": "4 snow", "rarity": "rare" }
 			]
 		},
 		{
-			"name": "Bargain",
-			"stock": 1,
+			"type": "bargain",
+			"pick": 1,
 			"trades": [
-				{ "sells": "16 presents", "for": ["1 cake", "16 slime_ball", "4 ghast_tear"] },
-				{ "sells": "16 fairy_lights", "for": ["16 blaze_powder", "32 glow_berries", "1 nether_star"] },
-				{ "sells": "4 little_spruce", "for": ["32 sweet_berries", "8 pumpkin_pie", "2 golden_apple"] },
-				{ "sells": "4 stocking", "for": ["16 coal", "2 poisonous_potato", "8 honey_bottle"] }
+				{ "item": "16 presents", "for": "32 paper" },
+				{ "item": "16 presents", "for": "16 red_dye" },
+				{ "item": "32 presents", "for": "1 diamond_horse_armor" },
+				{ "item": "16 fairy_lights", "for": "32 redstone" },
+				{ "item": "16 fairy_lights", "for": "32 glow_berries" },
+				{ "item": "32 fairy_lights", "for": "4 ochre_froglight" },
+				{ "item": "4 stocking", "for": "32 coal" },
+				{ "item": "4 stocking", "for": "16 cookie" },
+				{ "item": "8 stocking", "for": "2 poisonous_potato" },
+				{ "item": "4 wreath", "for": "32 stick" },
+				{ "item": "4 wreath", "for": "32 sweet_berries" },
+				{ "item": "8 wreath", "for": "1 bell" },
+				{ "item": "4 little_spruce", "for": "32 spruce_log" },
+				{ "item": "4 little_spruce", "for": "32 gold_nugget" },
+				{ "item": "8 little_spruce", "for": "2 golden_apple" }
 			]
 		}
 	]

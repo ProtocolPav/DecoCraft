@@ -1,0 +1,175 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "decocraft:waxed_oxidized_glow_squid_night_light",
+			"menu_category": {
+				"category": "construction",
+				"group": "decocraft:itemGroup.name.sleepy_time"
+			},
+			"states": {
+				"decocraft:mode": [
+					"dim",
+					"bright",
+					"off"
+				]
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					],
+					"y_rotation_offset": 180
+				}
+			}
+		},
+		"components": {
+			"minecraft:geometry": {
+				"identifier": "geometry.decocraft.glow_squid_night_light",
+				"bone_visibility": {
+					"off": "q.block_state('decocraft:mode') == 'off'",
+					"dim": "q.block_state('decocraft:mode') == 'dim'",
+					"bright": "q.block_state('decocraft:mode') == 'bright'"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "decocraft:glow_squid_night_light",
+					"render_method": "alpha_test"
+				},
+				"copper_block": {
+					"texture": "oxidized_copper",
+					"render_method": "alpha_test"
+				},
+				"gold_block": {
+					"texture": "gold_block",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-4,
+					0,
+					-4
+				],
+				"size": [
+					8,
+					16,
+					8
+				]
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						4,
+						0,
+						4
+					],
+					"max": [
+						12,
+						16,
+						12
+					]
+				}
+			],
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.4
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.4
+			},
+			"minecraft:destruction_particles": {
+				"texture": "oxidized_copper",
+				"particle_count": 40
+			},
+			"minecraft:light_dampening": 0,
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"decocraft:prop": {},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			},
+			"minecraft:liquid_detection": {
+				"detection_rules": [
+					{
+						"liquid_type": "water",
+						"can_contain_liquid": true,
+						"on_liquid_touches": "no_reaction"
+					}
+				]
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "none"
+			},
+			"minecraft:chest_obstruction": {
+				"obstruction_rule": "never"
+			},
+			"decocraft:ornament": {
+				"goes": "standing"
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:mode') == 'dim'",
+				"components": {
+					"minecraft:light_emission": 4
+				}
+			},
+			{
+				"condition": "q.block_state('decocraft:mode') == 'bright'",
+				"components": {
+					"minecraft:light_emission": 9
+				}
+			}
+		]
+	}
+}

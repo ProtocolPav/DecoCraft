@@ -1,14 +1,42 @@
-import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockTypes, system, world } from "@minecraft/server";
+import { Block, BlockComponentNeighborChangedAfterEvent, BlockComponentPlayerPlaceBeforeEvent, BlockPermutation, BlockTypes, system, world } from "@minecraft/server";
 import { PROPS } from "../props";
-import { getState } from "../utils/states";
+import { getState, withState } from "../utils/states";
+import { burn } from "./candles";
+import { showsTime } from "./clock";
+import { oxidize } from "./copper";
 import { dropContents } from "./drops";
-import { interact } from "./interact";
+import { interact, isForWater } from "./interact";
+import { joins } from "./joins";
 
 // Everything DecoCraft adds is an ornament: something to look at, that the rest of the world doesn't build on. Most of that
 // is in the block files (see docs/rules.md). This is the part that Minecraft has no setting for.
 
 /** Where a block goes. The block's placement filter decides that too, except for "standing", which is checked here. */
-interface Params { goes: "standing" | "wall" | "wall_or_floor" | "ceiling" | "planted" }
+interface Params {
+    goes: "standing" | "wall" | "wall_or_floor" | "ceiling" | "planted";
+    /** It can lie on a bed, which is lower than a whole block. It's 7 pixels lower itself while there's one under it. */
+    on_beds?: boolean;
+    /** It can lie on a lectern, which has a slanted top. While there's one under it, it's tilted and faces the same way. */
+    on_lecterns?: boolean;
+}
+
+const FACING = "minecraft:cardinal_direction";
+
+/** How a standing block lies on what's under it. */
+function lieOn(permutation: BlockPermutation, below: Block | undefined, { on_beds, on_lecterns }: Params) {
+    const put = (state: string, value: string | boolean) => {
+        if (getState(permutation, state) !== value) permutation = withState(permutation, state, value);
+    };
+    if (on_beds) put("decocraft:on_bed", below?.typeId === "minecraft:bed");
+    if (on_lecterns) {
+        const lectern = below?.typeId === "minecraft:lectern";
+        put("decocraft:on_lectern", lectern);
+        // Both of them count the side you read from
+        const facing = lectern && getState<string>(below!.permutation, FACING);
+        if (facing) put(FACING, facing);
+    }
+    return permutation;
+}
 
 const ours = (typeId: string) => typeId.startsWith("decocraft:");
 
@@ -17,6 +45,7 @@ function beforeOnPlayerPlace(event: BlockComponentPlayerPlaceBeforeEvent, { para
     if ((params as Params).goes !== "standing") return;
     const below = event.block.below();
     if (below && (below.isAir || below.isLiquid || ours(below.typeId))) event.cancel = true;
+    else event.permutationToPlace = lieOn(event.permutationToPlace, below, params as Params);
 }
 
 /** The block it hangs on or from. It's named after the side of that block it was placed on, so a "north" one has it to the south. */
@@ -33,10 +62,17 @@ function heldUpBy(block: Block, goes: Params["goes"]) {
 
 /**
  * Pops a block off when what it hangs on is gone. The placement filter only does that if it lists blocks to look for, which
- * is why plants don't need this.
+ * is why plants don't need this. Things that lie on beds and lecterns don't pop off, but move to fit what's under them.
  */
 function onNeighborChanged({ block, dimension }: BlockComponentNeighborChangedAfterEvent, { params }: { params: unknown }) {
-    const support = heldUpBy(block, (params as Params).goes);
+    const { goes, on_beds, on_lecterns } = params as Params;
+    if (on_beds || on_lecterns) {
+        // It stays when the bed or lectern is gone, and moves back. Only when something changed: a lectern also sets this off when a page of its own book is turned
+        const below = block.below(), now = block.permutation, next = below && lieOn(now, below, params as Params);
+        if (next && next !== now) block.setPermutation(next);
+        return;
+    }
+    const support = heldUpBy(block, goes);
     if (!support || !(support.isAir || support.isLiquid)) return;
     const { x, y, z, isWaterlogged } = block;
     // Like breaking it by hand: it drops, and so does what was in or on it
@@ -79,14 +115,24 @@ export default function registerOrnaments() {
             },
             onBreak: dropContents,
         });
+        // And the ones that burn have this one, which says how high up their flame is
+        blockComponentRegistry.registerCustomComponent("decocraft:candle_flame", { onTick: burn });
+        // And copper has this one, until it's fully oxidized or waxed
+        blockComponentRegistry.registerCustomComponent("decocraft:oxidizes", { onRandomTick: oxidize });
+        // And clocks, which follow the time in the world
+        blockComponentRegistry.registerCustomComponent("decocraft:shows_time", showsTime);
+        // And the ones that join into one big one, like quilts
+        blockComponentRegistry.registerCustomComponent("decocraft:joins", joins);
     });
 
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
         const { block, player, itemStack, faceLocation } = event;
         if (!itemStack || !ours(block.typeId)) return;
-        if (!places(itemStack.typeId)) return;
-        event.cancel = true;
+        // Nothing can be placed on our blocks. And on one that's for clicking, the click is all that happens, like with a door:
+        // a pearl isn't thrown, food isn't eaten, and holding the button down doesn't click again
         const prop = PROPS[block.typeId];
+        if (!places(itemStack.typeId) && (!prop || isForWater(prop, itemStack.typeId))) return;
+        event.cancel = true;
         if (prop && event.isFirstEvent) clickLater(block, () => interact(prop, block, player, faceLocation));
     });
 }

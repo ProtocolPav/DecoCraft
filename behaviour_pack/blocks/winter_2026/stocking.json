@@ -43,6 +43,13 @@
 					"render_method": "alpha_test"
 				}
 			},
+			"minecraft:transformation": {
+				"rotation": [
+					0,
+					180,
+					0
+				]
+			},
 			"minecraft:selection_box": {
 				"origin": [
 					-6,

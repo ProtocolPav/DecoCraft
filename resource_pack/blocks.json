@@ -1,5 +1,5 @@
 {
-	"format_version": "1.26.70",
+	"format_version": "1.21.40",
 	"decocraft:snow_globe_2026": {
 		"sound": "glass"
 	},
@@ -20,5 +20,80 @@
 	},
 	"decocraft:gingerbread_castle": {
 		"sound": "packed_mud"
+	},
+	"decocraft:candlestick": {
+		"sound": "metal"
+	},
+	"decocraft:glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:exposed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:weathered_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:oxidized_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_exposed_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_weathered_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:waxed_oxidized_glow_squid_night_light": {
+		"sound": "copper"
+	},
+	"decocraft:allay_music_box": {
+		"sound": "wood"
+	},
+	"decocraft:quilt": {
+		"sound": "cloth"
+	},
+	"decocraft:pillow": {
+		"sound": "cloth"
+	},
+	"decocraft:counting_sheep": {
+		"sound": "cloth"
+	},
+	"decocraft:picture_book": {
+		"sound": "wood"
+	},
+	"decocraft:cuddly_panda": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_fox": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_axolotl": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_creeper": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_bee": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_warden": {
+		"sound": "cloth"
+	},
+	"decocraft:cuddly_cheeky_bugger": {
+		"sound": "cloth"
+	},
+	"decocraft:midnight_snack": {
+		"sound": "glass"
+	},
+	"decocraft:slippers": {
+		"sound": "cloth"
+	},
+	"decocraft:dream_charm": {
+		"sound": "wood"
+	},
+	"decocraft:bedside_clock": {
+		"sound": "metal"
 	}
 }

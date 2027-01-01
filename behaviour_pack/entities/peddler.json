@@ -281,7 +281,8 @@
 							"value": 24
 						}
 					]
-				}
+				},
+				"remove_child_entities": true
 			},
 			"minecraft:health": {
 				"max": 20,
@@ -323,6 +324,19 @@
 			"minecraft:pushable": {
 				"is_pushable": true,
 				"is_pushable_by_piston": true
+			},
+			"minecraft:spawn_entity": {
+				"entities": [
+					{
+						"max_wait_time": 0,
+						"min_wait_time": 0,
+						"num_to_spawn": 1,
+						"single_use": true,
+						"should_leash": true,
+						"spawn_entity": "minecraft:donkey",
+						"spawn_event": "minecraft:spawn_adult"
+					}
+				]
 			},
 			"minecraft:timer": {
 				"looping": false,
@@ -368,6 +382,17 @@
 					"persist_trades": true,
 					"table": "trading/decocraft/winter_2026.json"
 				}
+			},
+			"decocraft:set_sleepy_time": {
+				"minecraft:variant": {
+					"value": 3
+				},
+				"minecraft:economy_trade_table": {
+					"display_name": "entity.decocraft:peddler.name",
+					"new_screen": true,
+					"persist_trades": true,
+					"table": "trading/decocraft/sleepy_time.json"
+				}
 			}
 		},
 		"events": {
@@ -380,6 +405,14 @@
 								"decocraft:set_winter_2026"
 							]
 						}
+					},
+					{
+						"weight": 1,
+						"add": {
+							"component_groups": [
+								"decocraft:set_sleepy_time"
+							]
+						}
 					}
 				]
 			},
@@ -387,6 +420,13 @@
 				"add": {
 					"component_groups": [
 						"decocraft:set_winter_2026"
+					]
+				}
+			},
+			"decocraft:set_sleepy_time": {
+				"add": {
+					"component_groups": [
+						"decocraft:set_sleepy_time"
 					]
 				}
 			},

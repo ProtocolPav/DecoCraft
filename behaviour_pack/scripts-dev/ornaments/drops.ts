@@ -2,6 +2,7 @@ import { BlockComponentBlockBreakEvent, BlockPermutation, ItemStack, Player, wor
 import { getState } from "../utils/states";
 import { isCreative } from "../utils/inventory";
 import { PROPS } from "../props";
+import { candleIn } from "./candles";
 
 /** What a block holds on top of the block itself, which the game drops on its own. */
 export function contentsOf(permutation: BlockPermutation): string[] {
@@ -25,6 +26,10 @@ export function contentsOf(permutation: BlockPermutation): string[] {
             return prop.parts.filter((p) => getState<boolean>(permutation, p.state) === true).map((p) => p.item);
         case "build":
             return prop.steps.slice(0, getState<number>(permutation, prop.state) ?? 0);
+        case "candlestick": {
+            const candle = candleIn(prop, permutation);
+            return candle ? [candle] : [];
+        }
         default:
             return [];
     }

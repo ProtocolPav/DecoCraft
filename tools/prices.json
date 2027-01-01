@@ -1,0 +1,20 @@
+{
+	"small_thing": { "wants_item": false, "price": "3-5 emerald", "stock": 4, "tokens": 1 },
+	"decoration": {
+		"wants_item": true,
+		"rarities": {
+			"common": { "price": "5-8 emerald", "stock": 3, "weight": 5, "tokens": 2 },
+			"uncommon": { "price": "8-12 emerald", "stock": 2, "weight": 3, "tokens": 3 },
+			"rare": { "price": "14-18 emerald", "stock": 1, "weight": 2, "tokens": 5 },
+			"very_rare": { "price": "24-32 emerald", "stock": 1, "weight": 1, "tokens": 8 }
+		}
+	},
+	"showpiece": {
+		"wants_item": true,
+		"rarities": {
+			"common": { "price": "6-8 diamond", "stock": 2, "weight": 4, "tokens": 10 },
+			"rare": { "price": "14-18 diamond", "stock": 1, "weight": 1 }
+		}
+	},
+	"bargain": { "wants_item": true, "stock": 1 }
+}

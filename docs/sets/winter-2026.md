@@ -70,3 +70,5 @@ Unless it says otherwise, a block stands on top of any other block, faces you wh
 
 ## History
 - **v1.3.0:** added all 7 blocks, and the Peddler sells them in his winter clothes.
+- **v2.2.0:** the small things only cost emeralds, the decorations cost a little less, and the showpieces cost more diamonds. The bargains
+  ask for things that fit each block, pay double for the hard ones, and include the Wreath. Clicking with an item that a block doesn't use works like an empty hand.
