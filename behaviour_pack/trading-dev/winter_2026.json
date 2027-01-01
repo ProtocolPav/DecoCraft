@@ -1,38 +1,47 @@
 {
-	"slots": [
+	"$schema": "../../tools/price-list.schema.json",
+	"sections": [
 		{
-			"name": "Small thing",
-			"rarity": "small",
+			"type": "small_thing",
+			"pick": 1,
 			"trades": [
-				{ "sells": "4 presents" },
-				{ "sells": "4 fairy_lights" }
+				{ "item": "4 presents" },
+				{ "item": "4 fairy_lights" }
 			]
 		},
 		{
-			"name": "Decoration",
+			"type": "decoration",
 			"pick": 2,
-			"rarity": "common",
 			"trades": [
-				{ "sells": "1 stocking", "for": "3 red_wool" },
-				{ "sells": "1 wreath", "for": "8 spruce_leaves" },
-				{ "sells": "1 little_spruce", "for": "2 spruce_sapling" }
+				{ "item": "1 stocking", "for": "3 red_wool", "rarity": "common" },
+				{ "item": "1 wreath", "for": "8 spruce_leaves", "rarity": "common" },
+				{ "item": "1 little_spruce", "for": "2 spruce_sapling", "rarity": "common" }
 			]
 		},
 		{
-			"name": "Showpiece",
+			"type": "showpiece",
+			"pick": 1,
 			"trades": [
-				{ "sells": "1 gingerbread_castle", "for": "8 cookie", "rarity": "showpiece" },
-				{ "sells": "1 snow_globe_2026", "for": "4 snow", "rarity": "rare_showpiece" }
+				{ "item": "1 gingerbread_castle", "for": "8 cookie", "rarity": "common" },
+				{ "item": "1 snow_globe_2026", "for": "4 snow", "rarity": "rare" }
 			]
 		},
 		{
-			"name": "Bargain",
-			"rarity": "bargain",
+			"type": "bargain",
+			"pick": 1,
 			"trades": [
-				{ "sells": "16 presents", "for": ["1 cake", "16 slime_ball", "4 ghast_tear"] },
-				{ "sells": "16 fairy_lights", "for": ["16 blaze_powder", "32 glow_berries", "1 nether_star"] },
-				{ "sells": "4 little_spruce", "for": ["32 sweet_berries", "8 pumpkin_pie", "2 golden_apple"] },
-				{ "sells": "4 stocking", "for": ["16 coal", "2 poisonous_potato", "8 honey_bottle"] }
+				{ "item": "16 presents", "for": "1 cake" },
+				{ "item": "16 presents", "for": "16 slime_ball" },
+				{ "item": "16 presents", "for": "4 ghast_tear" },
+				{ "item": "16 fairy_lights", "for": "16 blaze_powder" },
+				{ "item": "16 fairy_lights", "for": "32 glow_berries" },
+				{ "item": "16 fairy_lights", "for": "1 nether_star" },
+				{ "item": "4 little_spruce", "for": "32 sweet_berries" },
+				{ "item": "4 little_spruce", "for": "8 pumpkin_pie" },
+				{ "item": "4 little_spruce", "for": "2 golden_apple" },
+				{ "item": "4 stocking", "for": "16 coal" },
+				{ "item": "4 stocking", "for": "2 poisonous_potato" },
+				{ "item": "4 stocking", "for": "8 honey_bottle" }
 			]
 		}
 	]

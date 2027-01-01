@@ -1,107 +1,169 @@
-// Turns the peddler's price lists in behaviour_pack/trading-dev into the trade tables Minecraft reads, one per set.
+// Turns the Peddler's price lists in behaviour_pack/trading-dev into the trade tables Minecraft reads, one per set.
 // Run it after changing a price: `bun run trades`. With --check it only reports files that are out of date (used by CI).
 //
-// Each slot shows one of its trades per visit, picked at random, or as many as its "pick" says:
-//   sells    how many of which DecoCraft block or item, e.g. "2 mugs"
-//   rarity   one of the RARITIES below, for the whole slot or for one trade. It decides the price, the stock and how likely it is
-//            compared with the rest of its slot, so that the same kind of thing costs the same in every set
-//   for      the material he wants on top, e.g. "4 clay_ball". Small things only cost emeralds, so they have none
-// A bargain costs nothing else, and is one of these:
-//   for, hard   two things he might crave, like ["32 bamboo", "1 cake"], and one that's hard to get, like "16 slime_ball", which gets
-//               you double. Each of the three is a trade of its own, and as likely as the others
-//   for         one of our own blocks that he takes back, like "2 decocraft:cuddly_bee"
-//   for         a list of three without "hard", all for the same amount. Only for Winter 2026, until its trades are reworked
-// What each of them is for is in docs/rules.md, "What the Peddler asks for".
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+// A price list says what he sells, tools/prices.json says what that costs, and docs/rules.md, "What the Peddler asks for", explains both.
+// This also writes tools/price-list.schema.json, which editors use to suggest words and underline mistakes in a price list.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { MinecraftItemTypes } from "@minecraft/vanilla-data";
 
-const SOURCE = "behaviour_pack/trading-dev";
+const LISTS = "behaviour_pack/trading-dev";
 const TABLES = "behaviour_pack/trading/decocraft";
+const PRICES = "tools/prices.json";
+const SCHEMA = "tools/price-list.schema.json";
 const check = process.argv.includes("--check");
 
-const RARITIES = {
-    small: { price: "3-5 emerald", stock: 4, odds: 1 },
-    common: { price: "5-8 emerald", stock: 3, odds: 5 },
-    uncommon: { price: "8-12 emerald", stock: 2, odds: 3 },
-    rare: { price: "14-18 emerald", stock: 1, odds: 2, special: true },
-    very_rare: { price: "24-32 emerald", stock: 1, odds: 1, special: true },
-    showpiece: { price: "6-8 diamond", stock: 2, odds: 4, special: true },
-    rare_showpiece: { price: "14-18 diamond", stock: 1, odds: 1, special: true },
-    bargain: { stock: 1, odds: 1 },
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+const fail = (where, problem) => { throw new Error(`${where}: ${problem}`); };
+
+// --- What can be bought and asked for
+const ours = ["blocks", "items"]
+    .flatMap((folder) => readdirSync(`behaviour_pack/${folder}`, { recursive: true }).map((f) => `behaviour_pack/${folder}/${f}`))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => Object.values(json(f)).find((v) => v.description).description.identifier.replace("decocraft:", ""));
+const names = (ids) => [...new Set(ids)].sort().join("|");
+const AMOUNT = "(?:[1-9]|[1-5][0-9]|6[0-4])";
+const OURS = names(ours);
+const MINECRAFTS = names(Object.values(MinecraftItemTypes).map((id) => id.replace("minecraft:", "")));
+const SOLD = `^${AMOUNT} (?:${OURS})$`;
+const WANTED = `^${AMOUNT} (?:${MINECRAFTS}|decocraft:(?:${OURS}))$`;
+
+// --- What it costs
+const prices = json(PRICES);
+
+function money(text, where) {
+    const [, min, max, id] = text.match(/^(\d+)-(\d+) (emerald|diamond)$/) ?? fail(where, `"${text}" should look like "3-5 emerald"`);
+    if (+min > +max || +max > 64) fail(where, `"${text}" has to go from low to high, and up to 64`);
+    return { item: `minecraft:${id}`, quantity: { min: +min, max: +max } };
+}
+
+function cost(type, rarity, where) {
+    const { rarities } = prices[type];
+    if (!rarities) return rarity ? fail(where, `a ${type} has no rarity`) : prices[type];
+    return Object.hasOwn(rarities, rarity ?? "") ? rarities[rarity] : fail(where, `the rarity of a ${type} has to be one of ${Object.keys(rarities).join(", ")}`);
+}
+
+/** Showpieces, and everything he only has one of */
+const tooRareForABargain = ({ price, stock }) => price && (stock === 1 || price.endsWith("diamond"));
+
+// --- The trade tables
+const only = (thing, words, where) => {
+    for (const word of Object.keys(thing)) if (!words.includes(word)) fail(where, `"${word}" doesn't belong here, only ${words.join(", ")}`);
 };
-
-function item(text, namespace, where) {
-    const [, min, max, id] = text.match(/^(\d+)(?:-(\d+))? ((?:decocraft:)?[a-z0-9_]+)$/) ?? [];
-    if (!id) throw new Error(`${where}: "${text}" should look like "4 mugs" or "3-5 emerald"`);
-    if (max && +max < +min) throw new Error(`${where}: "${text}" goes from high to low`);
-    if (Math.max(min, max ?? 0) > 64) throw new Error(`${where}: "${text}" is more than one stack`);
-    return { item: id.includes(":") ? id : `${namespace}:${id}`, quantity: max ? { min: +min, max: +max } : +min };
-}
-
-const wanted = (text, where) =>
-    Array.isArray(text) ? { choice: text.map((t) => item(t, "minecraft", where)) } : item(text, "minecraft", where);
-
-const double = (text) => text.replace(/^\d+/, (n) => n * 2);
-
-/** A bargain with something hard to get is three trades, so that one can pay double */
-function bargains(trade, where) {
-    if (/^\d+ decocraft:/.test(trade.for) && !trade.hard) return [trade];
-    if (!Array.isArray(trade.for)) throw new Error(`${where}: a bargain has a list of things he craves`);
-    if (trade.for.length !== (trade.hard ? 2 : 3)) throw new Error(`${where}: a bargain has three things he craves, with the hard one on its own`);
-    if (!trade.hard) return [trade];
-    return [...trade.for.map((f) => ({ sells: trade.sells, for: f })), { sells: double(trade.sells), for: trade.hard }];
-}
-
+const stack = (text, namespace) => {
+    const [amount, id] = text.split(" ");
+    return { item: id.includes(":") ? id : `${namespace}:${id}`, quantity: +amount };
+};
 const divisor = (a, b) => (b ? divisor(b, a % b) : a);
 
-let stale = 0;
-for (const file of readdirSync(SOURCE).filter((f) => f.endsWith(".json"))) {
-    const set = basename(file, ".json");
-    const { slots } = JSON.parse(readFileSync(join(SOURCE, file), "utf8"));
-    const special = new Set();
-    for (const slot of slots) {
-        const { name, pick } = slot;
-        if (slot.rarity === "bargain") slot.trades = slot.trades.flatMap((t) => bargains(t, `${file}, ${name}, "${t.sells}"`));
-        const { trades } = slot;
-        if (pick > trades.length) throw new Error(`${file}, ${name}: can't pick ${pick} out of ${trades.length}`);
-        for (const trade of trades) {
-            const where = `${file}, ${name}, "${trade.sells}"`;
-            const rarity = trade.rarity ?? slot.rarity;
-            if (!Object.hasOwn(RARITIES, rarity)) throw new Error(`${where}: the rarity has to be one of ${Object.keys(RARITIES).join(", ")}`);
-            for (const own of ["price", "stock", "odds"]) if (own in trade || own in slot) throw new Error(`${where}: the ${own} comes from its rarity`);
-            if (rarity === "small" ? trade.for : !trade.for) throw new Error(`${where}: ${rarity === "small" ? "small things only cost emeralds" : `needs something he wants ("for")`}`);
-            if (rarity !== "bargain" && (Array.isArray(trade.for) || trade.hard)) throw new Error(`${where}: only bargains have cravings`);
-            Object.assign(trade, RARITIES[rarity]);
-            if (trade.special) special.add(trade.sells.split(" ")[1]);
-        }
-        // Only how likely they are compared with each other matters, so a slot where all are the same lists each of them once
-        const shared = trades.map((t) => t.odds).reduce(divisor);
-        for (const trade of trades) trade.odds /= shared;
-        // Likelier trades are listed twice, so he could pick the same one twice
-        if (pick > 1 && trades.some((t) => t.odds > 1)) throw new Error(`${file}, ${name}: he can only pick ${pick} if they're all equally rare`);
-    }
-    for (const { trades } of slots) for (const { sells, price } of trades)
-        if (!price && special.has(sells.split(" ")[1])) throw new Error(`${file}: "${sells}" is too rare for a bargain`);
-    const groups = slots.map((slot) => ({
-        num_to_select: slot.pick ?? 1,
-        trades: slot.trades.flatMap((trade) => {
-            const where = `${file}, ${slot.name}`;
-            const row = {
-                wants: [...(trade.for ? [wanted(trade.for, where)] : []), ...(trade.price ? [item(trade.price, "minecraft", where)] : [])],
-                gives: [item(trade.sells, "decocraft", where)],
-                max_uses: trade.stock,
-                trader_exp: 0,
-                reward_exp: true,
+function table(file) {
+    const list = json(join(LISTS, file));
+    only(list, ["$schema", "sections"], file);
+    const rare = new Set();
+    const bargains = [];
+    const groups = list.sections.map((section, i) => {
+        const { type, pick, trades } = section;
+        const here = `${file}, section ${i + 1} (${type})`;
+        only(section, ["type", "pick", "trades"], here);
+        if (!Object.hasOwn(prices, type ?? "")) fail(here, `the type has to be one of ${Object.keys(prices).join(", ")}`);
+        if (!(pick >= 1 && pick <= trades.length)) fail(here, `can't pick ${pick} out of ${trades.length}`);
+        const rows = trades.map((trade, n) => {
+            const where = `${here}, ${trade.item ? `"${trade.item}"` : `trade ${n + 1}`}`;
+            only(trade, ["item", "for", "rarity"], where);
+            if (!new RegExp(SOLD).test(trade.item)) fail(where, `should be an amount up to 64 and a DecoCraft block, like "2 pillow"`);
+            if (prices[type].wants_item !== "for" in trade) fail(where, prices[type].wants_item ? `needs something he wants ("for")` : `a ${type} only costs ${prices[type].price}`);
+            if (trade.for && !new RegExp(WANTED).test(trade.for)) fail(where, `"${trade.for}" should be an amount up to 64 and a Minecraft item, like "4 string", or a block of ours, like "2 decocraft:pillow"`);
+            const { price, stock, weight = 1 } = cost(type, trade.rarity, where);
+            const id = trade.item.split(" ")[1];
+            if (!price) bargains.push([id, where]);
+            if (tooRareForABargain({ price, stock })) rare.add(id);
+            return {
+                weight,
+                row: {
+                    wants: [...(trade.for ? [stack(trade.for, "minecraft")] : []), ...(price ? [money(price, `${PRICES}, ${type}`)] : [])],
+                    gives: [stack(trade.item, "decocraft")],
+                    max_uses: stock,
+                    trader_exp: 0,
+                    reward_exp: true,
+                },
             };
-            // Trade tables have no weights, so likelier trades are simply listed more than once
-            return Array.from({ length: trade.odds }, () => row);
-        }),
-    }));
-    const path = join(TABLES, `${set}.json`);
-    const text = JSON.stringify({ tiers: [{ total_exp_required: 0, groups }] }, null, "\t") + "\n";
+        });
+        // Trade tables have no weights, so likelier trades are listed more than once: as few times as it takes
+        const shared = rows.map((r) => r.weight).reduce(divisor);
+        if (pick > 1 && rows.some((r) => r.weight !== shared)) fail(here, `he can only pick ${pick} if they're all equally rare, or he could bring the same one twice`);
+        return { num_to_select: pick, trades: rows.flatMap(({ weight, row }) => Array.from({ length: weight / shared }, () => row)) };
+    });
+    for (const [id, where] of bargains) if (rare.has(id)) fail(where, "is too rare for a bargain");
+    return { tiers: [{ total_exp_required: 0, groups }] };
+}
+
+// --- The schema
+const costs = ({ price, stock, weight }) => [price ?? "no money", `${stock} in stock`, ...(weight ? [`weight ${weight}`] : [])].join(", ");
+const schema = {
+    $schema: "http://json-schema.org/draft-07/schema#",
+    $comment: "Written by `bun run trades` from tools/prices.json and the packs. Don't change it by hand.",
+    title: "What the Peddler sells from one set",
+    description: "See docs/rules.md, What the Peddler asks for",
+    type: "object",
+    required: ["sections"],
+    additionalProperties: false,
+    properties: {
+        $schema: { type: "string" },
+        sections: { type: "array", description: "He brings something from each of them on every visit.", items: { $ref: "#/definitions/section" } },
+    },
+    definitions: {
+        section: {
+            type: "object",
+            required: ["type", "pick", "trades"],
+            additionalProperties: false,
+            properties: {
+                type: { enum: Object.keys(prices), description: "Which kind of thing it is, and so how you pay. They come from tools/prices.json." },
+                pick: { type: "integer", minimum: 1, description: "How many of the trades he brings each visit. More than 1 only works if they're all equally rare." },
+                trades: { type: "array", minItems: 1, description: "One of these for each trade he could bring." },
+            },
+            allOf: Object.entries(prices).map(([type, { wants_item, rarities, ...flat }]) => ({
+                if: { required: ["type"], properties: { type: { const: type } } },
+                then: {
+                    properties: {
+                        trades: {
+                            items: {
+                                type: "object",
+                                required: ["item", ...(wants_item ? ["for"] : []), ...(rarities ? ["rarity"] : [])],
+                                additionalProperties: false,
+                                properties: {
+                                    item: { $ref: "#/definitions/item" },
+                                    ...(wants_item && { for: { $ref: "#/definitions/for" } }),
+                                    ...(rarities && {
+                                        rarity: {
+                                            enum: Object.keys(rarities),
+                                            description: `How rare it is, which decides what it costs. ${Object.entries(rarities).map(([r, c]) => `${r}: ${costs(c)}`).join(". ")}.`,
+                                        },
+                                    }),
+                                },
+                                ...(!rarities && { description: `Every ${type}: ${costs(flat)}.` }),
+                            },
+                        },
+                    },
+                },
+            })),
+        },
+        item: { type: "string", pattern: SOLD, description: `What you get: an amount and a DecoCraft block, like "2 pillow".` },
+        for: {
+            type: "string",
+            pattern: WANTED,
+            description: `The one thing he wants, apart from emeralds or diamonds: an amount and a Minecraft item, like "4 string". For a block of ours, put decocraft: in front, like "2 decocraft:cuddly_bee".`,
+        },
+    },
+};
+
+// --- Write them, or only compare
+const files = [[SCHEMA, schema], ...readdirSync(LISTS).filter((f) => f.endsWith(".json")).map((f) => [join(TABLES, basename(f)), table(f)])];
+let stale = 0;
+for (const [path, content] of files) {
+    const text = JSON.stringify(content, null, "\t") + "\n";
     if (existsSync(path) && readFileSync(path, "utf8") === text) continue;
     stale++;
-    if (check) { console.error(`  ✘  ${path} doesn't match its price list`); continue; }
+    if (check) { console.error(`  ✘  ${path} is out of date`); continue; }
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, text);
     console.log(`  ✔  ${path}`);
@@ -110,4 +172,4 @@ if (check && stale) {
     console.error("\n❌  Run `bun run trades` and commit the result");
     process.exit(1);
 }
-console.log(check ? "✅  Trades are up to date" : `✅  ${stale} trade table(s) written`);
+console.log(check ? "✅  Trades are up to date" : `✅  ${stale} file(s) written`);

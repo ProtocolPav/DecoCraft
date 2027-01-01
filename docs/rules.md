@@ -139,30 +139,58 @@ and a bargain.
 
 Apart from the bargains, what he wants for a thing never changes. Only the number of emeralds or diamonds does.
 
-### Prices
-Most things are cheap, and the rare ones cost a lot more. A price list only says how rare a thing is, and the rest follows from that:
+### Writing a price list
+Each set has one in `behaviour_pack/trading-dev`. It says what he sells, and `tools/prices.json` says what that costs. `bun run trades`
+puts the two together into the trades Minecraft reads.
 
-| `rarity` | Price | Stock | Weight |
-|---|---|---|---|
-| `small` | 3-5 emeralds | 4 | all the same |
-| `common` | 5-8 emeralds | 3 | 5 |
-| `uncommon` | 8-12 emeralds | 2 | 3 |
-| `rare` | 14-18 emeralds | 1 | 2 |
-| `very_rare` | 24-32 emeralds | 1 | 1 |
-| `showpiece` | 6-8 diamonds | 2 | 4 |
-| `rare_showpiece` | 14-18 diamonds | 1 | 1 |
+```json
+{
+	"type": "decoration",
+	"pick": 1,
+	"trades": [
+		{ "item": "1 cuddly_bee", "for": "3 yellow_wool", "rarity": "common" },
+		{ "item": "1 cuddly_warden", "for": "1 echo_shard", "rarity": "very_rare" }
+	]
+}
+```
+
+| Word | What it says |
+|---|---|
+| `type` | Which section it is, and so how you pay |
+| `pick` | How many of its trades he brings each visit. Between them, the sections add up to five |
+| `item` | What you get: an amount and one of our blocks |
+| `for` | The one thing he wants, apart from emeralds or diamonds: an amount and a Minecraft item. For a block of ours, put `decocraft:` in front |
+| `rarity` | How rare it is, if its type has rarities |
+
+- **One line is one trade,** with the amounts you see in the game. Nothing is worked out behind the scenes except the price.
+- **Your editor helps:** it suggests types and rarities and underlines mistakes, going by `tools/price-list.schema.json`. That file is written
+  by `bun run trades` too, so it knows every new block, type and rarity. Don't change it by hand.
+
+### Prices
+Most things are cheap, and the rare ones cost a lot more. To change what something costs in every set, change `tools/prices.json`.
+
+| `type` | `rarity` | Price | Stock | Weight |
+|---|---|---|---|---|
+| `small_thing` | | 3-5 emeralds | 4 | |
+| `decoration` | `common` | 5-8 emeralds | 3 | 5 |
+| | `uncommon` | 8-12 emeralds | 2 | 3 |
+| | `rare` | 14-18 emeralds | 1 | 2 |
+| | `very_rare` | 24-32 emeralds | 1 | 1 |
+| `showpiece` | `common` | 6-8 diamonds | 2 | 4 |
+| | `rare` | 14-18 diamonds | 1 | 1 |
+| `bargain` | | nothing | 1 | |
 
 - **The weight** is how likely a thing is compared with the others in its section. A Cuddly Bee turns up five times as often as the
-  Cuddly Warden.
+  Cuddly Warden. Without one, they're all equally likely.
 - **Decorations of different rarity** need a section of their own that he picks one from, like the Cuddly Toys. He can only pick two from
   a section if everything in it is equally rare.
-- To change what a rarity costs, change `RARITIES` in `tools/build-trades.mjs`. That changes it for every set.
+- **A new rarity or type** only needs a line in `tools/prices.json`. `wants_item` says whether a type has a `for`. Add it to this table too.
 
 ### Bargains
 He brings one bargain each visit, and you can buy it once. Everyone on a server shares it. There are two kinds, and every line in the
 tables of a set is equally likely.
 
-**He craves something.** Each block in the bargains has three things he might want, and all three fit the block:
+**He craves something.** Each block in the bargains has three lines, one for each thing he might want, and all three fit the block:
 
 | What he wants | You get | For Pillows |
 |---|---|---|
@@ -175,7 +203,7 @@ For a Cuddly Toy or anything else you collect, it's 2, 2 and 4.
 **He swaps.** In sets with things to collect, he takes two of a common one back for one uncommon one, so that doubles are good for
 something.
 
-- **Nothing rare,** and no showpieces.
+- **Nothing rare,** and no showpieces: nothing that costs diamonds, or that he only has one of.
 - **The cravings are different in every set,** so that nobody keeps a chest full of them.
 - Winter 2026 is older than these rules. It keeps the cravings it came out with until all of its trades are reworked.
 

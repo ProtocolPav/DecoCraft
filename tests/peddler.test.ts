@@ -136,3 +136,14 @@ test("Sleepy Time has 20 bargains, something hard to get pays double, and toys c
     expect(all.slice(0, 3)).toEqual(["32 feather -> 8 pillow", "8 hay_block -> 8 pillow", "4 phantom_membrane -> 16 pillow"]);
     expect(all.slice(-5)).toEqual(["32 bamboo -> 2 cuddly_panda", "1 cake -> 2 cuddly_panda", "16 slime_ball -> 4 cuddly_panda", "2 cuddly_bee -> 1 cuddly_fox", "2 cuddly_creeper -> 1 cuddly_panda"]);
 });
+
+test("the price table in the rules matches tools/prices.json", () => {
+    const rules = readFileSync("docs/rules.md", "utf8");
+    const table = rules.slice(rules.indexOf("### Prices"), rules.indexOf("### Bargains")).split("\n")
+        .filter((l) => l.startsWith("|") && l.includes("`")).slice(1)
+        .map((l) => l.replaceAll("`", "").split("|").slice(1, -1).map((c) => c.trim()));
+    const prices = JSON.parse(readFileSync("tools/prices.json", "utf8"));
+    const row = (type: string, rarity: string, c: any) => [type, rarity, c.price ? `${c.price}s` : "nothing", `${c.stock}`, `${c.weight ?? ""}`];
+    expect(table).toEqual(Object.entries<any>(prices).flatMap(([type, p]) =>
+        p.rarities ? Object.entries(p.rarities).map(([r, c], i) => row(i ? "" : type, r, c)) : [row(type, "", p)]));
+});

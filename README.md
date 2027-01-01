@@ -40,7 +40,7 @@ You need [Bun](https://bun.sh) and Node.
 bun install
 bun run bundle   # behaviour_pack/scripts-dev -> behaviour_pack/scripts/main.js
 bun run models   # Blockbench models -> geometry and textures
-bun run trades   # the Peddler's price lists -> trade tables
+bun run trades   # the Peddler's price lists -> trade tables, and their schema
 bun run check    # types, models, packs and interactions
 bun run package  # bundles and makes a .mcaddon (needs jq and zip)
 ```
@@ -55,8 +55,8 @@ bun run package  # bundles and makes a .mcaddon (needs jq and zip)
   instead. [The rules](docs/rules.md#in-the-inventory-and-in-the-hand) say which, and how big things should be.
 - **What a block does when it's clicked** is in `props.ts` in each set's folder in `behaviour_pack/scripts-dev`. Write it down in
   the [block log](docs/README.md) too, which `bun run check` compares with the code.
-- **What the Peddler sells and for how much** is in `behaviour_pack/trading-dev`, one file per set. Change it, then run
-  `bun run trades`. What the fields mean is at the top of `tools/build-trades.mjs`.
+- **What the Peddler sells** is in `behaviour_pack/trading-dev`, one file per set, and what it costs is in `tools/prices.json`. Change
+  them, then run `bun run trades`. [The rules](docs/rules.md#what-the-peddler-asks-for) explain both.
 - **Which set is in season, and until when,** is in `behaviour_pack/scripts-dev/peddler/seasons.ts`.
 - **How often he visits** is `CHANCES` in `behaviour_pack/scripts-dev/peddler/visits.ts`.
 - **Which part shows when** is `bone_visibility` in the block's file in `behaviour_pack/blocks`.

@@ -256,20 +256,8 @@
 						{
 							"wants": [
 								{
-									"choice": [
-										{
-											"item": "minecraft:cake",
-											"quantity": 1
-										},
-										{
-											"item": "minecraft:slime_ball",
-											"quantity": 16
-										},
-										{
-											"item": "minecraft:ghast_tear",
-											"quantity": 4
-										}
-									]
+									"item": "minecraft:cake",
+									"quantity": 1
 								}
 							],
 							"gives": [
@@ -285,20 +273,42 @@
 						{
 							"wants": [
 								{
-									"choice": [
-										{
-											"item": "minecraft:blaze_powder",
-											"quantity": 16
-										},
-										{
-											"item": "minecraft:glow_berries",
-											"quantity": 32
-										},
-										{
-											"item": "minecraft:nether_star",
-											"quantity": 1
-										}
-									]
+									"item": "minecraft:slime_ball",
+									"quantity": 16
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:presents",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:ghast_tear",
+									"quantity": 4
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:presents",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:blaze_powder",
+									"quantity": 16
 								}
 							],
 							"gives": [
@@ -314,20 +324,42 @@
 						{
 							"wants": [
 								{
-									"choice": [
-										{
-											"item": "minecraft:sweet_berries",
-											"quantity": 32
-										},
-										{
-											"item": "minecraft:pumpkin_pie",
-											"quantity": 8
-										},
-										{
-											"item": "minecraft:golden_apple",
-											"quantity": 2
-										}
-									]
+									"item": "minecraft:glow_berries",
+									"quantity": 32
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:fairy_lights",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:nether_star",
+									"quantity": 1
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:fairy_lights",
+									"quantity": 16
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:sweet_berries",
+									"quantity": 32
 								}
 							],
 							"gives": [
@@ -343,20 +375,76 @@
 						{
 							"wants": [
 								{
-									"choice": [
-										{
-											"item": "minecraft:coal",
-											"quantity": 16
-										},
-										{
-											"item": "minecraft:poisonous_potato",
-											"quantity": 2
-										},
-										{
-											"item": "minecraft:honey_bottle",
-											"quantity": 8
-										}
-									]
+									"item": "minecraft:pumpkin_pie",
+									"quantity": 8
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:little_spruce",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:golden_apple",
+									"quantity": 2
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:little_spruce",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:coal",
+									"quantity": 16
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:stocking",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:poisonous_potato",
+									"quantity": 2
+								}
+							],
+							"gives": [
+								{
+									"item": "decocraft:stocking",
+									"quantity": 4
+								}
+							],
+							"max_uses": 1,
+							"trader_exp": 0,
+							"reward_exp": true
+						},
+						{
+							"wants": [
+								{
+									"item": "minecraft:honey_bottle",
+									"quantity": 8
 								}
 							],
 							"gives": [
